@@ -79,6 +79,10 @@ export interface WeddingConfig {
     };
     monogram: string;
     monogramFull: string;
+    waxSeal?: {
+      textTop: string;
+      textBottom: string;
+    };
     coverDateFormatted: string;
     coverDateTag: string;
     weddingDateSolar: string;
@@ -124,7 +128,7 @@ export const weddingConfig: WeddingConfig = {
     },
     bride: {
       name: 'Hồng Thịnh',
-      fullName: 'Trần Hồng Thịnh',
+      fullName: 'Hoàng Hồng Thịnh',
       roleTitle: 'BRIDE · CÔ DÂU',
       familyOrder: 'Út nữ',
       parents: {
@@ -135,7 +139,13 @@ export const weddingConfig: WeddingConfig = {
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
     },
     monogram: 'T & T',
-    monogramFull: 'T&H FOREVER',
+    monogramFull: 'T&T FOREVER',
+    // Con dấu sáp niêm phong 3D (Wax Seal) ở Màn hình Mở Thiệp
+    // Bạn có thể tùy biến chữ dập nổi phía trên và phía dưới tại đây:
+    waxSeal: {
+      textTop: 'T&T', // Chữ dập nổi phía trên (chữ lồng tên cô dâu chú rể)
+      textBottom: 'FOREVER', // Chữ dập nổi phía dưới (FOREVER, ALWAYS, ngày cưới...)
+    },
     coverDateFormatted: '28 ♦ 10 ♦ 2027',
     coverDateTag: 'SAVE OUR DATE',
     weddingDateSolar: '26 . 10 . 2027',

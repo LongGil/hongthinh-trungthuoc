@@ -233,20 +233,24 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                     }}
                   >
                     <span
-                      className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] drop-shadow-sm"
+                      className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] drop-shadow-sm select-none"
                       style={{
                         textShadow: '0 1px 2px rgba(0,0,0,0.7), 0 -1px 0 rgba(255,255,255,0.2)',
                       }}
                     >
-                      {config.couple.monogramFull.split(' ')[0]}
+                      {config.couple.waxSeal?.textTop ||
+                        config.couple.monogramFull?.split(' ')[0] ||
+                        'T&H'}
                     </span>
                     <span
-                      className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5"
+                      className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none"
                       style={{
                         textShadow: '0 1px 2px rgba(0,0,0,0.7)',
                       }}
                     >
-                      {config.couple.monogramFull.split(' ')[1] || 'FOREVER'}
+                      {config.couple.waxSeal?.textBottom ||
+                        config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
+                        'FOREVER'}
                     </span>
                   </div>
                 </div>
