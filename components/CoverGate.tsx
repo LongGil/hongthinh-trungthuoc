@@ -1,0 +1,371 @@
+'use client';
+
+import React, {useState, useEffect} from 'react';
+import {motion, AnimatePresence} from 'motion/react';
+import {Mail, Sparkles, Heart, Music, Music2, Share2, Volume2, Edit3, Check} from 'lucide-react';
+import {WeddingConfig} from '@/src/weddingConfig';
+import {ThemeColors} from '@/lib/themes';
+
+interface CoverGateProps {
+  config: WeddingConfig;
+  theme: ThemeColors;
+  guestName: string;
+  onOpen: () => void;
+  onUpdateGuestName: (newName: string) => void;
+  isOpen: boolean;
+}
+
+export const CoverGate: React.FC<CoverGateProps> = ({
+  config,
+  theme,
+  guestName,
+  onOpen,
+  onUpdateGuestName,
+  isOpen,
+}) => {
+  const [mounted, setMounted] = useState(false);
+  const [isEditingGuest, setIsEditingGuest] = useState(false);
+  const [tempName, setTempName] = useState(guestName);
+
+  useEffect(() => {
+    setMounted(true);
+    setTempName(guestName);
+  }, [guestName]);
+
+  const handleSaveName = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (tempName.trim()) {
+      onUpdateGuestName(tempName.trim());
+    }
+    setIsEditingGuest(false);
+  };
+
+  return (
+    <AnimatePresence>
+      {!isOpen && (
+        <motion.div
+          key="cover-gate"
+          initial={{opacity: 1, scale: 1, y: 0}}
+          exit={{
+            opacity: 0,
+            y: -40,
+            scale: 0.98,
+            transition: {duration: 0.85, ease: [0.22, 1, 0.36, 1]},
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          style={{backgroundColor: theme.bg}}
+        >
+          {/* Subtle Ambient Background Lighting */}
+          <div
+            className="absolute inset-0 pointer-events-none opacity-40"
+            style={{
+              background: `radial-gradient(circle at 50% 35%, ${theme.accentRose}33 0%, transparent 70%)`,
+            }}
+          />
+
+          {/* Invitation Card Outer Shell */}
+          <motion.div
+            initial={{opacity: 0, scale: 0.96, y: 20}}
+            animate={{opacity: 1, scale: 1, y: 0}}
+            transition={{duration: 0.7, ease: 'easeOut'}}
+            className="relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl transition-colors duration-500 my-auto"
+            style={{
+              backgroundColor: theme.cardBg,
+              border: `1.5px solid ${theme.accentGold}`,
+              boxShadow: `0 20px 50px -10px rgba(0,0,0,0.15), 0 0 0 1px ${theme.accentGold}40, inset 0 0 0 4px ${theme.cardBg}, inset 0 0 0 5px ${theme.accentGold}30`,
+            }}
+          >
+            {/* Ornate Corner Flourishes (Top-Left) */}
+            <div className="absolute top-2 left-2 w-7 h-7 pointer-events-none opacity-75">
+              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+                <path
+                  d="M2 14 C 2 6, 6 2, 14 2 M2 2 L 6 6 M8 2 C 8 8, 8 8, 2 8"
+                  stroke={theme.accentGold}
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="2" cy="2" r="1.5" fill={theme.accentGold} />
+              </svg>
+            </div>
+
+            {/* Ornate Corner Flourishes (Top-Right) */}
+            <div className="absolute top-2 right-2 w-7 h-7 pointer-events-none opacity-75">
+              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+                <path
+                  d="M30 14 C 30 6, 26 2, 18 2 M30 2 L 26 6 M24 2 C 24 8, 24 8, 30 8"
+                  stroke={theme.accentGold}
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="30" cy="2" r="1.5" fill={theme.accentGold} />
+              </svg>
+            </div>
+
+            {/* Ornate Corner Flourishes (Bottom-Left) */}
+            <div className="absolute bottom-2 left-2 w-7 h-7 pointer-events-none opacity-75">
+              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+                <path
+                  d="M2 18 C 2 26, 6 30, 14 30 M2 30 L 6 26 M8 30 C 8 24, 8 24, 2 24"
+                  stroke={theme.accentGold}
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="2" cy="30" r="1.5" fill={theme.accentGold} />
+              </svg>
+            </div>
+
+            {/* Ornate Corner Flourishes (Bottom-Right) */}
+            <div className="absolute bottom-2 right-2 w-7 h-7 pointer-events-none opacity-75">
+              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+                <path
+                  d="M30 18 C 30 26, 26 30, 18 30 M30 30 L 26 26 M24 30 C 24 24, 24 24, 30 24"
+                  stroke={theme.accentGold}
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="30" cy="30" r="1.5" fill={theme.accentGold} />
+              </svg>
+            </div>
+
+            {/* Top Eyebrow Header */}
+            <div className="space-y-1.5 pt-2">
+              <p
+                className="font-sans text-[11px] font-semibold tracking-[0.24em] uppercase"
+                style={{color: theme.accentGold}}
+              >
+                {config.couple.coverDateTag}
+              </p>
+
+              {/* Heart and delicate horizontal line dividers */}
+              <div className="flex items-center justify-center gap-3 py-0.5">
+                <span
+                  className="h-[1px] w-10 opacity-60"
+                  style={{backgroundColor: theme.accentGold}}
+                />
+                <Heart
+                  className="w-3.5 h-3.5 fill-current opacity-80"
+                  style={{color: theme.accentGold}}
+                />
+                <span
+                  className="h-[1px] w-10 opacity-60"
+                  style={{backgroundColor: theme.accentGold}}
+                />
+              </div>
+
+              <h2
+                className="font-sans text-[12px] font-semibold tracking-[0.2em] uppercase"
+                style={{color: theme.textSecondary}}
+              >
+                WEDDING INVITATION
+              </h2>
+
+              {/* Date Capsule */}
+              <div className="pt-1">
+                <span
+                  className="inline-block px-4 py-0.5 text-xs font-serif font-medium tracking-widest rounded-full"
+                  style={{
+                    backgroundColor: `${theme.accentGold}18`,
+                    color: theme.accentGold,
+                    border: `1px solid ${theme.accentGold}40`,
+                  }}
+                >
+                  {config.couple.coverDateFormatted}
+                </span>
+              </div>
+            </div>
+
+            {/* Couple Names */}
+            <div className="py-4 space-y-1">
+              <h1
+                className="font-serif text-3xl sm:text-4xl font-normal tracking-wide"
+                style={{color: theme.textPrimary}}
+              >
+                {config.couple.groom.name}
+              </h1>
+              <div className="py-0.5">
+                <span
+                  className="font-script text-2xl italic"
+                  style={{color: theme.accentGold}}
+                >
+                  &
+                </span>
+              </div>
+              <h1
+                className="font-serif text-3xl sm:text-4xl font-normal tracking-wide"
+                style={{color: theme.textPrimary}}
+              >
+                {config.couple.bride.name}
+              </h1>
+            </div>
+
+            {/* 3D Realistic Burgundy Wax Seal with Golden Emboss */}
+            <div className="my-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  onOpen();
+                }}
+                aria-label="Mở thiệp mời cưới"
+                className="group relative cursor-pointer focus:outline-none transition-transform hover:scale-105 active:scale-95"
+              >
+                {/* Ambient pulse effect behind wax seal */}
+                <div
+                  className="absolute inset-0 rounded-full blur-md animate-pulse opacity-60"
+                  style={{backgroundColor: `${theme.waxPrimary}80`}}
+                />
+
+                {/* Wax Seal Body */}
+                <div
+                  className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center transition-transform duration-300"
+                  style={{
+                    backgroundColor: theme.waxPrimary,
+                    background: `radial-gradient(circle at 35% 30%, ${theme.waxSecondary} 0%, ${theme.waxPrimary} 70%, #200407 100%)`,
+                    boxShadow: `0 14px 28px -4px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.35), inset 0 -3px 8px rgba(0,0,0,0.6)`,
+                    border: `1.5px solid ${theme.accentGold}60`,
+                  }}
+                >
+                  {/* Outer indented rim */}
+                  <div
+                    className="w-[84%] h-[84%] rounded-full flex flex-col items-center justify-center text-center p-2"
+                    style={{
+                      border: `1.5px dashed ${theme.accentGold}80`,
+                      boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(255,255,255,0.2)',
+                    }}
+                  >
+                    <span
+                      className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] drop-shadow-sm"
+                      style={{
+                        textShadow: '0 1px 2px rgba(0,0,0,0.7), 0 -1px 0 rgba(255,255,255,0.2)',
+                      }}
+                    >
+                      {config.couple.monogramFull.split(' ')[0]}
+                    </span>
+                    <span
+                      className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5"
+                      style={{
+                        textShadow: '0 1px 2px rgba(0,0,0,0.7)',
+                      }}
+                    >
+                      {config.couple.monogramFull.split(' ')[1] || 'FOREVER'}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            {/* Floral Motif Divider ✿ ✿ ✿ */}
+            <div className="flex items-center justify-center gap-2 py-2">
+              <span className="h-[1px] w-12 opacity-35" style={{backgroundColor: theme.accentGold}} />
+              <div className="flex gap-1.5 text-[10px]" style={{color: theme.accentGold}}>
+                <span>✿</span>
+                <span className="scale-125">✿</span>
+                <span>✿</span>
+              </div>
+              <span className="h-[1px] w-12 opacity-35" style={{backgroundColor: theme.accentGold}} />
+            </div>
+
+            {/* Personalized Guest Invitation Box */}
+            <div
+              className="mt-2 mb-4 p-4 rounded-xl relative transition-all"
+              style={{
+                backgroundColor: `${theme.bgLight}`,
+                border: `1px solid ${theme.cardBorder}`,
+              }}
+            >
+              <p
+                className="font-serif italic text-base sm:text-lg"
+                style={{color: theme.textSecondary}}
+              >
+                Trân trọng kính mời
+              </p>
+
+              {isEditingGuest ? (
+                <form onSubmit={handleSaveName} className="mt-2 flex items-center justify-center gap-2">
+                  <input
+                    type="text"
+                    value={tempName}
+                    onChange={(e) => setTempName(e.target.value)}
+                    placeholder="Nhập tên khách mời..."
+                    className="px-3 py-1 text-sm rounded-lg border text-center font-serif font-semibold focus:outline-none focus:ring-1"
+                    style={{
+                      backgroundColor: theme.bg,
+                      color: theme.textPrimary,
+                      borderColor: theme.accentGold,
+                    }}
+                    autoFocus
+                  />
+                  <button
+                    type="submit"
+                    className="p-1.5 rounded-lg text-white"
+                    style={{backgroundColor: theme.accentGold}}
+                    title="Lưu"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              ) : (
+                <div className="mt-1 flex items-center justify-center gap-2 group">
+                  <h3
+                    suppressHydrationWarning
+                    className="font-serif text-lg sm:text-xl font-bold tracking-tight"
+                    style={{color: theme.textPrimary}}
+                  >
+                    {(mounted && guestName) || config.rsvpConfig.defaultGuestName}
+                  </h3>
+                  <button
+                    onClick={() => setIsEditingGuest(true)}
+                    className="opacity-50 hover:opacity-100 p-1 rounded-full transition-opacity cursor-pointer"
+                    title="Đổi tên khách mời"
+                    style={{color: theme.accentGold}}
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+
+              <p
+                className="text-[12px] sm:text-[13px] leading-relaxed mt-2 opacity-85"
+                style={{color: theme.textSecondary}}
+              >
+                Tới dự hôn lễ và chung vui cùng đôi uyên ương trong ngày hạnh phúc viên mãn
+              </p>
+            </div>
+
+            {/* Ceremonial Open Button */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  onOpen();
+                }}
+                className="w-full py-3.5 px-6 rounded-xl font-sans text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg"
+                style={{
+                  backgroundColor: theme.buttonBg,
+                  color: theme.buttonText,
+                  border: `1px solid ${theme.accentGold}90`,
+                  boxShadow: `0 8px 20px -4px rgba(0,0,0,0.25)`,
+                }}
+              >
+                <Mail className="w-4 h-4 opacity-90" />
+                <span>Mở Thiệp Mời</span>
+                <Sparkles className="w-4 h-4 text-[#D4AF37] animate-pulse" />
+              </button>
+            </div>
+
+            {/* Subtle Music Hint */}
+            <p
+              className="text-[11px] font-sans tracking-wide mt-3.5 flex items-center justify-center gap-1.5 opacity-80"
+              style={{color: theme.textSecondary}}
+            >
+              <Music className="w-3 h-3 text-[#D4AF37]" />
+              <span>Chạm để mở thiệp cùng giai điệu tình yêu</span>
+              <Music className="w-3 h-3 text-[#D4AF37]" />
+            </p>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default CoverGate;

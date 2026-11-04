@@ -1,0 +1,6 @@
+{
+  "name": "Thiệp Cưới Cao Cấp - Atelier Romance",
+  "description": "Thiệp mời cưới cao cấp chuẩn Mobile-First phong cách báo chí nghệ thuật với giao diện sang trọng, mở thiệp nghệ thuật, countdown, chuyện tình yêu, album ảnh và RSVP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

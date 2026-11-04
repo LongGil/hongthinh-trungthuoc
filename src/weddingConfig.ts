@@ -1,0 +1,305 @@
+export type WeddingTheme = 'romantic' | 'traditional' | 'minimal' | 'luxury';
+
+export interface Milestone {
+  id: string;
+  time: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  imageShape?: 'arch' | 'rounded' | 'rectangle';
+}
+
+export interface WeddingEvent {
+  id: string;
+  type: string;
+  name: string;
+  time: string;
+  solarDate: string;
+  lunarDate: string;
+  venue: string;
+  address: string;
+  mapEmbedUrl: string;
+  googleMapsUrl: string;
+  calendarTitle: string;
+  dressCode?: string;
+  iconType: 'vu-quy' | 'thanh-hon' | 'tiec-cuoi';
+}
+
+export interface GuestbookEntry {
+  id: string;
+  name: string;
+  relation: string;
+  side: 'groom' | 'bride' | 'both';
+  message: string;
+  attendance: 'attending' | 'not_attending';
+  guestCount: number;
+  createdAt: string;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  url: string;
+  title: string;
+  aspect: 'portrait' | 'landscape' | 'square' | 'arch';
+  caption?: string;
+  quote?: string;
+}
+
+export interface WeddingConfig {
+  theme: WeddingTheme;
+  meta: {
+    title: string;
+    description: string;
+  };
+  couple: {
+    groom: {
+      name: string;
+      fullName: string;
+      roleTitle: string;
+      familyOrder: string;
+      parents: {
+        father: string;
+        mother: string;
+      };
+      quote: string;
+      avatar: string;
+    };
+    bride: {
+      name: string;
+      fullName: string;
+      roleTitle: string;
+      familyOrder: string;
+      parents: {
+        father: string;
+        mother: string;
+      };
+      quote: string;
+      avatar: string;
+    };
+    monogram: string;
+    monogramFull: string;
+    coverDateFormatted: string;
+    coverDateTag: string;
+    weddingDateSolar: string;
+    weddingDateLunar: string;
+    weddingDateTimestamp: string;
+    locationShort: string;
+    heroImage: string;
+    thanksImage: string;
+  };
+  audio: {
+    title: string;
+    artist: string;
+    src: string;
+  };
+  events: WeddingEvent[];
+  loveStory: Milestone[];
+  gallery: GalleryPhoto[];
+  initialGuestbook: GuestbookEntry[];
+  rsvpConfig: {
+    deadline: string;
+    defaultGuestName: string;
+  };
+}
+
+export const weddingConfig: WeddingConfig = {
+  theme: 'romantic',
+  meta: {
+    title: 'Thiệp Mời Cưới · Trung Thuộc & Hồng Thịnh',
+    description: 'Trân trọng kính mời quý khách tới tham dự lễ thành hôn của Trung Thuộc & Hồng Thịnh.',
+  },
+  couple: {
+    groom: {
+      name: 'Trung Thuộc',
+      fullName: 'Nguyễn Trung Thuộc',
+      roleTitle: 'GROOM · CHÚ RỂ',
+      familyOrder: 'Trưởng nam',
+      parents: {
+        father: 'Nguyễn Văn An',
+        mother: 'Lê Thị Mai',
+      },
+      quote: 'Chúng ta tìm thấy nhau không phải để lấp đầy những khoảng trống mà là cùng nhau sẻ chia mọi khoảnh khắc diệu kỳ.',
+      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80',
+    },
+    bride: {
+      name: 'Hồng Thịnh',
+      fullName: 'Trần Hồng Thịnh',
+      roleTitle: 'BRIDE · CÔ DÂU',
+      familyOrder: 'Út nữ',
+      parents: {
+        father: 'Trần Quốc Dũng',
+        mother: 'Phạm Thị Lan',
+      },
+      quote: 'Có anh bên cạnh, mỗi hành trình đều trở nên ấm áp và bình yên hơn bao giờ hết.',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+    },
+    monogram: 'T & T',
+    monogramFull: 'T&H FOREVER',
+    coverDateFormatted: '28 ♦ 10 ♦ 2027',
+    coverDateTag: 'SAVE OUR DATE',
+    weddingDateSolar: '26 . 10 . 2027',
+    weddingDateLunar: 'Nhằm ngày 06 tháng 09 năm Đinh Mùi',
+    weddingDateTimestamp: '2026-12-20T18:00:00',
+    locationShort: 'Hà Nội · Việt Nam',
+    heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
+    thanksImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80',
+  },
+  audio: {
+    title: 'Until I Found You (Acoustic Piano)',
+    artist: 'Wedding Melodies',
+    src: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3',
+  },
+  events: [
+    {
+      id: 'vu-quy',
+      type: 'NHÀ GÁI',
+      name: 'Lễ Vu Quy',
+      time: '09:00',
+      solarDate: '24.10.2025',
+      lunarDate: 'Nhằm ngày 04/09 năm Ất Tỵ',
+      venue: 'Tư Gia Nhà Gái',
+      address: 'Số 12 Phường Đầm Trĩ, Tây Hồ, Hà Nội',
+      mapEmbedUrl: 'https://maps.google.com/maps?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i&t=&z=15&ie=UTF8&iwloc=&output=embed',
+      googleMapsUrl: 'https://maps.google.com/?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i',
+      calendarTitle: 'Lễ Vu Quy - Trung Thuộc & Hồng Thịnh',
+      dressCode: 'Trang phục lịch sự: Trắng, Kem, Pastel',
+      iconType: 'vu-quy',
+    },
+    {
+      id: 'tiec-cuoi',
+      type: 'DẠ TIỆC',
+      name: 'Tiệc Cưới',
+      time: '18:00',
+      solarDate: '24.10.2025',
+      lunarDate: 'Nhằm ngày 04/09 năm Ất Tỵ',
+      venue: 'The Grand Palace',
+      address: 'Số 98 Phố Hoàng Diệu, Ba Đình, Hà Nội',
+      mapEmbedUrl: 'https://maps.google.com/maps?q=98+Ho%C3%A0ng+Di%E1%BB%87u,+Ba+%C4%90%C3%ACnh,+H%C3%A0+N%E1%BB%99i&t=&z=15&ie=UTF8&iwloc=&output=embed',
+      googleMapsUrl: 'https://maps.google.com/?q=98+Ho%C3%A0ng+Di%E1%BB%87u,+Ba+%C4%90%C3%ACnh,+H%C3%A0+N%E1%BB%99i',
+      calendarTitle: 'Tiệc Cưới Báo Hỷ - Trung Thuộc & Hồng Thịnh',
+      dressCode: 'Formal / Áo Dài / Váy Dạ Hội thanh lịch',
+      iconType: 'tiec-cuoi',
+    },
+  ],
+  loveStory: [
+    {
+      id: 'first-meet',
+      time: 'THÁNG 04, 2020',
+      title: 'Lần đầu gặp gỡ ngẫu nhiên',
+      subtitle: 'The First Spark',
+      description: 'Tại quán cà phê nhỏ ven hồ Tây trong một chiều mưa Hà Nội, một cuốn sách vô tình đánh rơi đã mở ra cả một câu chuyện trò không dứt giữa hai người xa lạ.',
+      image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
+      imageShape: 'rectangle',
+    },
+    {
+      id: 'confession',
+      time: 'THÁNG 12, 2022',
+      title: 'Lời tỏ tình dưới tán thông',
+      subtitle: 'The Confession',
+      description: 'Chuyến đi Đà Lạt đầu tiên trong sớm mai sương mờ. Lời tỏ tình mộc mạc được trao đi giữa muôn vàn tiếng thông reo bạt ngàn của cao nguyên.',
+      image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
+      imageShape: 'rectangle',
+    },
+    {
+      id: 'proposal',
+      time: 'THÁNG 11, 2024',
+      title: "Khoảnh khắc 'Em đồng ý'",
+      subtitle: 'The Proposal',
+      description: 'Bên bờ biển Phú Quốc lúc hoàng hôn buông nhuộm hồng chân mây, chiếc nhẫn được trao trong niềm xúc động vỡ oà của cả hai trái tim.',
+      image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80',
+      imageShape: 'arch',
+    },
+    {
+      id: 'forever-home',
+      time: 'THÁNG 10, 2025',
+      title: 'Về Chung Một Mái Nhà',
+      subtitle: 'Forever Begins',
+      description: 'Khép lại những năm tháng hẹn hò ngọt ngào để cùng nhau viết tiếp một hành trình dài lâu, trọn vẹn và sắt son.',
+      image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+      imageShape: 'rounded',
+    },
+  ],
+  gallery: [
+    {
+      id: 'gal-1',
+      url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85',
+      title: 'Hanoi Heritage · Autumn 2025',
+      aspect: 'arch',
+      caption: 'Khoảnh khắc trao lời hẹn ước dưới mái vòm cổ kính Hà Nội.',
+    },
+    {
+      id: 'gal-2',
+      url: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80',
+      title: 'Chiếc Nhẫn Hẹn Ước',
+      aspect: 'square',
+      caption: 'Kỷ vật minh chứng cho lời hứa trọn đời bên nhau.',
+    },
+    {
+      id: 'gal-3',
+      url: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=80',
+      title: 'Hoa Cưới Tinh Khôi',
+      aspect: 'square',
+      quote: 'Từng chi tiết nhỏ gắn kết một tình yêu vẹn tròn.',
+    },
+    {
+      id: 'gal-4',
+      url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80',
+      title: 'Nụ Cười Hạnh Phúc',
+      aspect: 'portrait',
+      caption: 'Nụ cười rạng ngời trong ngày trọng đại nhất đời mình.',
+    },
+    {
+      id: 'gal-5',
+      url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
+      title: 'Bước Cùng Nhau',
+      aspect: 'portrait',
+      caption: 'Nắm tay nhau đi qua ngàn giông bão, hướng về bình yên.',
+    },
+    {
+      id: 'gal-6',
+      url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80',
+      title: 'Hoàng Hôn Tình Yêu',
+      aspect: 'landscape',
+      caption: 'Nguyện cùng người ngắm vạn ánh tà dương.',
+    },
+  ],
+  initialGuestbook: [
+    {
+      id: 'gb-1',
+      name: 'Mai Linh & Đức Anh',
+      relation: 'Bạn Thân Cô Dâu',
+      side: 'bride',
+      message: 'Chúc mừng hai bạn thân yêu! Ngắm ảnh cưới mà xúc động quá. Chúc Thuộc và Thịnh một đời bình an, trăm năm hạnh phúc vẹn tròn nhé!',
+      attendance: 'attending',
+      guestCount: 2,
+      createdAt: 'Hôm nay',
+    },
+    {
+      id: 'gb-2',
+      name: 'Hoàng Quân',
+      relation: 'Đồng Nghiệp Chú Rể',
+      side: 'groom',
+      message: 'Mừng chú rể Thuộc đã rước được cô dâu tuyệt vời nhất về dinh. Hẹn gặp hai bạn ở The Grand Palace quẩy hết mình nha!',
+      attendance: 'attending',
+      guestCount: 1,
+      createdAt: 'Hôm qua',
+    },
+    {
+      id: 'gb-3',
+      name: 'Gia Đình Bác Tuấn (Đà Nẵng)',
+      relation: 'Họ Hàng Nhà Trai',
+      side: 'groom',
+      message: 'Bác chúc hai cháu trăm năm đầu bạc răng long, thuận vợ thuận chồng tát biển đông cũng cạn. Hai bác sẽ có mặt sớm chung vui!',
+      attendance: 'attending',
+      guestCount: 2,
+      createdAt: '2 ngày trước',
+    },
+  ],
+  rsvpConfig: {
+    deadline: '2025-10-20',
+    defaultGuestName: 'Quý khách và Gia đình',
+  },
+};
+
+export default weddingConfig;

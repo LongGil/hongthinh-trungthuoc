@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-script: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Architectural cathedral arches */
+.cathedral-arch {
+  border-radius: 999px 999px 0.75rem 0.75rem;
+}
+
+.cathedral-arch-top {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+/* Vinyl rotation animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+.animate-spin-pause {
+  animation-play-state: paused;
+}
+
+/* Subtle luxury wax seal and glow */
+.wax-seal-shadow {
+  box-shadow: 
+    0 12px 28px -6px rgba(120, 29, 42, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.wax-seal-inner {
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.5),
+    0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+/* Paper card subtle luxury shadow */
+.stationery-card-shadow {
+  box-shadow: 
+    0 20px 40px -15px rgba(74, 59, 62, 0.08),
+    0 1px 3px rgba(212, 175, 55, 0.15);
+}
+
+/* Gold shimmer gradient */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #d4af37 0%, #edd88b 50%, #c49a26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
