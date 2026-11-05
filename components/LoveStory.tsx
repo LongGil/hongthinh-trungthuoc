@@ -117,7 +117,7 @@ export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.9, delay: 0.25 }}
-                      className="absolute -bottom-24 sm:-bottom-28 -left-4 sm:-left-6 w-36 sm:w-44 h-56 sm:h-64 pointer-events-none select-none z-20 drop-shadow-sm"
+                      className="absolute -bottom-28 sm:-bottom-30 -left-6 sm:-left-8 w-32 sm:w-36 h-52 sm:h-56 pointer-events-none select-none z-20 drop-shadow-sm"
                     >
                       <Image
                         src={theme.loveStoryDecoration}
