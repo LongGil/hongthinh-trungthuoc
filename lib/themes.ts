@@ -21,6 +21,7 @@ export interface ThemeColors {
   buttonHover: string;
   navBg: string;
   isDark?: boolean;
+  watercolorBg: string;
 }
 
 export const THEMES: Record<WeddingTheme, ThemeColors> = {
@@ -45,6 +46,13 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     buttonHover: '#382B2D',
     navBg: 'rgba(255, 253, 249, 0.92)',
     isDark: false,
+    watercolorBg: `
+      radial-gradient(at 15% 15%, rgba(232, 197, 200, 0.45) 0px, transparent 55%),
+      radial-gradient(at 85% 18%, rgba(212, 175, 55, 0.16) 0px, transparent 50%),
+      radial-gradient(at 50% 60%, rgba(250, 246, 238, 0.85) 0px, transparent 65%),
+      radial-gradient(at 80% 85%, rgba(232, 197, 200, 0.38) 0px, transparent 55%),
+      radial-gradient(at 10% 90%, rgba(212, 175, 55, 0.14) 0px, transparent 50%)
+    `,
   },
   traditional: {
     id: 'traditional',
@@ -67,6 +75,13 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     buttonHover: '#610F17',
     navBg: 'rgba(253, 247, 244, 0.92)',
     isDark: false,
+    watercolorBg: `
+      radial-gradient(at 12% 12%, rgba(201, 59, 71, 0.18) 0px, transparent 55%),
+      radial-gradient(at 88% 15%, rgba(217, 155, 38, 0.22) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(253, 247, 244, 0.75) 0px, transparent 60%),
+      radial-gradient(at 82% 85%, rgba(201, 59, 71, 0.15) 0px, transparent 55%),
+      radial-gradient(at 15% 90%, rgba(217, 155, 38, 0.18) 0px, transparent 48%)
+    `,
   },
   minimal: {
     id: 'minimal',
@@ -89,6 +104,13 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     buttonHover: '#253227',
     navBg: 'rgba(249, 250, 247, 0.92)',
     isDark: false,
+    watercolorBg: `
+      radial-gradient(at 15% 10%, rgba(200, 214, 199, 0.45) 0px, transparent 55%),
+      radial-gradient(at 85% 22%, rgba(125, 150, 130, 0.25) 0px, transparent 50%),
+      radial-gradient(at 50% 65%, rgba(240, 244, 239, 0.8) 0px, transparent 65%),
+      radial-gradient(at 18% 85%, rgba(125, 150, 130, 0.22) 0px, transparent 50%),
+      radial-gradient(at 82% 90%, rgba(200, 214, 199, 0.35) 0px, transparent 48%)
+    `,
   },
   luxury: {
     id: 'luxury',
@@ -111,5 +133,12 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     buttonHover: '#D4AF37',
     navBg: 'rgba(14, 20, 34, 0.92)',
     isDark: true,
+    watercolorBg: `
+      radial-gradient(at 18% 12%, rgba(47, 67, 98, 0.7) 0px, transparent 60%),
+      radial-gradient(at 85% 18%, rgba(229, 192, 123, 0.24) 0px, transparent 50%),
+      radial-gradient(at 50% 52%, rgba(20, 30, 51, 0.6) 0px, transparent 65%),
+      radial-gradient(at 82% 82%, rgba(47, 67, 98, 0.55) 0px, transparent 55%),
+      radial-gradient(at 15% 88%, rgba(229, 192, 123, 0.16) 0px, transparent 48%)
+    `,
   },
 };

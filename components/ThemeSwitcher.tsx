@@ -82,6 +82,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                     }`}
                     style={{
                       backgroundColor: t.bg,
+                      backgroundImage: t.watercolorBg,
                       borderColor: isSelected ? t.accentGold : t.cardBorder,
                       color: t.textPrimary,
                     }}

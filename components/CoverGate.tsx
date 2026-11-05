@@ -72,7 +72,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             transition: {duration: 0.85, ease: [0.22, 1, 0.36, 1]},
           }}
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          style={{backgroundColor: theme.bg}}
+          style={{backgroundColor: theme.bg, backgroundImage: theme.watercolorBg}}
         >
           {/* Floating Gold Dust & Petals Simulation */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
@@ -158,9 +158,10 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                   : {rotateX: 0, opacity: 1, y: 0}
               }
               transition={{duration: 0.6, ease: 'easeInOut'}}
-              style={{transformOrigin: 'top center', perspective: 1000}}
               className="absolute -top-3 left-4 right-4 h-6 rounded-t-xl pointer-events-none border-t border-x"
               style={{
+                transformOrigin: 'top center',
+                perspective: 1000,
                 backgroundColor: `${theme.accentGold}15`,
                 borderColor: `${theme.accentGold}40`,
               }}

@@ -107,9 +107,10 @@ function WeddingAppContent() {
 
   return (
     <div
-      className="min-h-screen transition-colors duration-500 relative flex flex-col justify-start items-center"
+      className="min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center"
       style={{
         backgroundColor: activeTheme.bg,
+        backgroundImage: activeTheme.watercolorBg,
         color: activeTheme.textPrimary,
       }}
     >
@@ -124,7 +125,13 @@ function WeddingAppContent() {
       />
 
       {/* State 2: Main Asymmetric Editorial Layout (max-w-[480px] centered mobile-first) */}
-      <main className="w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl" style={{backgroundColor: activeTheme.bg}}>
+      <main
+        className="w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl transition-all duration-700"
+        style={{
+          backgroundColor: activeTheme.bg,
+          backgroundImage: activeTheme.watercolorBg,
+        }}
+      >
         {/* Top Header Navbar */}
         <Navbar
           config={weddingConfig}
