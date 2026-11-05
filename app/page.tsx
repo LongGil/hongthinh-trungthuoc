@@ -1,25 +1,26 @@
 'use client';
 
-import React, {useState, useEffect, useRef, Suspense} from 'react';
+import React, {useState, useEffect, useRef, useCallback} from 'react';
+import dynamic from 'next/dynamic';
 import {motion, AnimatePresence} from 'motion/react';
-import {useSearchParams} from 'next/navigation';
 import weddingConfig, {WeddingTheme} from '@/src/weddingConfig';
 import {THEMES, ThemeColors} from '@/lib/themes';
 import {CoverGate} from '@/components/CoverGate';
 import {Navbar} from '@/components/Navbar';
 import {HeroSection} from '@/components/HeroSection';
 import {FamilyIntro} from '@/components/FamilyIntro';
-import {LoveStory} from '@/components/LoveStory';
-import {EventSchedule} from '@/components/EventSchedule';
-import {PhotoGallery} from '@/components/PhotoGallery';
-import {RSVPAndGuestbook} from '@/components/RSVPAndGuestbook';
-import {MusicPlayer} from '@/components/MusicPlayer';
-import {BottomNav} from '@/components/BottomNav';
-import {QuickInviteModal} from '@/components/QuickInviteModal';
-import {ThemeSwitcher} from '@/components/ThemeSwitcher';
 
-function WeddingAppContent() {
-  const searchParams = useSearchParams();
+// Code-split below-the-fold sections & modals for faster First Load JS
+const LoveStory = dynamic(() => import('@/components/LoveStory'));
+const EventSchedule = dynamic(() => import('@/components/EventSchedule'));
+const PhotoGallery = dynamic(() => import('@/components/PhotoGallery'));
+const RSVPAndGuestbook = dynamic(() => import('@/components/RSVPAndGuestbook'));
+const MusicPlayer = dynamic(() => import('@/components/MusicPlayer'));
+const BottomNav = dynamic(() => import('@/components/BottomNav'));
+const QuickInviteModal = dynamic(() => import('@/components/QuickInviteModal'), {ssr: false});
+const ThemeSwitcher = dynamic(() => import('@/components/ThemeSwitcher'), {ssr: false});
+
+export default function Page() {
   const [mounted, setMounted] = useState<boolean>(false);
   const [guestName, setGuestName] = useState<string>(weddingConfig.rsvpConfig.defaultGuestName);
   const [isOpenCover, setIsOpenCover] = useState<boolean>(false);
@@ -30,7 +31,7 @@ function WeddingAppContent() {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Read URL query parameter for personalized invitation (?to=... or ?guest=...)
+  // Read URL query parameter for personalized invitation (?to=... or ?guest=...) without blocking SSR
   useEffect(() => {
     setMounted(true);
     if (typeof window !== 'undefined') {
@@ -38,31 +39,50 @@ function WeddingAppContent() {
       const to = params.get('to') || params.get('guest') || params.get('name');
       if (to && to.trim()) {
         setGuestName(to.trim());
-        return;
       }
     }
-    const toParam = searchParams.get('to') || searchParams.get('guest') || searchParams.get('name');
-    if (toParam && toParam.trim()) {
-      setGuestName(toParam.trim());
-    }
-  }, [searchParams]);
+  }, []);
 
-  // Audio setup
+  // Deferred Audio setup & background chunk prefetching during browser idle time
   useEffect(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio(weddingConfig.audio.src);
-      audioRef.current.loop = true;
-      audioRef.current.preload = 'auto';
+      const audio = new Audio();
+      audio.preload = 'none';
+      audio.loop = true;
+      audio.src = weddingConfig.audio.src;
+      audioRef.current = audio;
     }
 
+    const warmUpResources = () => {
+      // Gently warm up audio metadata & below-the-fold JS chunks after CoverGate has painted
+      if (audioRef.current && audioRef.current.preload === 'none') {
+        audioRef.current.preload = 'metadata';
+      }
+      void import('@/components/LoveStory');
+      void import('@/components/EventSchedule');
+      void import('@/components/PhotoGallery');
+      void import('@/components/RSVPAndGuestbook');
+      void import('@/components/MusicPlayer');
+      void import('@/components/BottomNav');
+    };
+
+    const timer = setTimeout(() => {
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(warmUpResources, {timeout: 2000});
+      } else {
+        warmUpResources();
+      }
+    }, 600);
+
     return () => {
+      clearTimeout(timer);
       if (audioRef.current) {
         audioRef.current.pause();
       }
     };
   }, []);
 
-  const handleOpenCover = () => {
+  const handleOpenCover = useCallback(() => {
     setIsOpenCover(true);
 
     // Auto-play audio on user gesture
@@ -77,57 +97,70 @@ function WeddingAppContent() {
           setIsPlaying(false);
         });
     }
-  };
+  }, []);
 
-  const handleToggleMusic = () => {
+  const handleToggleMusic = useCallback(() => {
     if (!audioRef.current) return;
 
-    if (isPlaying) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      audioRef.current
-        .play()
-        .then(() => {
-          setIsPlaying(true);
-        })
-        .catch(() => {
-          setIsPlaying(false);
-        });
-    }
-  };
+    setIsPlaying((prevPlaying) => {
+      if (prevPlaying) {
+        audioRef.current?.pause();
+        return false;
+      } else {
+        audioRef.current
+          ?.play()
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            setIsPlaying(false);
+          });
+        return true;
+      }
+    });
+  }, []);
 
-  const handleExploreClick = () => {
+  const handleExploreClick = useCallback(() => {
     const el = document.getElementById('story-intro');
     if (el) {
       el.scrollIntoView({behavior: 'smooth'});
     }
-  };
+  }, []);
+
+  const handleCloseCover = useCallback(() => {
+    setIsOpenCover(false);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  }, []);
+
+  const handleOpenShareModal = useCallback(() => setIsShareModalOpen(true), []);
+  const handleCloseShareModal = useCallback(() => setIsShareModalOpen(false), []);
+  const handleOpenThemeModal = useCallback(() => setIsThemeModalOpen(true), []);
+  const handleCloseThemeModal = useCallback(() => setIsThemeModalOpen(false), []);
 
   const activeTheme: ThemeColors = THEMES[currentTheme] || THEMES.romantic;
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-500 relative flex flex-col justify-start items-center w-full overflow-x-clip paper-texture ${
-        activeTheme.isDark ? 'paper-texture-dark' : ''
-      }`}
+      className="min-h-screen transition-colors duration-500 relative flex flex-col justify-start items-center w-full overflow-x-clip"
       style={{
         backgroundColor: activeTheme.bg,
         backgroundImage: activeTheme.watercolorBg,
         color: activeTheme.textPrimary,
       }}
     >
-      {/* State 1: Cover Gate / Splash Gate */}
+      {/* State 1: Cover Gate / Splash Gate (SSR pre-rendered for instant FCP/LCP) */}
       <CoverGate
         config={weddingConfig}
         theme={activeTheme}
         guestName={mounted ? guestName : weddingConfig.rsvpConfig.defaultGuestName}
         onOpen={handleOpenCover}
-        onUpdateGuestName={(name) => setGuestName(name)}
+        onUpdateGuestName={setGuestName}
         isOpen={isOpenCover}
       />
 
-      {/* State 2: Main Asymmetric Editorial Layout (max-w-[480px] centered mobile-first) */}
+      {/* State 2: Main Asymmetric Editorial Layout (max-w-[500px] centered mobile-first) */}
       <AnimatePresence>
         {isOpenCover && (
           <motion.main
@@ -135,7 +168,7 @@ function WeddingAppContent() {
             initial={{opacity: 0, y: 16}}
             animate={{opacity: 1, y: 0}}
             exit={{opacity: 0, y: 16}}
-            transition={{duration: 0.8, ease: [0.22, 1, 0.36, 1]}}
+            transition={{duration: 0.7, ease: [0.22, 1, 0.36, 1]}}
             className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl overflow-x-clip paper-texture ${
               activeTheme.isDark ? 'paper-texture-dark' : ''
             }`}
@@ -150,9 +183,9 @@ function WeddingAppContent() {
               theme={activeTheme}
               isPlaying={isPlaying}
               onToggleMusic={handleToggleMusic}
-              onOpenCover={() => setIsOpenCover(false)}
-              onOpenShareModal={() => setIsShareModalOpen(true)}
-              onOpenThemeModal={() => setIsThemeModalOpen(true)}
+              onOpenCover={handleCloseCover}
+              onOpenShareModal={handleOpenShareModal}
+              onOpenThemeModal={handleOpenThemeModal}
             />
 
             {/* 1. Hero Section */}
@@ -210,39 +243,28 @@ function WeddingAppContent() {
       {isOpenCover && (
         <BottomNav
           theme={activeTheme}
-          onOpenCover={() => {
-            setIsOpenCover(false);
-            window.scrollTo({top: 0, behavior: 'smooth'});
-          }}
-          onOpenShareModal={() => setIsShareModalOpen(true)}
+          onOpenCover={handleCloseCover}
+          onOpenShareModal={handleOpenShareModal}
         />
       )}
 
       {/* Quick Invite Link Generator Modal */}
       <QuickInviteModal
         isOpen={isShareModalOpen}
-        onClose={() => setIsShareModalOpen(false)}
+        onClose={handleCloseShareModal}
         theme={activeTheme}
         currentGuestName={guestName}
-        onSelectGuest={(name) => setGuestName(name)}
+        onSelectGuest={setGuestName}
       />
 
       {/* Theme Switcher Modal */}
       <ThemeSwitcher
         isOpen={isThemeModalOpen}
-        onClose={() => setIsThemeModalOpen(false)}
+        onClose={handleCloseThemeModal}
         currentTheme={currentTheme}
-        onSelectTheme={(theme) => setCurrentTheme(theme)}
+        onSelectTheme={setCurrentTheme}
         activeThemeColors={activeTheme}
       />
     </div>
-  );
-}
-
-export default function Page() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFFDF9]" />}>
-      <WeddingAppContent />
-    </Suspense>
   );
 }

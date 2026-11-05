@@ -22,9 +22,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   const isManualScrolling = useRef<boolean>(false);
   const scrollLockTimer = useRef<NodeJS.Timeout | null>(null);
 
-  // Smooth & optimized active section detection via requestAnimationFrame & getBoundingClientRect
+  // Smooth & optimized active section detection via requestAnimationFrame & cached element refs
   useEffect(() => {
     let ticking = false;
+    let rsvpEl: HTMLElement | null = null;
+    let eventsEl: HTMLElement | null = null;
+    let storyEl: HTMLElement | null = null;
 
     const updateActiveSection = () => {
       if (isManualScrolling.current) {
@@ -32,23 +35,23 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         return;
       }
 
-      const rsvpEl = document.getElementById('rsvp');
-      const eventsEl = document.getElementById('events');
-      const storyEl = document.getElementById('love-story');
+      if (!rsvpEl) rsvpEl = document.getElementById('rsvp');
+      if (!eventsEl) eventsEl = document.getElementById('events');
+      if (!storyEl) storyEl = document.getElementById('love-story');
 
       // Natural reading eye level (around 40% from top of viewport)
       const triggerPoint = window.innerHeight * 0.4;
 
+      let nextTab: TabType = 'invite';
       if (rsvpEl && rsvpEl.getBoundingClientRect().top <= triggerPoint) {
-        setActiveTab('rsvp');
+        nextTab = 'rsvp';
       } else if (eventsEl && eventsEl.getBoundingClientRect().top <= triggerPoint) {
-        setActiveTab('events');
+        nextTab = 'events';
       } else if (storyEl && storyEl.getBoundingClientRect().top <= triggerPoint) {
-        setActiveTab('story');
-      } else {
-        setActiveTab('invite');
+        nextTab = 'story';
       }
 
+      setActiveTab((prev) => (prev === nextTab ? prev : nextTab));
       ticking = false;
     };
 

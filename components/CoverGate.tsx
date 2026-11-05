@@ -80,33 +80,45 @@ export const CoverGate: React.FC<CoverGateProps> = ({
           initial={{opacity: 1, scale: 1, y: 0}}
           exit={{
             opacity: 0,
-            y: -35,
-            scale: 1.04,
-            filter: 'blur(8px)',
-            transition: {duration: 0.85, ease: [0.22, 1, 0.36, 1]},
+            y: -32,
+            scale: 1.03,
+            transition: {duration: 0.7, ease: [0.22, 1, 0.36, 1]},
           }}
-          className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto paper-texture ${
-            theme.isDark ? 'paper-texture-dark' : ''
-          }`}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto will-change-[transform,opacity]"
           style={{
             position: 'fixed',
             backgroundColor: theme.bg,
             backgroundImage: theme.watercolorBg,
           }}
         >
-          {/* Floating Gold Dust & Petals Simulation */}
+          {/* Preload Hero Image silently in background after CoverGate mounts */}
+          {mounted && config.couple.heroImage && (
+            <div
+              className="fixed -z-50 w-px h-px overflow-hidden opacity-0 pointer-events-none"
+              aria-hidden="true"
+            >
+              <Image
+                src={config.couple.heroImage}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+              />
+            </div>
+          )}
+
+          {/* Floating Gold Dust & Petals Simulation (GPU-optimized) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-            {[...Array(16)].map((_, i) => {
-              const leftPos = (i * 6.25 + (i % 3) * 2) % 96;
-              const duration = 9 + (i % 5) * 2.5;
-              const delay = (i % 7) * 1.2;
-              const size = (i % 3 === 0) ? 14 : (i % 2 === 0) ? 10 : 7;
+            {[...Array(10)].map((_, i) => {
+              const leftPos = (i * 9.5 + (i % 3) * 3) % 94;
+              const duration = 9.5 + (i % 5) * 2.2;
+              const delay = (i % 5) * 1.1;
+              const size = i % 3 === 0 ? 14 : i % 2 === 0 ? 10 : 8;
               const isPetal = i % 2 === 0;
 
               return (
                 <div
                   key={i}
-                  className="absolute -top-6 animate-drift pointer-events-none"
+                  className="absolute -top-6 animate-drift pointer-events-none select-none"
                   style={{
                     left: `${leftPos}%`,
                     animationDuration: `${duration}s`,
@@ -118,8 +130,8 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                     <span
                       style={{
                         fontSize: `${size}px`,
-                        color: `${theme.accentGold}`,
-                        filter: 'drop-shadow(0 2px 4px rgba(212,175,55,0.3))',
+                        color: theme.accentGold,
+                        textShadow: '0 2px 4px rgba(212,175,55,0.28)',
                       }}
                     >
                       🌸
@@ -129,7 +141,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                       style={{
                         fontSize: `${size}px`,
                         color: theme.accentGold,
-                        filter: 'drop-shadow(0 0 6px rgba(255,235,160,0.8))',
+                        textShadow: '0 0 5px rgba(255,235,160,0.75)',
                       }}
                     >
                       ♥
@@ -390,9 +402,9 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 {/* 360-Degree Ceremonial Flower & Sparkle Burst */}
                 {isCeremonyOpening && (
                   <div className="absolute inset-0 pointer-events-none z-30 flex items-center justify-center">
-                    {[...Array(24)].map((_, idx) => {
-                      const angle = (idx / 24) * 2 * Math.PI;
-                      const distance = 85 + (idx % 4) * 35;
+                    {[...Array(16)].map((_, idx) => {
+                      const angle = (idx / 16) * 2 * Math.PI;
+                      const distance = 85 + (idx % 4) * 32;
                       const x = Math.cos(angle) * distance;
                       const y = Math.sin(angle) * distance;
                       const isFlower = idx % 2 === 0;
@@ -404,14 +416,14 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                             x,
                             y,
                             opacity: [1, 1, 0],
-                            scale: [0.4, 1.25, 0.3],
+                            scale: [0.4, 1.2, 0.3],
                             rotate: 180 + idx * 30,
                           }}
-                          transition={{duration: 0.75, ease: 'easeOut'}}
-                          className="absolute text-xs sm:text-sm select-none"
+                          transition={{duration: 0.7, ease: 'easeOut'}}
+                          className="absolute text-xs sm:text-sm select-none will-change-transform"
                           style={{
                             color: theme.accentGold,
-                            filter: `drop-shadow(0 0 6px ${theme.accentGold}95)`,
+                            textShadow: `0 0 6px ${theme.accentGold}`,
                           }}
                         >
                           {isFlower ? '🌸' : '♥'}

@@ -1,19 +1,21 @@
 'use client';
 
 import React, {useState} from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import {motion} from 'motion/react';
 import {Clock, MapPin, Navigation, Map, Calendar, Wine, HeartHandshake, Heart} from 'lucide-react';
 import {WeddingConfig, WeddingEvent} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
-import {MapModal} from './MapModal';
+
+const MapModal = dynamic(() => import('./MapModal'), {ssr: false});
 
 interface EventScheduleProps {
   config: WeddingConfig;
   theme: ThemeColors;
 }
 
-export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => {
+export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, theme}) => {
   const [activeMapEvent, setActiveMapEvent] = useState<WeddingEvent | null>(null);
 
   // Helper to generate Google Calendar link
@@ -241,14 +243,17 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
         })}
       </div>
 
-      {/* Embedded Map Modal */}
-      <MapModal
-        event={activeMapEvent}
-        theme={theme}
-        onClose={() => setActiveMapEvent(null)}
-      />
+      {/* Embedded Map Modal (Lazy loaded only when opened) */}
+      {activeMapEvent && (
+        <MapModal
+          event={activeMapEvent}
+          theme={theme}
+          onClose={() => setActiveMapEvent(null)}
+        />
+      )}
     </section>
   );
-};
+});
+EventSchedule.displayName = 'EventSchedule';
 
 export default EventSchedule;

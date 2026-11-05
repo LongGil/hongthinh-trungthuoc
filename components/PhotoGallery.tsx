@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useState, useEffect, useMemo, useRef} from 'react';
+import React, {useState, useEffect, useMemo, useRef, useCallback} from 'react';
 import Image from 'next/image';
 import {motion, AnimatePresence} from 'motion/react';
 import {X, ChevronLeft, ChevronRight, Heart} from 'lucide-react';
@@ -30,7 +30,7 @@ const INITIAL_LIKES: Record<string, number> = {
   'gal-6': 36,
 };
 
-export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
+export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, theme}) => {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [likes, setLikes] = useState<Record<string, number>>({});
   const [floatingHearts, setFloatingHearts] = useState<Record<string, FloatingHeart[]>>({});
@@ -190,10 +190,22 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
     }
   };
 
+  const handlePrev = useCallback(() => {
+    setSelectedIdx((prev) =>
+      prev === null ? null : prev > 0 ? prev - 1 : photos.length - 1
+    );
+  }, [photos.length]);
+
+  const handleNext = useCallback(() => {
+    setSelectedIdx((prev) =>
+      prev === null ? null : prev < photos.length - 1 ? prev + 1 : 0
+    );
+  }, [photos.length]);
+
   // Keyboard navigation for Lightbox
   useEffect(() => {
+    if (selectedIdx === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (selectedIdx === null) return;
       if (e.key === 'Escape') setSelectedIdx(null);
       if (e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrev();
@@ -201,17 +213,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedIdx]);
-
-  const handlePrev = () => {
-    if (selectedIdx === null) return;
-    setSelectedIdx((prev) => (prev! > 0 ? prev! - 1 : photos.length - 1));
-  };
-
-  const handleNext = () => {
-    if (selectedIdx === null) return;
-    setSelectedIdx((prev) => (prev! < photos.length - 1 ? prev! + 1 : 0));
-  };
+  }, [selectedIdx, handleNext, handlePrev]);
 
   // Touch handlers for Lightbox (Swipe to navigate, Double Tap to like)
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -664,6 +666,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
       </AnimatePresence>
     </section>
   );
-};
+});
+PhotoGallery.displayName = 'PhotoGallery';
 
 export default PhotoGallery;

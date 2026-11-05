@@ -21,7 +21,7 @@ interface RSVPAndGuestbookProps {
   guestName: string;
 }
 
-export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
+export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
   config,
   theme,
   guestName,
@@ -78,7 +78,16 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
       }
     }
 
-    syncOnlineWishes();
+    // Defer online guestbook sync to browser idle time so above-the-fold images load first
+    const timer = setTimeout(() => {
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(() => void syncOnlineWishes(), {timeout: 2500});
+      } else {
+        void syncOnlineWishes();
+      }
+    }, 1000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -160,31 +169,31 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
 
   return (
     <section id="rsvp" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 relative select-none">
-      {/* 3D Golden Confetti & Petals Shower on submit */}
+      {/* 3D Golden Confetti & Petals Shower on submit (GPU-optimized) */}
       <AnimatePresence>
         {showCelebration && (
           <div className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center overflow-hidden">
-            {[...Array(35)].map((_, i) => (
+            {[...Array(22)].map((_, i) => (
               <motion.div
                 key={i}
                 initial={{
                   y: -50,
                   x: (Math.random() - 0.5) * 420,
                   opacity: 1,
-                  scale: Math.random() * 0.9 + 0.5,
+                  scale: Math.random() * 0.85 + 0.5,
                   rotate: Math.random() * 360,
                 }}
                 animate={{
                   y: 850,
-                  x: (Math.random() - 0.5) * 600,
+                  x: (Math.random() - 0.5) * 560,
                   opacity: 0,
-                  rotate: Math.random() * 1440,
+                  rotate: Math.random() * 1080,
                 }}
                 transition={{
-                  duration: 3 + Math.random() * 2,
+                  duration: 2.8 + Math.random() * 1.8,
                   ease: 'easeOut',
                 }}
-                className="absolute text-2xl select-none"
+                className="absolute text-2xl select-none will-change-transform"
               >
                 {i % 5 === 0 ? '✨' : i % 5 === 1 ? '🌸' : i % 5 === 2 ? '💖' : i % 5 === 3 ? '🎉' : '🥂'}
               </motion.div>
@@ -659,6 +668,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
       </motion.div>
     </section>
   );
-};
+});
+RSVPAndGuestbook.displayName = 'RSVPAndGuestbook';
 
 export default RSVPAndGuestbook;

@@ -12,7 +12,7 @@ interface FamilyIntroProps {
   theme: ThemeColors;
 }
 
-export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
+export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, theme }) => {
   return (
     <section id="story-intro" className="py-16 px-4 max-w-[500px] mx-auto space-y-14 select-none">
       {/* Editorial Preface Header with Staggered Entrance */}
@@ -274,6 +274,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
       </div>
     </section>
   );
-};
+});
+FamilyIntro.displayName = 'FamilyIntro';
 
 export default FamilyIntro;

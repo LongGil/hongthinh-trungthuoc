@@ -12,7 +12,7 @@ interface LoveStoryProps {
   theme: ThemeColors;
 }
 
-export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
+export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }) => {
   return (
     <section id="love-story" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 select-none overflow-x-clip">
       {/* Section Header */}
@@ -117,7 +117,7 @@ export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       viewport={{ once: true, margin: "0px 0px -60px 0px" }}
                       transition={{ duration: 1.3, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute -bottom-28 sm:-bottom-30 -left-6 sm:-left-8 w-32 sm:w-36 h-52 sm:h-56 pointer-events-none select-none z-20 drop-shadow-sm"
+                      className="absolute -bottom-28 sm:-bottom-30 -left-6 sm:-left-8 w-28 sm:w-36 h-52 sm:h-56 pointer-events-none select-none z-20 drop-shadow-sm"
                     >
                       <Image
                         src={theme.loveStoryDecoration}
@@ -182,6 +182,7 @@ export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
       </div>
     </section>
   );
-};
+});
+LoveStory.displayName = 'LoveStory';
 
 export default LoveStory;

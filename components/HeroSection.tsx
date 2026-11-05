@@ -13,8 +13,8 @@ interface HeroSectionProps {
   onExploreClick: () => void;
 }
 
-// Subcomponent for smooth vertical number flip/slide
-const FlipNumber: React.FC<{value: number}> = ({value}) => {
+// Memoized subcomponent for smooth vertical number flip/slide (only re-renders when value changes)
+const FlipNumber: React.FC<{value: number}> = React.memo(({value}) => {
   const formatted = String(value).padStart(2, '0');
   return (
     <div className="relative h-7 sm:h-8 overflow-hidden flex items-center justify-center">
@@ -32,23 +32,14 @@ const FlipNumber: React.FC<{value: number}> = ({value}) => {
       </AnimatePresence>
     </div>
   );
-};
+});
+FlipNumber.displayName = 'FlipNumber';
 
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  config,
-  theme,
-  onExploreClick,
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const {scrollYProgress} = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const titleY = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const opacityFade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
-
-  // Countdown calculation - Tự động đồng bộ chuẩn xác từ cấu hình ngày cưới
+// Isolated Countdown component so 1s ticks never re-render HeroSection background or parallax
+const CountdownGrid: React.FC<{
+  weddingDateTimestamp?: string;
+  weddingDateSolar?: string;
+}> = React.memo(({weddingDateTimestamp, weddingDateSolar}) => {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -58,12 +49,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   useEffect(() => {
     const parseTarget = () => {
-      if (config.couple.weddingDateTimestamp) {
-        const t = new Date(config.couple.weddingDateTimestamp).getTime();
+      if (weddingDateTimestamp) {
+        const t = new Date(weddingDateTimestamp).getTime();
         if (!isNaN(t)) return t;
       }
-      if (config.couple.weddingDateSolar) {
-        const nums = config.couple.weddingDateSolar.match(/\d+/g);
+      if (weddingDateSolar) {
+        const nums = weddingDateSolar.match(/\d+/g);
         if (nums && nums.length >= 3) {
           const [d, m, y] = nums.map(Number);
           const t = new Date(y, m - 1, d, 18, 0, 0).getTime();
@@ -77,25 +68,87 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
     const updateCountdown = () => {
       if (!targetTime) return;
+      if (typeof document !== 'undefined' && document.hidden) return;
       const now = Date.now();
       const difference = targetTime - now;
 
       if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((difference / 1000 / 60) % 60),
-          seconds: Math.floor((difference / 1000) % 60),
+        const nextDays = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const nextHours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const nextMinutes = Math.floor((difference / 1000 / 60) % 60);
+        const nextSeconds = Math.floor((difference / 1000) % 60);
+
+        setTimeLeft((prev) => {
+          if (
+            prev.days === nextDays &&
+            prev.hours === nextHours &&
+            prev.minutes === nextMinutes &&
+            prev.seconds === nextSeconds
+          ) {
+            return prev;
+          }
+          return {
+            days: nextDays,
+            hours: nextHours,
+            minutes: nextMinutes,
+            seconds: nextSeconds,
+          };
         });
       } else {
-        setTimeLeft({days: 0, hours: 0, minutes: 0, seconds: 0});
+        setTimeLeft((prev) =>
+          prev.days === 0 && prev.hours === 0 && prev.minutes === 0 && prev.seconds === 0
+            ? prev
+            : {days: 0, hours: 0, minutes: 0, seconds: 0}
+        );
       }
     };
 
     updateCountdown();
     const interval = setInterval(updateCountdown, 1000);
     return () => clearInterval(interval);
-  }, [config.couple.weddingDateTimestamp, config.couple.weddingDateSolar]);
+  }, [weddingDateTimestamp, weddingDateSolar]);
+
+  const items = [
+    {label: 'NGÀY', value: timeLeft.days},
+    {label: 'GIỜ', value: timeLeft.hours},
+    {label: 'PHÚT', value: timeLeft.minutes},
+    {label: 'GIÂY', value: timeLeft.seconds},
+  ];
+
+  return (
+    <div className="grid grid-cols-4 gap-2 px-2">
+      {items.map((item, idx) => (
+        <motion.div
+          key={item.label}
+          initial={{opacity: 0, y: 16, scale: 0.92}}
+          animate={{opacity: 1, y: 0, scale: 1}}
+          transition={{duration: 0.5, delay: 1.7 + idx * 0.1}}
+          className="py-2 px-1 rounded-xl backdrop-blur-md bg-black/45 border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
+        >
+          <FlipNumber value={item.value} />
+          <div className="text-[9px] font-sans font-medium tracking-widest text-[#E5C07B] uppercase mt-0.5">
+            {item.label}
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  );
+});
+CountdownGrid.displayName = 'CountdownGrid';
+
+export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
+  config,
+  theme,
+  onExploreClick,
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const {scrollYProgress} = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const opacityFade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
   return (
     <section ref={containerRef} className="relative w-full overflow-hidden select-none">
@@ -225,27 +278,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="relative z-10 w-full max-w-sm space-y-5"
         >
           {/* Glass Countdown Capsules with Flip Animation */}
-          <div className="grid grid-cols-4 gap-2 px-2">
-            {[
-              {label: 'NGÀY', value: timeLeft.days},
-              {label: 'GIỜ', value: timeLeft.hours},
-              {label: 'PHÚT', value: timeLeft.minutes},
-              {label: 'GIÂY', value: timeLeft.seconds},
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{opacity: 0, y: 16, scale: 0.92}}
-                animate={{opacity: 1, y: 0, scale: 1}}
-                transition={{duration: 0.5, delay: 1.7 + idx * 0.1}}
-                className="py-2 px-1 rounded-xl backdrop-blur-md bg-black/45 border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
-              >
-                <FlipNumber value={item.value} />
-                <div className="text-[9px] font-sans font-medium tracking-widest text-[#E5C07B] uppercase mt-0.5">
-                  {item.label}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <CountdownGrid
+            weddingDateTimestamp={config.couple.weddingDateTimestamp}
+            weddingDateSolar={config.couple.weddingDateSolar}
+          />
 
           {/* Explore Scroll Trigger */}
           <button
@@ -261,6 +297,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
     </section>
   );
-};
+});
+HeroSection.displayName = 'HeroSection';
 
 export default HeroSection;

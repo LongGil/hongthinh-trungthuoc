@@ -51,6 +51,7 @@ export async function POST(req: NextRequest) {
           headers: {'Content-Type': 'application/json; charset=utf-8'},
           body: JSON.stringify(payload),
           redirect: 'follow',
+          signal: AbortSignal.timeout(6000),
         });
         const result = await response.text();
         return NextResponse.json({
@@ -99,11 +100,19 @@ export async function GET() {
         const response = await fetch(`${scriptUrl.trim()}?action=getWishes`, {
           method: 'GET',
           redirect: 'follow',
-          next: {revalidate: 15},
+          next: {revalidate: 30},
+          signal: AbortSignal.timeout(5000),
         });
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
-          return NextResponse.json({success: true, source: 'google_sheet', wishes: data});
+          return NextResponse.json(
+            {success: true, source: 'google_sheet', wishes: data},
+            {
+              headers: {
+                'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=120',
+              },
+            }
+          );
         }
       } catch (err) {
         console.error('[RSVP API] Lỗi tải lời chúc từ Google Sheet:', err);
