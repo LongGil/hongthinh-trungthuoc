@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import {motion} from 'motion/react';
+import {Heart, Sparkles} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -13,9 +14,15 @@ interface FamilyIntroProps {
 
 export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
   return (
-    <section id="story-intro" className="py-16 px-4 max-w-[500px] mx-auto space-y-14">
-      {/* Editorial Preface Header */}
-      <div className="text-center space-y-3">
+    <section id="story-intro" className="py-16 px-4 max-w-[500px] mx-auto space-y-14 select-none">
+      {/* Editorial Preface Header with Staggered Entrance */}
+      <motion.div
+        initial={{opacity: 0, y: 20}}
+        whileInView={{opacity: 1, y: 0}}
+        viewport={{once: true, margin: '-40px'}}
+        transition={{duration: 0.7}}
+        className="text-center space-y-3"
+      >
         <p
           className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
           style={{color: theme.accentGold}}
@@ -30,11 +37,25 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
           Chào Đón Yêu Thương
         </h2>
 
-        {/* Small golden line divider */}
+        {/* Golden line divider with sparkling star */}
         <div className="flex items-center justify-center gap-2 pt-1 pb-2">
-          <span className="w-12 h-[1px]" style={{backgroundColor: theme.accentGold}} />
-          <span className="text-xs" style={{color: theme.accentGold}}>✦</span>
-          <span className="w-12 h-[1px]" style={{backgroundColor: theme.accentGold}} />
+          <motion.span
+            initial={{scaleX: 0}}
+            whileInView={{scaleX: 1}}
+            viewport={{once: true}}
+            transition={{duration: 0.8}}
+            className="w-12 h-[1px] origin-right"
+            style={{backgroundColor: theme.accentGold}}
+          />
+          <span className="text-xs animate-pulse" style={{color: theme.accentGold}}>✦</span>
+          <motion.span
+            initial={{scaleX: 0}}
+            whileInView={{scaleX: 1}}
+            viewport={{once: true}}
+            transition={{duration: 0.8}}
+            className="w-12 h-[1px] origin-left"
+            style={{backgroundColor: theme.accentGold}}
+          />
         </div>
 
         <p
@@ -43,11 +64,15 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
         >
           “Trân trọng kính mời quý khách tới tham dự ngày vui của hai gia đình chúng tôi. Tình yêu bắt đầu từ một ánh nhìn ngẫu nhiên, lớn lên qua từng ngày sẻ chia dung dị và đơm hoa kết trái trong lời thề nguyền bền chặt trọn vẹn.”
         </p>
-      </div>
+      </motion.div>
 
       {/* Two Families Grid with Hairline Gold Divider */}
-      <div
-        className="p-6 rounded-2xl relative transition-colors shadow-sm"
+      <motion.div
+        initial={{opacity: 0, scale: 0.97, y: 20}}
+        whileInView={{opacity: 1, scale: 1, y: 0}}
+        viewport={{once: true}}
+        transition={{duration: 0.7, delay: 0.2}}
+        className="p-6 rounded-2xl relative transition-all shadow-sm hover:shadow-md"
         style={{
           backgroundColor: theme.cardBg,
           border: `1px solid ${theme.cardBorder}`,
@@ -63,7 +88,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
           {/* Nhà Trai */}
           <div className="text-center pr-2 space-y-1.5">
             <span
-              className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2 py-0.5 rounded-full"
+              className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full"
               style={{
                 backgroundColor: `${theme.accentGold}18`,
                 color: theme.accentGold,
@@ -88,7 +113,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
           {/* Nhà Gái */}
           <div className="text-center pl-2 space-y-1.5">
             <span
-              className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2 py-0.5 rounded-full"
+              className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full"
               style={{
                 backgroundColor: `${theme.accentGold}18`,
                 color: theme.accentGold,
@@ -110,16 +135,22 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Asymmetric Couple Portraits */}
       <div className="space-y-12">
         {/* Chú Rể (Groom) - Photo on Left, Text on Right */}
-        <div className="grid grid-cols-12 gap-4 items-center">
-          <div className="col-span-5 relative">
+        <motion.div
+          initial={{opacity: 0, x: -20}}
+          whileInView={{opacity: 1, x: 0}}
+          viewport={{once: true}}
+          transition={{duration: 0.7}}
+          className="grid grid-cols-12 gap-4 items-center"
+        >
+          <div className="col-span-5 relative group cursor-pointer">
             <div
-              className="relative aspect-[3/4] w-full cathedral-arch overflow-hidden shadow-lg border"
-              style={{borderColor: `${theme.accentGold}40`}}
+              className="relative aspect-[3/4] w-full cathedral-arch overflow-hidden shadow-lg border transition-transform duration-500 group-hover:scale-105"
+              style={{borderColor: `${theme.accentGold}50`}}
             >
               <Image
                 src={config.couple.groom.avatar}
@@ -128,10 +159,12 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
                 sizes="(max-width: 500px) 45vw, 200px"
                 className="object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            {/* Delicate decorative frame accent */}
+
+            {/* Rotating Dashed Aura on background */}
             <div
-              className="absolute -bottom-2 -left-2 w-16 h-16 cathedral-arch border pointer-events-none opacity-40 -z-10"
+              className="absolute -bottom-2 -left-2 w-16 h-16 cathedral-arch border border-dashed pointer-events-none opacity-40 -z-10 animate-spin-slow"
               style={{borderColor: theme.accentGold}}
             />
           </div>
@@ -150,17 +183,35 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
               {config.couple.groom.name}
             </h3>
             <p
-              className="font-serif italic text-xs leading-relaxed opacity-90 pt-1"
+              className="font-serif italic text-xs leading-relaxed opacity-85 pt-1"
               style={{color: theme.textSecondary}}
             >
               “{config.couple.groom.quote}”
             </p>
           </div>
+        </motion.div>
+
+        {/* Central Love Knot */}
+        <div className="flex items-center justify-center gap-3 py-1 opacity-75">
+          <span className="w-16 h-[1px]" style={{backgroundColor: theme.accentGold}} />
+          <motion.div
+            animate={{scale: [1, 1.2, 1]}}
+            transition={{duration: 2, repeat: Infinity}}
+          >
+            <Heart className="w-4 h-4 fill-current" style={{color: theme.accentGold}} />
+          </motion.div>
+          <span className="w-16 h-[1px]" style={{backgroundColor: theme.accentGold}} />
         </div>
 
         {/* Cô Dâu (Bride) - Text on Left, Photo on Right */}
-        <div className="grid grid-cols-12 gap-4 items-center">
-          <div className="col-span-7 pr-1 text-right space-y-1.5 order-2 sm:order-1">
+        <motion.div
+          initial={{opacity: 0, x: 20}}
+          whileInView={{opacity: 1, x: 0}}
+          viewport={{once: true}}
+          transition={{duration: 0.7}}
+          className="grid grid-cols-12 gap-4 items-center"
+        >
+          <div className="col-span-7 pr-1 text-right space-y-1.5">
             <span
               className="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase block"
               style={{color: theme.accentGold}}
@@ -174,17 +225,17 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
               {config.couple.bride.name}
             </h3>
             <p
-              className="font-serif italic text-xs leading-relaxed opacity-90 pt-1"
+              className="font-serif italic text-xs leading-relaxed opacity-85 pt-1"
               style={{color: theme.textSecondary}}
             >
               “{config.couple.bride.quote}”
             </p>
           </div>
 
-          <div className="col-span-5 relative order-1 sm:order-2">
+          <div className="col-span-5 relative group cursor-pointer">
             <div
-              className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden shadow-lg border"
-              style={{borderColor: `${theme.accentGold}40`}}
+              className="relative aspect-[3/4] w-full cathedral-arch overflow-hidden shadow-lg border transition-transform duration-500 group-hover:scale-105"
+              style={{borderColor: `${theme.accentGold}50`}}
             >
               <Image
                 src={config.couple.bride.avatar}
@@ -193,14 +244,16 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({config, theme}) => {
                 sizes="(max-width: 500px) 45vw, 200px"
                 className="object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            {/* Delicate decorative frame accent */}
+
+            {/* Rotating Dashed Aura */}
             <div
-              className="absolute -top-2 -right-2 w-16 h-16 rounded-2xl border pointer-events-none opacity-40 -z-10"
+              className="absolute -bottom-2 -right-2 w-16 h-16 cathedral-arch border border-dashed pointer-events-none opacity-40 -z-10 animate-spin-slow"
               style={{borderColor: theme.accentGold}}
             />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

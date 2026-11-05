@@ -33,7 +33,7 @@ export interface GuestbookEntry {
   side: 'groom' | 'bride' | 'both';
   message: string;
   attendance: 'attending' | 'not_attending';
-  guestCount: number;
+  guestCount: number | string;
   createdAt: string;
 }
 
@@ -104,6 +104,7 @@ export interface WeddingConfig {
   rsvpConfig: {
     deadline: string;
     defaultGuestName: string;
+    googleSheetScriptUrl?: string;
   };
 }
 
@@ -161,21 +162,21 @@ export const weddingConfig: WeddingConfig = {
     src: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3',
   },
   events: [
-    {
-      id: 'vu-quy',
-      type: 'NHÀ GÁI',
-      name: 'Lễ Vu Quy',
-      time: '09:00',
-      solarDate: '24.10.2025',
-      lunarDate: 'Nhằm ngày 04/09 năm Ất Tỵ',
-      venue: 'Tư Gia Nhà Gái',
-      address: 'Số 12 Phường Đầm Trĩ, Tây Hồ, Hà Nội',
-      mapEmbedUrl: 'https://maps.google.com/maps?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i&t=&z=15&ie=UTF8&iwloc=&output=embed',
-      googleMapsUrl: 'https://maps.google.com/?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i',
-      calendarTitle: 'Lễ Vu Quy - Trung Thuộc & Hồng Thịnh',
-      dressCode: 'Trang phục lịch sự: Trắng, Kem, Pastel',
-      iconType: 'vu-quy',
-    },
+    // {
+    //   id: 'vu-quy',
+    //   type: 'NHÀ GÁI',
+    //   name: 'Lễ Vu Quy',
+    //   time: '09:00',
+    //   solarDate: '24.10.2025',
+    //   lunarDate: 'Nhằm ngày 04/09 năm Ất Tỵ',
+    //   venue: 'Tư Gia Nhà Gái',
+    //   address: 'Số 12 Phường Đầm Trĩ, Tây Hồ, Hà Nội',
+    //   mapEmbedUrl: 'https://maps.google.com/maps?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    //   googleMapsUrl: 'https://maps.google.com/?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i',
+    //   calendarTitle: 'Lễ Vu Quy - Trung Thuộc & Hồng Thịnh',
+    //   dressCode: 'Trang phục lịch sự: Trắng, Kem, Pastel',
+    //   iconType: 'vu-quy',
+    // },
     {
       id: 'tiec-cuoi',
       type: 'DẠ TIỆC',
@@ -185,8 +186,8 @@ export const weddingConfig: WeddingConfig = {
       lunarDate: 'Nhằm ngày 04/09 năm Ất Tỵ',
       venue: 'The Grand Palace',
       address: 'Số 98 Phố Hoàng Diệu, Ba Đình, Hà Nội',
-      mapEmbedUrl: 'https://maps.google.com/maps?q=98+Ho%C3%A0ng+Di%E1%BB%87u,+Ba+%C4%90%C3%ACnh,+H%C3%A0+N%E1%BB%99i&t=&z=15&ie=UTF8&iwloc=&output=embed',
-      googleMapsUrl: 'https://maps.google.com/?q=98+Ho%C3%A0ng+Di%E1%BB%87u,+Ba+%C4%90%C3%ACnh,+H%C3%A0+N%E1%BB%99i',
+      mapEmbedUrl: 'https://maps.google.com/maps?q=8.96994,105.089221&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      googleMapsUrl: "https://www.google.com/maps/place/8%C2%B058'11.8%22N+105%C2%B005'21.2%22E/@8.96994,105.089221,17z/data=!3m1!4b1!4m4!3m3!8m2!3d8.96994!4d105.089221?entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
       calendarTitle: 'Tiệc Cưới Báo Hỷ - Trung Thuộc & Hồng Thịnh',
       dressCode: 'Formal / Áo Dài / Váy Dạ Hội thanh lịch',
       iconType: 'tiec-cuoi',
@@ -308,8 +309,14 @@ export const weddingConfig: WeddingConfig = {
   ],
   rsvpConfig: {
     deadline: '2025-10-20',
+    googleSheetScriptUrl: 'https://script.google.com/macros/s/AKfycbwFFUfgAhiS9aLj2qTza3Dbs2EKrEvolH-vyO8bnd1PeVfjtN-oLwYSJ5rc25ItG-7b/exec',
     defaultGuestName: 'Quý khách và Gia đình',
   },
 };
 
 export default weddingConfig;
+
+
+
+
+

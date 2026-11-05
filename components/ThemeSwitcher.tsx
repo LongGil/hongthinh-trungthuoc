@@ -26,11 +26,12 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm select-none">
           <motion.div
-            initial={{opacity: 0, scale: 0.95, y: 20}}
+            initial={{opacity: 0, scale: 0.92, y: 24}}
             animate={{opacity: 1, scale: 1, y: 0}}
-            exit={{opacity: 0, scale: 0.95, y: 20}}
+            exit={{opacity: 0, scale: 0.92, y: 24}}
+            transition={{type: 'spring', damping: 25, stiffness: 320}}
             className="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border p-5 space-y-4"
             style={{
               backgroundColor: activeThemeColors.cardBg,
@@ -40,7 +41,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
             {/* Header */}
             <div className="flex items-center justify-between border-b pb-3" style={{borderColor: `${activeThemeColors.accentGold}25`}}>
               <div className="flex items-center gap-2">
-                <Palette className="w-5 h-5" style={{color: activeThemeColors.accentGold}} />
+                <Palette className="w-5 h-5 animate-spin-slow" style={{color: activeThemeColors.accentGold}} />
                 <div>
                   <h3 className="font-serif text-lg font-bold" style={{color: activeThemeColors.textPrimary}}>
                     Phong Cách Thiệp
@@ -51,13 +52,15 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                 </div>
               </div>
 
-              <button
+              <motion.button
+                whileHover={{scale: 1.1}}
+                whileTap={{scale: 0.9}}
                 onClick={onClose}
-                className="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 style={{color: activeThemeColors.textPrimary}}
               >
                 <X className="w-5 h-5" />
-              </button>
+              </motion.button>
             </div>
 
             {/* Themes list */}
@@ -66,18 +69,20 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                 const isSelected = t.id === currentTheme;
 
                 return (
-                  <button
+                  <motion.button
                     key={t.id}
+                    whileHover={{scale: 1.02, x: 2}}
+                    whileTap={{scale: 0.98}}
                     onClick={() => {
                       onSelectTheme(t.id);
                       onClose();
                     }}
                     className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
-                      isSelected ? 'ring-2 ring-offset-1' : 'opacity-85 hover:opacity-100'
+                      isSelected ? 'ring-2 ring-offset-1 shadow-md' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{
                       backgroundColor: t.bg,
-                      borderColor: t.cardBorder,
+                      borderColor: isSelected ? t.accentGold : t.cardBorder,
                       color: t.textPrimary,
                     }}
                   >
@@ -116,14 +121,16 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                     </div>
 
                     {isSelected && (
-                      <div
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-white shrink-0"
+                      <motion.div
+                        initial={{scale: 0}}
+                        animate={{scale: 1}}
+                        className="w-6 h-6 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm"
                         style={{backgroundColor: t.accentGold}}
                       >
                         <Check className="w-3.5 h-3.5" />
-                      </div>
+                      </motion.div>
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

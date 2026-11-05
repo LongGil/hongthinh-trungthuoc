@@ -2,7 +2,7 @@
 
 import React, {useState} from 'react';
 import {motion} from 'motion/react';
-import {Clock, MapPin, Navigation, Map, Calendar, Sparkles, HeartHandshake, Wine} from 'lucide-react';
+import {Clock, MapPin, Navigation, Map, Calendar, Wine, HeartHandshake, Sparkles} from 'lucide-react';
 import {WeddingConfig, WeddingEvent} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 import {MapModal} from './MapModal';
@@ -17,7 +17,6 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
 
   // Helper to generate Google Calendar link
   const createGoogleCalendarLink = (event: WeddingEvent) => {
-    // format date e.g. 20251024T090000
     const [day, month, year] = event.solarDate.split('.');
     const [hour, minute] = event.time.split(':');
     const startStr = `${year || '2025'}${month || '10'}${day || '24'}T${hour || '09'}${minute || '00'}00`;
@@ -25,16 +24,24 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
     const endStr = `${year || '2025'}${month || '10'}${day || '24'}T${endHour}${minute || '00'}00`;
 
     const title = encodeURIComponent(event.calendarTitle);
-    const details = encodeURIComponent(`Lễ cưới của ${config.couple.groom.name} & ${config.couple.bride.name}. Địa điểm: ${event.venue} - ${event.address}`);
+    const details = encodeURIComponent(
+      `Lễ cưới của ${config.couple.groom.name} & ${config.couple.bride.name}. Địa điểm: ${event.venue} - ${event.address}`
+    );
     const location = encodeURIComponent(`${event.venue}, ${event.address}`);
 
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startStr}/${endStr}&details=${details}&location=${location}`;
   };
 
   return (
-    <section id="events" className="py-16 px-4 max-w-[500px] mx-auto space-y-10">
+    <section id="events" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none">
       {/* Section Header */}
-      <div className="text-center space-y-2">
+      <motion.div
+        initial={{opacity: 0, y: 20}}
+        whileInView={{opacity: 1, y: 0}}
+        viewport={{once: true}}
+        transition={{duration: 0.7}}
+        className="text-center space-y-2"
+      >
         <p
           className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
           style={{color: theme.accentGold}}
@@ -55,7 +62,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
         >
           Trân trọng đón tiếp quý khách tại các sự kiện trọng đại
         </p>
-      </div>
+      </motion.div>
 
       {/* Event Cards Grid */}
       <div className="space-y-6">
@@ -65,25 +72,42 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
           return (
             <motion.div
               key={event.id}
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 24}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true}}
-              transition={{duration: 0.5, delay: idx * 0.15}}
-              className="p-6 rounded-2xl relative transition-all shadow-md overflow-hidden"
+              transition={{duration: 0.55, delay: idx * 0.15}}
+              whileHover={{y: -3, transition: {duration: 0.2}}}
+              className="p-6 rounded-2xl relative transition-all shadow-md overflow-hidden group"
               style={{
                 backgroundColor: theme.cardBg,
                 border: `1.5px solid ${isParty ? theme.accentGold : theme.cardBorder}`,
               }}
             >
-              {/* Event Badge & Icon */}
-              <div className="flex items-start justify-between">
+              {/* Subtle metallic shine sweep for party card */}
+              {isParty && (
+                <div className="absolute inset-0 animate-shimmer opacity-15 pointer-events-none" />
+              )}
+
+              {/* Event Badge & Icon with Radar Pulse */}
+              <div className="flex items-start justify-between relative z-10">
                 <div className="space-y-1">
-                  <span
-                    className="inline-block text-[10px] font-sans font-bold tracking-[0.2em] uppercase"
-                    style={{color: theme.accentGold}}
-                  >
-                    {event.type}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="inline-block text-[10px] font-sans font-bold tracking-[0.2em] uppercase px-2 py-0.5 rounded-full"
+                      style={{
+                        backgroundColor: `${theme.accentGold}18`,
+                        color: theme.accentGold,
+                      }}
+                    >
+                      {event.type}
+                    </span>
+                    {isParty && (
+                      <span className="flex items-center gap-1 text-[9px] font-bold text-amber-500 uppercase tracking-widest animate-pulse">
+                        <Sparkles className="w-3 h-3" />
+                        Trọng Thể
+                      </span>
+                    )}
+                  </div>
                   <h3
                     className="font-serif text-2xl font-normal"
                     style={{color: theme.textPrimary}}
@@ -92,20 +116,27 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
                   </h3>
                 </div>
 
-                <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-sm"
-                  style={{
-                    backgroundColor: isParty ? `${theme.accentGold}25` : `${theme.accentRose}35`,
-                    color: isParty ? theme.accentGold : theme.textPrimary,
-                    border: `1px solid ${isParty ? theme.accentGold : theme.accentRose}`,
-                  }}
-                >
-                  {isParty ? <Wine className="w-5 h-5" /> : <HeartHandshake className="w-5 h-5" />}
+                {/* Event Icon with Concentric Radar Wave */}
+                <div className="relative">
+                  <div
+                    className="absolute inset-0 rounded-full animate-radar pointer-events-none"
+                    style={{backgroundColor: `${theme.accentGold}40`}}
+                  />
+                  <div
+                    className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-sm relative z-10"
+                    style={{
+                      backgroundColor: isParty ? `${theme.accentGold}25` : `${theme.accentRose}35`,
+                      color: isParty ? theme.accentGold : theme.textPrimary,
+                      border: `1px solid ${isParty ? theme.accentGold : theme.accentRose}`,
+                    }}
+                  >
+                    {isParty ? <Wine className="w-5 h-5" /> : <HeartHandshake className="w-5 h-5" />}
+                  </div>
                 </div>
               </div>
 
               {/* Time & Venue Meta */}
-              <div className="mt-5 space-y-2.5">
+              <div className="mt-5 space-y-2.5 relative z-10">
                 <div className="flex items-center gap-2.5 text-xs font-serif" style={{color: theme.textPrimary}}>
                   <Clock className="w-4 h-4 shrink-0" style={{color: theme.accentGold}} />
                   <span className="font-bold text-sm tracking-wide">
@@ -133,9 +164,11 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
                 )}
               </div>
 
-              {/* Action Buttons */}
-              <div className="mt-6 pt-4 border-t grid grid-cols-2 gap-2.5" style={{borderColor: `${theme.accentGold}25`}}>
-                <a
+              {/* Action Buttons with Spring Feedback */}
+              <div className="mt-6 pt-4 border-t grid grid-cols-2 gap-2.5 relative z-10" style={{borderColor: `${theme.accentGold}25`}}>
+                <motion.a
+                  whileHover={{scale: 1.03}}
+                  whileTap={{scale: 0.96}}
                   href={event.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -148,9 +181,11 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Chỉ Đường</span>
-                </a>
+                </motion.a>
 
-                <button
+                <motion.button
+                  whileHover={{scale: 1.03}}
+                  whileTap={{scale: 0.96}}
                   onClick={() => setActiveMapEvent(event)}
                   className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   style={{
@@ -161,21 +196,23 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
                 >
                   <Map className="w-3.5 h-3.5" style={{color: theme.accentGold}} />
                   <span>Xem Bản Đồ</span>
-                </button>
+                </motion.button>
               </div>
 
               {/* Add to Calendar secondary action */}
-              <div className="mt-2.5 text-center">
-                <a
+              <div className="mt-3 text-center relative z-10">
+                <motion.a
+                  whileHover={{scale: 1.05}}
+                  whileTap={{scale: 0.95}}
                   href={createGoogleCalendarLink(event)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-sans hover:underline opacity-80"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-sans hover:underline opacity-85 transition-opacity"
                   style={{color: theme.accentGold}}
                 >
                   <Calendar className="w-3 h-3" />
                   <span>Thêm vào Google Calendar</span>
-                </a>
+                </motion.a>
               </div>
             </motion.div>
           );

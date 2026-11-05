@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import {motion} from 'motion/react';
-import {Heart, Compass, Sparkles, Home} from 'lucide-react';
+import {Heart, Home} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -14,9 +14,15 @@ interface LoveStoryProps {
 
 export const LoveStory: React.FC<LoveStoryProps> = ({config, theme}) => {
   return (
-    <section id="love-story" className="py-16 px-4 max-w-[500px] mx-auto space-y-12">
+    <section id="love-story" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 select-none">
       {/* Section Header */}
-      <div className="text-center space-y-2">
+      <motion.div
+        initial={{opacity: 0, y: 20}}
+        whileInView={{opacity: 1, y: 0}}
+        viewport={{once: true}}
+        transition={{duration: 0.7}}
+        className="text-center space-y-2"
+      >
         <p
           className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
           style={{color: theme.accentGold}}
@@ -37,35 +43,48 @@ export const LoveStory: React.FC<LoveStoryProps> = ({config, theme}) => {
         >
           Những bước chân chung nhịp đập
         </p>
-      </div>
+      </motion.div>
 
-      {/* Asymmetric Love Story Timeline */}
-      <div className="space-y-12 relative">
+      {/* Asymmetric Love Story Timeline with Continuous Connecting Line */}
+      <div className="space-y-14 relative pl-4 sm:pl-6 border-l-2" style={{borderColor: `${theme.accentGold}35`}}>
         {config.loveStory.map((milestone, idx) => {
           const isArch = milestone.imageShape === 'arch';
           const isHomeIcon = milestone.id === 'forever-home';
+          const isEven = idx % 2 === 0;
 
           return (
             <motion.div
               key={milestone.id}
-              initial={{opacity: 0, y: 25}}
-              whileInView={{opacity: 1, y: 0}}
+              initial={{opacity: 0, x: -20}}
+              whileInView={{opacity: 1, x: 0}}
               viewport={{once: true, margin: '-50px'}}
-              transition={{duration: 0.6, delay: idx * 0.1}}
-              className="space-y-3"
+              transition={{duration: 0.65, delay: idx * 0.12}}
+              className="space-y-3 relative group"
             >
-              {/* Timeline Time Tag & Diamond Node */}
-              <div className="flex items-center gap-2">
-                <span
-                  className="w-2 h-2 rotate-45 inline-block shrink-0"
-                  style={{backgroundColor: theme.accentGold}}
+              {/* Timeline Time Tag & Pulsing Diamond Node */}
+              <div className="flex items-center gap-2 -ml-[23px] sm:-ml-[31px]">
+                {/* Node with heartbeat */}
+                <motion.span
+                  whileInView={{scale: [1, 1.4, 1]}}
+                  transition={{duration: 1.5, repeat: Infinity}}
+                  className="w-3.5 h-3.5 rotate-45 inline-block shrink-0 rounded-xs shadow-sm border"
+                  style={{
+                    backgroundColor: theme.accentGold,
+                    borderColor: theme.cardBg,
+                  }}
                 />
+
                 <span
-                  className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase"
-                  style={{color: theme.accentGold}}
+                  className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase px-2 py-0.5 rounded-full backdrop-blur-xs ml-1"
+                  style={{
+                    backgroundColor: `${theme.accentGold}18`,
+                    color: theme.accentGold,
+                    border: `1px solid ${theme.accentGold}30`,
+                  }}
                 >
                   {milestone.time}
                 </span>
+
                 <span
                   className="h-[1px] flex-1 opacity-25"
                   style={{backgroundColor: theme.accentGold}}
@@ -74,7 +93,7 @@ export const LoveStory: React.FC<LoveStoryProps> = ({config, theme}) => {
 
               {/* Milestone Title */}
               <h3
-                className="font-serif text-xl sm:text-2xl font-normal"
+                className="font-serif text-xl sm:text-2xl font-normal pt-1"
                 style={{color: theme.textPrimary}}
               >
                 {milestone.title}
@@ -88,16 +107,19 @@ export const LoveStory: React.FC<LoveStoryProps> = ({config, theme}) => {
                 {milestone.description}
               </p>
 
-              {/* Media Container: Photo or Special Emblem */}
+              {/* Media Container with Vintage Tilt Hover */}
               {isHomeIcon ? (
-                <div
-                  className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-all mt-4"
+                <motion.div
+                  whileHover={{scale: 1.02}}
+                  className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-all mt-4 shadow-sm"
                   style={{
                     backgroundColor: theme.cardBg,
                     borderColor: `${theme.accentGold}40`,
                   }}
                 >
-                  <div
+                  <motion.div
+                    animate={{scale: [1, 1.1, 1]}}
+                    transition={{duration: 2.2, repeat: Infinity}}
                     className="w-12 h-12 rounded-full flex items-center justify-center shadow-inner"
                     style={{
                       backgroundColor: `${theme.accentGold}20`,
@@ -105,22 +127,22 @@ export const LoveStory: React.FC<LoveStoryProps> = ({config, theme}) => {
                     }}
                   >
                     <Home className="w-6 h-6" />
-                  </div>
+                  </motion.div>
                   <div className="space-y-1">
                     <p className="font-serif text-sm font-semibold" style={{color: theme.textPrimary}}>
                       Về Chung Một Mái Nhà
                     </p>
-                    <p className="text-[11px] font-sans opacity-70" style={{color: theme.textSecondary}}>
-                      Khởi đầu cho ngàn ngày hạnh phúc phía trước
+                    <p className="text-[11px] font-sans opacity-75" style={{color: theme.textSecondary}}>
+                      Khởi đầu cho ngàn ngày hạnh phúc viên mãn
                     </p>
                   </div>
-                </div>
+                </motion.div>
               ) : (
-                <div className="pt-1">
+                <div className="pt-2">
                   <div
-                    className={`relative w-full overflow-hidden shadow-md border ${
+                    className={`relative w-full overflow-hidden shadow-md border transition-all duration-500 group-hover:scale-[1.02] group-hover:shadow-xl ${
                       isArch ? 'cathedral-arch aspect-[4/3]' : 'rounded-2xl aspect-[16/10]'
-                    }`}
+                    } ${isEven ? 'rotate-[-0.75deg]' : 'rotate-[0.75deg]'} group-hover:rotate-0`}
                     style={{borderColor: `${theme.accentGold}35`}}
                   >
                     <Image
@@ -128,9 +150,9 @@ export const LoveStory: React.FC<LoveStoryProps> = ({config, theme}) => {
                       alt={milestone.title}
                       fill
                       sizes="(max-width: 500px) 100vw, 500px"
-                      className="object-cover hover:scale-105 transition-transform duration-700"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
                   </div>
                 </div>
               )}

@@ -2,7 +2,7 @@
 
 import React, {useState, useEffect} from 'react';
 import {motion, AnimatePresence} from 'motion/react';
-import {X, Share2, Copy, Check, ExternalLink, Sparkles, UserPlus} from 'lucide-react';
+import {X, Share2, Copy, Check} from 'lucide-react';
 import {ThemeColors} from '@/lib/themes';
 
 interface QuickInviteModalProps {
@@ -45,6 +45,13 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
     try {
       await navigator.clipboard.writeText(generatedLink);
       setCopied(true);
+      if (typeof window !== 'undefined' && 'vibrate' in navigator) {
+        try {
+          navigator.vibrate([15, 30, 15]);
+        } catch {
+          // ignore
+        }
+      }
       setTimeout(() => setCopied(false), 2500);
     } catch {
       // Fallback
@@ -59,11 +66,12 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm select-none">
           <motion.div
-            initial={{opacity: 0, scale: 0.95, y: 20}}
+            initial={{opacity: 0, scale: 0.92, y: 24}}
             animate={{opacity: 1, scale: 1, y: 0}}
-            exit={{opacity: 0, scale: 0.95, y: 20}}
+            exit={{opacity: 0, scale: 0.92, y: 24}}
+            transition={{type: 'spring', damping: 25, stiffness: 320}}
             className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border p-6 space-y-5"
             style={{
               backgroundColor: theme.cardBg,
@@ -84,13 +92,15 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
                 </div>
               </div>
 
-              <button
+              <motion.button
+                whileHover={{scale: 1.1}}
+                whileTap={{scale: 0.9}}
                 onClick={onClose}
-                className="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 style={{color: theme.textPrimary}}
               >
                 <X className="w-5 h-5" />
-              </button>
+              </motion.button>
             </div>
 
             {/* Input name */}
@@ -107,7 +117,7 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
                     onSelectGuest(e.target.value);
                   }}
                   placeholder="Ví dụ: Gia đình Anh Nam"
-                  className="flex-1 px-3.5 py-2 rounded-xl text-xs font-serif border focus:outline-none focus:ring-1"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-xs font-serif border focus:outline-none focus:ring-1"
                   style={{
                     backgroundColor: theme.bg,
                     borderColor: `${theme.accentGold}60`,
@@ -124,11 +134,13 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {sampleGuests.map((guest) => (
-                  <button
+                  <motion.button
                     key={guest}
+                    whileHover={{scale: 1.04}}
+                    whileTap={{scale: 0.96}}
                     type="button"
                     onClick={() => handleApply(guest)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-sans border transition-all hover:scale-102"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-sans border transition-all cursor-pointer"
                     style={{
                       backgroundColor: customName === guest ? `${theme.accentGold}25` : theme.bg,
                       borderColor: customName === guest ? theme.accentGold : `${theme.accentGold}35`,
@@ -136,7 +148,7 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
                     }}
                   >
                     {guest}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -159,7 +171,9 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
 
             {/* Actions */}
             <div className="pt-2 flex gap-2">
-              <button
+              <motion.button
+                whileHover={{scale: 1.02}}
+                whileTap={{scale: 0.98}}
                 type="button"
                 onClick={handleCopy}
                 className="flex-1 py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
@@ -168,21 +182,29 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
                   color: theme.buttonText,
                 }}
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                {copied ? (
+                  <motion.div initial={{scale: 0, rotate: -45}} animate={{scale: 1, rotate: 0}}>
+                    <Check className="w-4 h-4 text-emerald-400" />
+                  </motion.div>
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
                 <span>{copied ? 'Đã Sao Chép Link!' : 'Sao Chép Link Mời'}</span>
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
+                whileHover={{scale: 1.02}}
+                whileTap={{scale: 0.98}}
                 type="button"
                 onClick={onClose}
-                className="py-3 px-4 rounded-xl text-xs font-semibold border"
+                className="py-3 px-4 rounded-xl text-xs font-semibold border cursor-pointer"
                 style={{
                   borderColor: `${theme.accentGold}40`,
                   color: theme.textSecondary,
                 }}
               >
                 Xong
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>

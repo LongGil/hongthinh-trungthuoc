@@ -1,9 +1,9 @@
 'use client';
 
-import React, {useState, useEffect} from 'react';
-import {motion} from 'motion/react';
+import React, {useState, useEffect, useRef} from 'react';
+import {motion, AnimatePresence, useScroll, useTransform} from 'motion/react';
 import Image from 'next/image';
-import {ChevronDown, Heart, Sparkles} from 'lucide-react';
+import {ChevronDown, Sparkles} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -13,11 +13,41 @@ interface HeroSectionProps {
   onExploreClick: () => void;
 }
 
+// Subcomponent for smooth vertical number flip/slide
+const FlipNumber: React.FC<{value: number}> = ({value}) => {
+  const formatted = String(value).padStart(2, '0');
+  return (
+    <div className="relative h-7 sm:h-8 overflow-hidden flex items-center justify-center">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={formatted}
+          initial={{y: 18, opacity: 0}}
+          animate={{y: 0, opacity: 1}}
+          exit={{y: -18, opacity: 0}}
+          transition={{duration: 0.35, ease: 'easeOut'}}
+          className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight block"
+        >
+          {formatted}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+};
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   config,
   theme,
   onExploreClick,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const {scrollYProgress} = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const opacityFade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
+
   // Countdown calculation
   const [timeLeft, setTimeLeft] = useState({
     days: 45,
@@ -41,7 +71,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           seconds: Math.floor((difference / 1000) % 60),
         });
       } else {
-        // Fallback to iconic editorial numbers if date has passed
         setTimeLeft({days: 45, hours: 18, minutes: 30, seconds: 24});
       }
     };
@@ -52,25 +81,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   }, [config.couple.weddingDateTimestamp]);
 
   return (
-    <section className="relative w-full overflow-hidden">
+    <section ref={containerRef} className="relative w-full overflow-hidden select-none">
       {/* Container simulating a mobile-first editorial frame */}
       <div className="relative min-h-[92vh] flex flex-col justify-between items-center text-center p-6 pb-8">
-        {/* Full-bleed background hero photo */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={config.couple.heroImage}
-            alt={`${config.couple.groom.name} & ${config.couple.bride.name}`}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 600px"
-            className="object-cover object-center"
-          />
-          {/* Subtle film grain & gradient vignettes */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/60" />
+        {/* Full-bleed background hero photo with Ken Burns Cinematic Zoom */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <div className="relative w-full h-full animate-ken-burns">
+            <Image
+              src={config.couple.heroImage}
+              alt={`${config.couple.groom.name} & ${config.couple.bride.name}`}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 600px"
+              className="object-cover object-center"
+            />
+          </div>
+
+          {/* Film grain & gradient vignettes */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/60 pointer-events-none" />
           <div
-            className="absolute inset-0 opacity-25 mix-blend-overlay"
+            className="absolute inset-0 opacity-30 mix-blend-overlay pointer-events-none"
             style={{
-              background: `radial-gradient(circle at 50% 20%, ${theme.accentGold} 0%, transparent 60%)`,
+              background: `radial-gradient(circle at 50% 25%, ${theme.accentGold} 0%, transparent 65%)`,
             }}
           />
         </div>
@@ -82,7 +114,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           transition={{duration: 0.8, delay: 0.2}}
           className="relative z-10 pt-4"
         >
-          <div className="inline-flex flex-col items-center px-6 py-2 rounded-full backdrop-blur-md bg-black/35 border border-white/20 shadow-md">
+          <div className="inline-flex flex-col items-center px-6 py-2 rounded-full backdrop-blur-md bg-black/40 border border-white/20 shadow-md">
             <span className="font-sans text-[10px] font-semibold tracking-[0.28em] text-white/90 uppercase">
               THE WEDDING CELEBRATION
             </span>
@@ -92,17 +124,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </motion.div>
 
-        {/* Central Titles */}
+        {/* Central Titles with Parallax Float */}
         <motion.div
+          style={{y: titleY, opacity: opacityFade}}
           initial={{opacity: 0, scale: 0.95}}
           animate={{opacity: 1, scale: 1}}
           transition={{duration: 0.9, delay: 0.4}}
           className="relative z-10 my-auto py-8 text-white space-y-2 max-w-[90%]"
         >
           <p className="font-sans text-xs tracking-[0.3em] uppercase text-[#E5C07B] font-medium flex items-center justify-center gap-2">
-            <span>✦</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#E5C07B] animate-pulse" />
             <span>LỄ THÀNH HÔN</span>
-            <span>✦</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#E5C07B] animate-pulse" />
           </p>
 
           <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight">
@@ -136,7 +169,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           transition={{duration: 0.8, delay: 0.6}}
           className="relative z-10 w-full max-w-sm space-y-5"
         >
-          {/* Glass Countdown Capsules */}
+          {/* Glass Countdown Capsules with Flip Animation */}
           <div className="grid grid-cols-4 gap-2 px-2">
             {[
               {label: 'NGÀY', value: timeLeft.days},
@@ -146,11 +179,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="py-2.5 px-1 rounded-xl backdrop-blur-md bg-black/45 border border-white/20 text-center shadow-lg"
+                className="py-2 px-1 rounded-xl backdrop-blur-md bg-black/45 border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
               >
-                <div className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  {String(item.value).padStart(2, '0')}
-                </div>
+                <FlipNumber value={item.value} />
                 <div className="text-[9px] font-sans font-medium tracking-widest text-[#E5C07B] uppercase mt-0.5">
                   {item.label}
                 </div>

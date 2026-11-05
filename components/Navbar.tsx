@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
+import {motion, useScroll} from 'motion/react';
 import {ThemeColors} from '@/lib/themes';
 import {WeddingConfig} from '@/src/weddingConfig';
-import {Mail, Palette, Share2, Volume2, VolumeX} from 'lucide-react';
+import {Mail, Palette, Share2} from 'lucide-react';
 
 interface NavbarProps {
   config: WeddingConfig;
@@ -24,9 +25,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenShareModal,
   onOpenThemeModal,
 }) => {
+  const {scrollYProgress} = useScroll();
+
+  const handleScrollToTop = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  };
+
   return (
     <header
-      className="sticky top-0 z-40 w-full backdrop-blur-md transition-colors duration-300 border-b"
+      className="sticky top-0 z-40 w-full backdrop-blur-md transition-colors duration-300 border-b relative"
       style={{
         backgroundColor: theme.navBg,
         borderColor: `${theme.accentGold}30`,
@@ -34,25 +43,33 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       <div className="max-w-[500px] mx-auto px-4 h-14 flex items-center justify-between">
         {/* Re-open Cover Gate Button */}
-        <button
+        <motion.button
+          whileHover={{scale: 1.05}}
+          whileTap={{scale: 0.95}}
           onClick={onOpenCover}
-          className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5 text-xs font-serif"
+          className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5 text-xs font-serif cursor-pointer"
           style={{color: theme.textSecondary}}
           title="Xem lại bì thư mở thiệp"
         >
           <Mail className="w-4 h-4" style={{color: theme.accentGold}} />
           <span className="hidden xs:inline">Bì Thư</span>
-        </button>
+        </motion.button>
 
-        {/* Monogram Brand in Center */}
-        <div className="flex flex-col items-center justify-center cursor-pointer select-none">
-          <div className="flex items-center gap-1.5">
+        {/* Monogram Brand in Center with Shimmer and Scroll to Top */}
+        <motion.div
+          whileTap={{scale: 0.97}}
+          onClick={handleScrollToTop}
+          className="flex flex-col items-center justify-center cursor-pointer select-none group"
+        >
+          <div className="relative overflow-hidden px-2 py-0.5 rounded">
             <span
-              className="font-serif text-lg font-bold tracking-wider"
+              className="font-serif text-lg font-bold tracking-wider relative z-10"
               style={{color: theme.textPrimary}}
             >
               {config.couple.monogram}
             </span>
+            {/* Subtle Metallic Sweep */}
+            <div className="absolute inset-0 animate-shimmer opacity-25 pointer-events-none" />
           </div>
           <span
             className="text-[9px] font-sans tracking-[0.2em] uppercase opacity-75"
@@ -60,29 +77,43 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             FOREVER & ALWAYS
           </span>
-        </div>
+        </motion.div>
 
         {/* Right Actions: Theme & Share */}
         <div className="flex items-center gap-1">
-          <button
+          <motion.button
+            whileHover={{scale: 1.08}}
+            whileTap={{scale: 0.92}}
             onClick={onOpenThemeModal}
-            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer relative"
             style={{color: theme.accentGold}}
             title="Đổi phong cách giao diện (4 Themes)"
           >
             <Palette className="w-4 h-4" />
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
+            whileHover={{scale: 1.08}}
+            whileTap={{scale: 0.92}}
             onClick={onOpenShareModal}
-            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
             style={{color: theme.accentGold}}
             title="Tạo link mời riêng cho khách"
           >
             <Share2 className="w-4 h-4" />
-          </button>
+          </motion.button>
         </div>
       </div>
+
+      {/* Reading Progress Line along bottom border */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left pointer-events-none"
+        style={{
+          scaleX: scrollYProgress,
+          backgroundColor: theme.accentGold,
+          boxShadow: `0 0 8px ${theme.accentGold}90`,
+        }}
+      />
     </header>
   );
 };

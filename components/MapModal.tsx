@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {motion, AnimatePresence} from 'motion/react';
-import {X, MapPin, Navigation, ExternalLink} from 'lucide-react';
+import {X, MapPin, Navigation} from 'lucide-react';
 import {WeddingEvent} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -17,11 +17,12 @@ export const MapModal: React.FC<MapModalProps> = ({event, theme, onClose}) => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm select-none">
         <motion.div
-          initial={{opacity: 0, scale: 0.95, y: 20}}
+          initial={{opacity: 0, scale: 0.92, y: 24}}
           animate={{opacity: 1, scale: 1, y: 0}}
-          exit={{opacity: 0, scale: 0.95, y: 20}}
+          exit={{opacity: 0, scale: 0.92, y: 24}}
+          transition={{type: 'spring', damping: 25, stiffness: 320}}
           className="relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border"
           style={{
             backgroundColor: theme.cardBg,
@@ -34,7 +35,7 @@ export const MapModal: React.FC<MapModalProps> = ({event, theme, onClose}) => {
             style={{borderColor: `${theme.accentGold}25`}}
           >
             <div className="flex items-center gap-2">
-              <MapPin className="w-5 h-5" style={{color: theme.accentGold}} />
+              <MapPin className="w-5 h-5 animate-bounce" style={{color: theme.accentGold}} />
               <div>
                 <h3 className="font-serif text-lg font-bold" style={{color: theme.textPrimary}}>
                   {event.name} ({event.type})
@@ -44,13 +45,15 @@ export const MapModal: React.FC<MapModalProps> = ({event, theme, onClose}) => {
                 </p>
               </div>
             </div>
-            <button
+            <motion.button
+              whileHover={{scale: 1.1}}
+              whileTap={{scale: 0.9}}
               onClick={onClose}
-              className="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
               style={{color: theme.textPrimary}}
             >
               <X className="w-5 h-5" />
-            </button>
+            </motion.button>
           </div>
 
           {/* Embedded Google Map iframe */}
@@ -82,11 +85,13 @@ export const MapModal: React.FC<MapModalProps> = ({event, theme, onClose}) => {
             </div>
 
             <div className="pt-2 flex gap-3">
-              <a
+              <motion.a
+                whileHover={{scale: 1.02}}
+                whileTap={{scale: 0.97}}
                 href={event.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all"
+                className="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                 style={{
                   backgroundColor: theme.buttonBg,
                   color: theme.buttonText,
@@ -94,18 +99,20 @@ export const MapModal: React.FC<MapModalProps> = ({event, theme, onClose}) => {
               >
                 <Navigation className="w-4 h-4" />
                 <span>Mở trong Google Maps</span>
-              </a>
+              </motion.a>
 
-              <button
+              <motion.button
+                whileHover={{scale: 1.02}}
+                whileTap={{scale: 0.97}}
                 onClick={onClose}
-                className="py-2.5 px-4 rounded-xl text-xs font-semibold border transition-colors"
+                className="py-2.5 px-4 rounded-xl text-xs font-semibold border cursor-pointer"
                 style={{
-                  borderColor: `${theme.accentGold}50`,
+                  borderColor: `${theme.accentGold}40`,
                   color: theme.textSecondary,
                 }}
               >
                 Đóng
-              </button>
+              </motion.button>
             </div>
           </div>
         </motion.div>

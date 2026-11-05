@@ -1,23 +1,20 @@
 'use client';
 
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import {motion, AnimatePresence} from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Mail,
   Heart,
   Sparkles,
   CheckCircle,
   Send,
-  Users,
   Check,
   UserCheck,
   MessageSquareHeart,
-  ChevronDown,
-  ChevronUp,
 } from 'lucide-react';
-import {WeddingConfig, GuestbookEntry} from '@/src/weddingConfig';
-import {ThemeColors} from '@/lib/themes';
+import { WeddingConfig, GuestbookEntry } from '@/src/weddingConfig';
+import { ThemeColors } from '@/lib/themes';
 
 interface RSVPAndGuestbookProps {
   config: WeddingConfig;
@@ -37,8 +34,9 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
   const [name, setName] = useState(guestName || '');
   const [side, setSide] = useState<'groom' | 'bride' | 'both'>('groom');
   const [attendance, setAttendance] = useState<'attending' | 'not_attending'>('attending');
-  const [guestCount, setGuestCount] = useState<number>(2);
+  const [guestCount, setGuestCount] = useState<number>(0);
   const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
 
@@ -48,7 +46,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
     }
   }, [guestName, name]);
 
-  // Load saved wishes from localStorage
+  // Load wishes: first from localStorage, then attempt to sync from online API / Google Sheet
   useEffect(() => {
     try {
       const saved = localStorage.getItem('wedding_guestbook_wishes');
@@ -61,11 +59,34 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
     } catch {
       // ignore
     }
+
+    async function syncOnlineWishes() {
+      try {
+        const res = await fetch('/api/rsvp');
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.wishes && Array.isArray(data.wishes) && data.wishes.length > 0) {
+            setWishes(data.wishes);
+            try {
+              localStorage.setItem('wedding_guestbook_wishes', JSON.stringify(data.wishes));
+            } catch {
+              // ignore
+            }
+          }
+        }
+      } catch {
+        // ignore network error
+      }
+    }
+
+    syncOnlineWishes();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
 
     const newEntry: GuestbookEntry = {
       id: `gb-${Date.now()}`,
@@ -74,10 +95,56 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
       side,
       message: message.trim() || 'Chúc hai bạn trăm năm hạnh phúc, vẹn tròn viên mãn!',
       attendance,
-      guestCount: attendance === 'attending' ? guestCount : 0,
+      guestCount: attendance === 'attending' ? (guestCount === 3 ? '3+' : guestCount) : 0,
       createdAt: 'Vừa xong',
     };
 
+    // Gửi qua API nội bộ (đã tự động chuyển tiếp sang Google Sheet)
+    let isSavedOnline = false;
+    try {
+      const res = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({
+          name: name.trim(),
+          side,
+          attendance,
+          guestCount: attendance === 'attending' ? (guestCount === 3 ? '3+' : guestCount) : 0,
+          message: message.trim(),
+        }),
+      });
+      if (res.ok) {
+        isSavedOnline = true;
+      }
+    } catch (err) {
+      console.warn('[RSVP] Lỗi gửi qua API nội bộ:', err);
+    }
+
+    // Chỉ dùng fallback trực tiếp nếu API nội bộ gặp sự cố mạng
+    if (!isSavedOnline) {
+      const directScriptUrl = config.rsvpConfig?.googleSheetScriptUrl;
+      if (directScriptUrl && directScriptUrl.trim()) {
+        try {
+          await fetch(directScriptUrl.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify({
+              name: name.trim(),
+              side: side === 'groom' ? 'Nhà Trai' : side === 'bride' ? 'Nhà Gái' : 'Cả Hai Bên',
+              attendance: attendance === 'attending' ? 'Chắc chắn sẽ tới' : 'Không tham dự',
+              guestCount: attendance === 'attending' ? (guestCount === 3 ? '3+' : guestCount) : 0,
+              message: message.trim() || 'Chúc hai bạn trăm năm hạnh phúc!',
+              createdAt: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+            }),
+          });
+        } catch {
+          // ignore
+        }
+      }
+    }
+
+    // 3. Update local state & storage immediately for smooth instant UX
     const updated = [newEntry, ...wishes];
     setWishes(updated);
     try {
@@ -86,40 +153,41 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
       // ignore
     }
 
+    setIsSubmitting(false);
     setIsSubmitted(true);
     setShowCelebration(true);
-    setTimeout(() => setShowCelebration(false), 5000);
+    setTimeout(() => setShowCelebration(false), 5500);
   };
 
   return (
-    <section id="rsvp" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 relative">
-      {/* Golden Confetti Shower on submit */}
+    <section id="rsvp" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 relative select-none">
+      {/* 3D Golden Confetti & Petals Shower on submit */}
       <AnimatePresence>
         {showCelebration && (
           <div className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center overflow-hidden">
-            {[...Array(25)].map((_, i) => (
+            {[...Array(35)].map((_, i) => (
               <motion.div
                 key={i}
                 initial={{
-                  y: -40,
-                  x: (Math.random() - 0.5) * 360,
+                  y: -50,
+                  x: (Math.random() - 0.5) * 420,
                   opacity: 1,
-                  scale: Math.random() * 0.8 + 0.6,
+                  scale: Math.random() * 0.9 + 0.5,
                   rotate: Math.random() * 360,
                 }}
                 animate={{
-                  y: 700,
-                  x: (Math.random() - 0.5) * 500,
+                  y: 850,
+                  x: (Math.random() - 0.5) * 600,
                   opacity: 0,
-                  rotate: Math.random() * 1080,
+                  rotate: Math.random() * 1440,
                 }}
                 transition={{
-                  duration: 3 + Math.random() * 1.5,
+                  duration: 3 + Math.random() * 2,
                   ease: 'easeOut',
                 }}
-                className="absolute text-xl"
+                className="absolute text-2xl select-none"
               >
-                {i % 4 === 0 ? '✨' : i % 4 === 1 ? '🌸' : i % 4 === 2 ? '💖' : '🎉'}
+                {i % 5 === 0 ? '✨' : i % 5 === 1 ? '🌸' : i % 5 === 2 ? '💖' : i % 5 === 3 ? '🎉' : '🥂'}
               </motion.div>
             ))}
           </div>
@@ -127,28 +195,34 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
       </AnimatePresence>
 
       {/* Header */}
-      <div className="text-center space-y-2">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="text-center space-y-2"
+      >
         <p
           className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
-          style={{color: theme.accentGold}}
+          style={{ color: theme.accentGold }}
         >
           R.S.V.P & BEST WISHES
         </p>
 
         <h2
           className="font-serif text-3xl sm:text-4xl font-normal tracking-tight"
-          style={{color: theme.textPrimary}}
+          style={{ color: theme.textPrimary }}
         >
           Xác Nhận Tham Dự
         </h2>
 
         <p
           className="font-sans text-xs sm:text-sm leading-relaxed opacity-85 px-4"
-          style={{color: theme.textSecondary}}
+          style={{ color: theme.textSecondary }}
         >
           Sự hiện diện của Quý khách là niềm hạnh phúc viên mãn của chúng tôi. Xin vui lòng xác nhận sớm để hai gia đình chuẩn bị đón tiếp chu đáo nhất.
         </p>
-      </div>
+      </motion.div>
 
       {/* RSVP Main Trigger Card */}
       <motion.div
@@ -159,7 +233,9 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
           border: `1.5px solid ${theme.cardBorder}`,
         }}
       >
-        <div
+        <motion.div
+          animate={{ scale: [1, 1.08, 1] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
           className="w-12 h-12 rounded-full mx-auto flex items-center justify-center shadow-inner"
           style={{
             backgroundColor: `${theme.accentGold}20`,
@@ -167,58 +243,61 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
           }}
         >
           <Mail className="w-6 h-6" />
-        </div>
+        </motion.div>
 
         <div className="space-y-1">
-          <h3 className="font-serif text-lg font-semibold" style={{color: theme.textPrimary}}>
+          <h3 className="font-serif text-lg font-semibold" style={{ color: theme.textPrimary }}>
             Gửi Lời Chúc Mừng & Xác Nhận
           </h3>
-          <p className="text-xs font-sans opacity-75" style={{color: theme.textSecondary}}>
+          <p className="text-xs font-sans opacity-75" style={{ color: theme.textSecondary }}>
             Dành 1 phút để gửi phản hồi và lời chúc ý nghĩa đến cô dâu & chú rể
           </p>
         </div>
 
         {/* CTA Button to Toggle Form */}
         {!isFormOpen && !isSubmitted && (
-          <button
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => setIsFormOpen(true)}
-            className="w-full py-3.5 px-6 rounded-xl font-sans text-xs font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
+            className="w-full py-3.5 px-6 rounded-xl font-sans text-xs font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer relative overflow-hidden"
             style={{
               backgroundColor: theme.buttonBg,
               color: theme.buttonText,
               border: `1px solid ${theme.accentGold}80`,
             }}
           >
-            <UserCheck className="w-4 h-4" />
-            <span>XÁC NHẬN THAM DỰ & GỬI LỜI CHÚC</span>
-          </button>
+            <div className="absolute inset-0 animate-shimmer opacity-20 pointer-events-none" />
+            <UserCheck className="w-4 h-4 relative z-10" />
+            <span className="relative z-10">XÁC NHẬN THAM DỰ & GỬI LỜI CHÚC</span>
+          </motion.button>
         )}
 
         {/* Success Confirmation Banner */}
         {isSubmitted && (
           <motion.div
-            initial={{opacity: 0, scale: 0.95}}
-            animate={{opacity: 1, scale: 1}}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
             className="p-4 rounded-xl space-y-2 border"
             style={{
               backgroundColor: `${theme.accentGold}15`,
               borderColor: `${theme.accentGold}50`,
             }}
           >
-            <div className="flex items-center justify-center gap-2 text-sm font-semibold" style={{color: theme.accentGold}}>
-              <CheckCircle className="w-5 h-5 text-emerald-600" />
+            <div className="flex items-center justify-center gap-2 text-sm font-semibold" style={{ color: theme.accentGold }}>
+              <CheckCircle className="w-5 h-5 text-emerald-600 animate-bounce" />
               <span>Gửi lời chúc thành công!</span>
             </div>
-            <p className="text-xs font-serif italic" style={{color: theme.textPrimary}}>
-              Chân thành cảm ơn <span className="font-bold">{name}</span>. Lời chúc của bạn đã được lưu vào sổ lưu bút bên dưới!
+            <p className="text-xs font-serif italic" style={{ color: theme.textPrimary }}>
+              Chân thành cảm ơn <span className="font-bold">{name}</span>. Lời chúc của bạn đã được ghi nhận vào hệ thống!
             </p>
             <button
               onClick={() => {
                 setIsSubmitted(false);
                 setIsFormOpen(true);
               }}
-              className="text-[11px] underline opacity-75 pt-1"
-              style={{color: theme.textSecondary}}
+              className="text-[11px] underline opacity-75 pt-1 cursor-pointer"
+              style={{ color: theme.textSecondary }}
             >
               Gửi thêm lời chúc khác
             </button>
@@ -229,16 +308,16 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
         <AnimatePresence>
           {isFormOpen && !isSubmitted && (
             <motion.form
-              initial={{opacity: 0, height: 0}}
-              animate={{opacity: 1, height: 'auto'}}
-              exit={{opacity: 0, height: 0}}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
               onSubmit={handleSubmit}
               className="space-y-4 text-left pt-2 border-t"
-              style={{borderColor: `${theme.accentGold}25`}}
+              style={{ borderColor: `${theme.accentGold}25` }}
             >
               {/* Name */}
               <div className="space-y-1">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{color: theme.accentGold}}>
+                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Họ và Tên khách mời *
                 </label>
                 <input
@@ -256,24 +335,23 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
                 />
               </div>
 
-              {/* Side Selection: Nhà Trai / Nhà Gái */}
+              {/* Side Selection */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{color: theme.accentGold}}>
+                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Quý khách là khách của:
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    {id: 'groom', label: 'Nhà Trai'},
-                    {id: 'bride', label: 'Nhà Gái'},
-                    {id: 'both', label: 'Cả Hai Bên'},
+                    { id: 'groom', label: 'Nhà Trai' },
+                    { id: 'bride', label: 'Nhà Gái' },
+                    { id: 'both', label: 'Cả Hai Bên' },
                   ].map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => setSide(item.id as any)}
-                      className={`py-2 px-1 text-xs rounded-lg font-sans border transition-all text-center ${
-                        side === item.id ? 'font-bold shadow-sm' : 'opacity-70'
-                      }`}
+                      className={`py-2 px-1 text-xs rounded-lg font-sans border transition-all text-center cursor-pointer ${side === item.id ? 'font-bold shadow-sm' : 'opacity-70'
+                        }`}
                       style={{
                         backgroundColor: side === item.id ? `${theme.accentGold}25` : theme.bg,
                         borderColor: side === item.id ? theme.accentGold : `${theme.accentGold}35`,
@@ -288,16 +366,15 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
 
               {/* Attendance confirmation */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{color: theme.accentGold}}>
+                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Xác nhận tham dự:
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setAttendance('attending')}
-                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-all ${
-                      attendance === 'attending' ? 'font-bold shadow-sm' : 'opacity-70'
-                    }`}
+                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${attendance === 'attending' ? 'font-bold shadow-sm' : 'opacity-70'
+                      }`}
                     style={{
                       backgroundColor: attendance === 'attending' ? `${theme.accentGold}25` : theme.bg,
                       borderColor: attendance === 'attending' ? theme.accentGold : `${theme.accentGold}35`,
@@ -311,9 +388,8 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
                   <button
                     type="button"
                     onClick={() => setAttendance('not_attending')}
-                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-all ${
-                      attendance === 'not_attending' ? 'font-bold shadow-sm' : 'opacity-70'
-                    }`}
+                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${attendance === 'not_attending' ? 'font-bold shadow-sm' : 'opacity-70'
+                      }`}
                     style={{
                       backgroundColor: attendance === 'not_attending' ? `${theme.accentGold}25` : theme.bg,
                       borderColor: attendance === 'not_attending' ? theme.accentGold : `${theme.accentGold}35`,
@@ -329,25 +405,24 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
               {/* Guest Count (if attending) */}
               {attendance === 'attending' && (
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{color: theme.accentGold}}>
+                  <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                     Số người đi cùng:
                   </label>
                   <div className="flex gap-2">
-                    {[1, 2, 3, 4].map((num) => (
+                    {[0, 1, 2, 3].map((num) => (
                       <button
                         key={num}
                         type="button"
                         onClick={() => setGuestCount(num)}
-                        className={`flex-1 py-1.5 text-xs rounded-lg font-serif border ${
-                          guestCount === num ? 'font-bold' : 'opacity-70'
-                        }`}
+                        className={`flex-1 py-1.5 text-xs rounded-lg font-serif border cursor-pointer ${guestCount === num ? 'font-bold' : 'opacity-70'
+                          }`}
                         style={{
                           backgroundColor: guestCount === num ? theme.accentGold : theme.bg,
                           color: guestCount === num ? '#FFFDF9' : theme.textPrimary,
                           borderColor: `${theme.accentGold}40`,
                         }}
                       >
-                        {num} {num === 4 ? '+' : ''}
+                        {num === 3 ? '3+' : num}
                       </button>
                     ))}
                   </div>
@@ -356,7 +431,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
 
               {/* Message */}
               <div className="space-y-1">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{color: theme.accentGold}}>
+                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Lời chúc gửi tới Cô Dâu & Chú Rể
                 </label>
                 <textarea
@@ -375,22 +450,34 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
 
               {/* Submit Buttons */}
               <div className="pt-2 flex gap-2">
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="flex-1 py-3 px-4 rounded-xl font-sans text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-md"
+                  disabled={isSubmitting}
+                  className="flex-1 py-3 px-4 rounded-xl font-sans text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-60"
                   style={{
                     backgroundColor: theme.buttonBg,
                     color: theme.buttonText,
                   }}
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Gửi Xác Nhận</span>
-                </button>
+                  {isSubmitting ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>Đang Gửi...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Gửi Xác Nhận</span>
+                    </>
+                  )}
+                </motion.button>
 
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="py-3 px-4 rounded-xl text-xs font-semibold border"
+                  className="py-3 px-4 rounded-xl text-xs font-semibold border cursor-pointer"
                   style={{
                     borderColor: `${theme.accentGold}40`,
                     color: theme.textSecondary,
@@ -404,32 +491,66 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
         </AnimatePresence>
       </motion.div>
 
+      {/* Infinite Wishes Marquee Ticker */}
+      <div className="space-y-3 pt-2">
+        <div className="flex items-center gap-2 text-xs px-1">
+          <Sparkles className="w-3.5 h-3.5 animate-pulse" style={{ color: theme.accentGold }} />
+          <span className="font-sans font-semibold tracking-wider uppercase text-[10px]" style={{ color: theme.accentGold }}>
+            DÒNG LỜI CHÚC YÊU THƯƠNG
+          </span>
+        </div>
+
+        {/* Marquee Container with Overflow Hidden */}
+        <div className="relative w-full overflow-hidden py-1">
+          <div className="animate-marquee flex gap-3">
+            {[...wishes, ...wishes].map((item, idx) => (
+              <div
+                key={`${item.id}-${idx}`}
+                className="py-2 px-3.5 rounded-xl border backdrop-blur-xs flex items-center gap-2 shrink-0 shadow-2xs"
+                style={{
+                  backgroundColor: theme.cardBg,
+                  borderColor: `${theme.accentGold}30`,
+                }}
+              >
+                <span className="text-xs">💌</span>
+                <span className="font-serif text-xs font-semibold" style={{ color: theme.textPrimary }}>
+                  {item.name}:
+                </span>
+                <span className="font-serif italic text-xs truncate max-w-[200px]" style={{ color: theme.textSecondary }}>
+                  “{item.message}”
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Guestbook List (Lời Chúc Gần Đây) */}
       <div className="space-y-4 pt-4">
         <div className="flex items-center justify-between text-xs px-1">
           <div className="flex items-center gap-2">
-            <MessageSquareHeart className="w-4 h-4" style={{color: theme.accentGold}} />
-            <span className="font-sans font-semibold tracking-wider uppercase text-[11px]" style={{color: theme.accentGold}}>
-              LỜI CHÚC GẦN ĐÂY
+            <MessageSquareHeart className="w-4 h-4" style={{ color: theme.accentGold }} />
+            <span className="font-sans font-semibold tracking-wider uppercase text-[11px]" style={{ color: theme.accentGold }}>
+              SỔ LƯU BÚT ĐÁM CƯỚI
             </span>
           </div>
-          <span className="text-[11px] font-sans opacity-70" style={{color: theme.textSecondary}}>
+          <span className="text-[11px] font-sans opacity-70" style={{ color: theme.textSecondary }}>
             {wishes.length} lời chúc
           </span>
         </div>
 
         <div className="space-y-3">
           {wishes.map((entry) => {
-            // Get initials
             const names = entry.name.trim().split(' ');
             const initials = names.length > 1 ? `${names[0][0]}${names[names.length - 1][0]}` : names[0]?.slice(0, 2) || '❤️';
 
             return (
               <motion.div
                 key={entry.id}
-                initial={{opacity: 0, y: 15}}
-                animate={{opacity: 1, y: 0}}
-                className="p-4 rounded-2xl border transition-all shadow-sm space-y-2"
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="p-4 rounded-2xl border transition-all shadow-sm space-y-2 hover:shadow-md"
                 style={{
                   backgroundColor: theme.cardBg,
                   borderColor: `${theme.accentGold}25`,
@@ -450,21 +571,21 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
                     </div>
 
                     <div>
-                      <h4 className="font-serif text-sm font-semibold" style={{color: theme.textPrimary}}>
+                      <h4 className="font-serif text-sm font-semibold" style={{ color: theme.textPrimary }}>
                         {entry.name}
                       </h4>
-                      <p className="text-[10px] font-sans opacity-60" style={{color: theme.textSecondary}}>
+                      <p className="text-[10px] font-sans opacity-60" style={{ color: theme.textSecondary }}>
                         {entry.relation}
                       </p>
                     </div>
                   </div>
 
-                  <span className="text-[10px] font-sans opacity-65" style={{color: theme.textSecondary}}>
+                  <span className="text-[10px] font-sans opacity-65" style={{ color: theme.textSecondary }}>
                     {entry.createdAt}
                   </span>
                 </div>
 
-                <p className="font-serif text-xs leading-relaxed italic pl-10" style={{color: theme.textSecondary}}>
+                <p className="font-serif text-xs leading-relaxed italic pl-10" style={{ color: theme.textSecondary }}>
                   “{entry.message}”
                 </p>
               </motion.div>
@@ -473,10 +594,16 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
         </div>
       </div>
 
-      {/* Chân Thành Cảm Ơn Section (Exact match with image_be3870f0.png bottom) */}
-      <div className="pt-16 pb-8 text-center space-y-5">
-        {/* Couple Circle Portrait */}
-        <div className="relative w-20 h-20 mx-auto rounded-full overflow-hidden shadow-lg border-2" style={{borderColor: theme.accentGold}}>
+      {/* Chân Thành Cảm Ơn Section */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="pt-16 pb-8 text-center space-y-5"
+      >
+        {/* Couple Circle Portrait with Dashed Halo */}
+        <div className="relative w-20 h-20 mx-auto rounded-full overflow-hidden shadow-lg border-2" style={{ borderColor: theme.accentGold }}>
           <Image
             src={config.couple.thanksImage}
             alt={`${config.couple.groom.name} & ${config.couple.bride.name}`}
@@ -487,24 +614,24 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
         </div>
 
         <div className="space-y-2">
-          <h3 className="font-serif text-2xl sm:text-3xl font-normal" style={{color: theme.textPrimary}}>
+          <h3 className="font-serif text-2xl sm:text-3xl font-normal" style={{ color: theme.textPrimary }}>
             Chân Thành Cảm Ơn!
           </h3>
 
-          <p className="font-sans text-xs sm:text-sm leading-relaxed max-w-sm mx-auto opacity-85 px-4" style={{color: theme.textSecondary}}>
+          <p className="font-sans text-xs sm:text-sm leading-relaxed max-w-sm mx-auto opacity-85 px-4" style={{ color: theme.textSecondary }}>
             Sự hiện diện và lời chúc phúc của quý khách là niềm vinh hạnh và món quà quý giá nhất đối với chúng tôi và toàn thể gia đình.
           </p>
         </div>
 
         <div className="pt-2 space-y-1">
-          <h4 className="font-serif text-xl font-normal tracking-wide" style={{color: theme.textPrimary}}>
+          <h4 className="font-serif text-xl font-normal tracking-wide" style={{ color: theme.textPrimary }}>
             {config.couple.groom.name} & {config.couple.bride.name}
           </h4>
-          <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase opacity-75" style={{color: theme.accentGold}}>
+          <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase opacity-75" style={{ color: theme.accentGold }}>
             HANOI · OCTOBER 2025
           </p>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

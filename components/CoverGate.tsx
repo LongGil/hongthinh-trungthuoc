@@ -2,7 +2,7 @@
 
 import React, {useState, useEffect} from 'react';
 import {motion, AnimatePresence} from 'motion/react';
-import {Mail, Sparkles, Heart, Music, Music2, Share2, Volume2, Edit3, Check} from 'lucide-react';
+import {Mail, Sparkles, Heart, Music, Edit3, Check} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -26,6 +26,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
   const [mounted, setMounted] = useState(false);
   const [isEditingGuest, setIsEditingGuest] = useState(false);
   const [tempName, setTempName] = useState(guestName);
+  const [isCeremonyOpening, setIsCeremonyOpening] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -40,6 +41,24 @@ export const CoverGate: React.FC<CoverGateProps> = ({
     setIsEditingGuest(false);
   };
 
+  const handleCeremonialTrigger = () => {
+    if (isCeremonyOpening) return;
+    setIsCeremonyOpening(true);
+
+    if (typeof window !== 'undefined' && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate([25, 40, 25]);
+      } catch {
+        // ignore
+      }
+    }
+
+    setTimeout(() => {
+      onOpen();
+      setIsCeremonyOpening(false);
+    }, 750);
+  };
+
   return (
     <AnimatePresence>
       {!isOpen && (
@@ -48,35 +67,107 @@ export const CoverGate: React.FC<CoverGateProps> = ({
           initial={{opacity: 1, scale: 1, y: 0}}
           exit={{
             opacity: 0,
-            y: -40,
-            scale: 0.98,
+            y: -50,
+            scale: 0.97,
             transition: {duration: 0.85, ease: [0.22, 1, 0.36, 1]},
           }}
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           style={{backgroundColor: theme.bg}}
         >
-          {/* Subtle Ambient Background Lighting */}
+          {/* Floating Gold Dust & Petals Simulation */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+            {[...Array(16)].map((_, i) => {
+              const leftPos = (i * 6.25 + (i % 3) * 2) % 96;
+              const duration = 9 + (i % 5) * 2.5;
+              const delay = (i % 7) * 1.2;
+              const size = (i % 3 === 0) ? 14 : (i % 2 === 0) ? 10 : 7;
+              const isPetal = i % 2 === 0;
+
+              return (
+                <div
+                  key={i}
+                  className="absolute -top-6 animate-drift pointer-events-none"
+                  style={{
+                    left: `${leftPos}%`,
+                    animationDuration: `${duration}s`,
+                    animationDelay: `${delay}s`,
+                    opacity: 0.65,
+                  }}
+                >
+                  {isPetal ? (
+                    <span
+                      style={{
+                        fontSize: `${size}px`,
+                        color: `${theme.accentGold}`,
+                        filter: 'drop-shadow(0 2px 4px rgba(212,175,55,0.3))',
+                      }}
+                    >
+                      🌸
+                    </span>
+                  ) : (
+                    <span
+                      style={{
+                        fontSize: `${size}px`,
+                        color: theme.accentGold,
+                        filter: 'drop-shadow(0 0 6px rgba(255,235,160,0.8))',
+                      }}
+                    >
+                      ✦
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Ambient Lighting Vignette */}
           <div
-            className="absolute inset-0 pointer-events-none opacity-40"
+            className="absolute inset-0 pointer-events-none opacity-45"
             style={{
-              background: `radial-gradient(circle at 50% 35%, ${theme.accentRose}33 0%, transparent 70%)`,
+              background: `radial-gradient(circle at 50% 38%, ${theme.accentRose}38 0%, transparent 72%)`,
             }}
           />
 
-          {/* Invitation Card Outer Shell */}
+          {/* Main Invitation Envelope Card */}
           <motion.div
-            initial={{opacity: 0, scale: 0.96, y: 20}}
-            animate={{opacity: 1, scale: 1, y: 0}}
+            initial={{opacity: 0, scale: 0.95, y: 24}}
+            animate={
+              isCeremonyOpening
+                ? {
+                    y: -30,
+                    scale: 1.02,
+                    boxShadow: '0 30px 70px -10px rgba(0,0,0,0.35)',
+                    transition: {duration: 0.65, ease: 'easeInOut'},
+                  }
+                : {opacity: 1, scale: 1, y: 0}
+            }
             transition={{duration: 0.7, ease: 'easeOut'}}
-            className="relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl transition-colors duration-500 my-auto"
+            className="relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl transition-colors duration-500 my-auto z-10"
             style={{
               backgroundColor: theme.cardBg,
               border: `1.5px solid ${theme.accentGold}`,
-              boxShadow: `0 20px 50px -10px rgba(0,0,0,0.15), 0 0 0 1px ${theme.accentGold}40, inset 0 0 0 4px ${theme.cardBg}, inset 0 0 0 5px ${theme.accentGold}30`,
+              boxShadow: `0 22px 55px -10px rgba(0,0,0,0.18), 0 0 0 1px ${theme.accentGold}40, inset 0 0 0 4px ${theme.cardBg}, inset 0 0 0 5px ${theme.accentGold}30`,
             }}
           >
-            {/* Ornate Corner Flourishes (Top-Left) */}
-            <div className="absolute top-2 left-2 w-7 h-7 pointer-events-none opacity-75">
+            {/* 3D Envelope Flap Visual on Top when opening */}
+            <motion.div
+              initial={false}
+              animate={
+                isCeremonyOpening
+                  ? {rotateX: -160, opacity: 0.2, y: -20}
+                  : {rotateX: 0, opacity: 1, y: 0}
+              }
+              transition={{duration: 0.6, ease: 'easeInOut'}}
+              style={{transformOrigin: 'top center', perspective: 1000}}
+              className="absolute -top-3 left-4 right-4 h-6 rounded-t-xl pointer-events-none border-t border-x"
+              style={{
+                backgroundColor: `${theme.accentGold}15`,
+                borderColor: `${theme.accentGold}40`,
+              }}
+            />
+
+            {/* Corner Flourishes (Top-Left) */}
+            <div className="absolute top-2.5 left-2.5 w-7 h-7 pointer-events-none opacity-80">
               <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
                 <path
                   d="M2 14 C 2 6, 6 2, 14 2 M2 2 L 6 6 M8 2 C 8 8, 8 8, 2 8"
@@ -88,8 +179,8 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               </svg>
             </div>
 
-            {/* Ornate Corner Flourishes (Top-Right) */}
-            <div className="absolute top-2 right-2 w-7 h-7 pointer-events-none opacity-75">
+            {/* Corner Flourishes (Top-Right) */}
+            <div className="absolute top-2.5 right-2.5 w-7 h-7 pointer-events-none opacity-80">
               <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
                 <path
                   d="M30 14 C 30 6, 26 2, 18 2 M30 2 L 26 6 M24 2 C 24 8, 24 8, 30 8"
@@ -101,8 +192,8 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               </svg>
             </div>
 
-            {/* Ornate Corner Flourishes (Bottom-Left) */}
-            <div className="absolute bottom-2 left-2 w-7 h-7 pointer-events-none opacity-75">
+            {/* Corner Flourishes (Bottom-Left) */}
+            <div className="absolute bottom-2.5 left-2.5 w-7 h-7 pointer-events-none opacity-80">
               <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
                 <path
                   d="M2 18 C 2 26, 6 30, 14 30 M2 30 L 6 26 M8 30 C 8 24, 8 24, 2 24"
@@ -114,8 +205,8 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               </svg>
             </div>
 
-            {/* Ornate Corner Flourishes (Bottom-Right) */}
-            <div className="absolute bottom-2 right-2 w-7 h-7 pointer-events-none opacity-75">
+            {/* Corner Flourishes (Bottom-Right) */}
+            <div className="absolute bottom-2.5 right-2.5 w-7 h-7 pointer-events-none opacity-80">
               <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
                 <path
                   d="M30 18 C 30 26, 26 30, 18 30 M30 30 L 26 26 M24 30 C 24 24, 24 24, 30 24"
@@ -127,7 +218,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               </svg>
             </div>
 
-            {/* Top Eyebrow Header */}
+            {/* Eyebrow Header */}
             <div className="space-y-1.5 pt-2">
               <p
                 className="font-sans text-[11px] font-semibold tracking-[0.24em] uppercase"
@@ -136,20 +227,19 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 {config.couple.coverDateTag}
               </p>
 
-              {/* Heart and delicate horizontal line dividers */}
+              {/* Heart and delicate dividers */}
               <div className="flex items-center justify-center gap-3 py-0.5">
-                <span
-                  className="h-[1px] w-10 opacity-60"
-                  style={{backgroundColor: theme.accentGold}}
-                />
-                <Heart
-                  className="w-3.5 h-3.5 fill-current opacity-80"
-                  style={{color: theme.accentGold}}
-                />
-                <span
-                  className="h-[1px] w-10 opacity-60"
-                  style={{backgroundColor: theme.accentGold}}
-                />
+                <span className="h-[1px] w-10 opacity-60" style={{backgroundColor: theme.accentGold}} />
+                <motion.div
+                  animate={{scale: [1, 1.25, 1]}}
+                  transition={{duration: 1.8, repeat: Infinity, ease: 'easeInOut'}}
+                >
+                  <Heart
+                    className="w-3.5 h-3.5 fill-current opacity-85"
+                    style={{color: theme.accentGold}}
+                  />
+                </motion.div>
+                <span className="h-[1px] w-10 opacity-60" style={{backgroundColor: theme.accentGold}} />
               </div>
 
               <h2
@@ -162,7 +252,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               {/* Date Capsule */}
               <div className="pt-1">
                 <span
-                  className="inline-block px-4 py-0.5 text-xs font-serif font-medium tracking-widest rounded-full"
+                  className="inline-block px-4 py-0.5 text-xs font-serif font-medium tracking-widest rounded-full shadow-sm"
                   style={{
                     backgroundColor: `${theme.accentGold}18`,
                     color: theme.accentGold,
@@ -198,24 +288,33 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               </h1>
             </div>
 
-            {/* 3D Realistic Burgundy Wax Seal with Golden Emboss */}
+            {/* 3D Realistic Burgundy Wax Seal with Golden Emboss & Crack Animation */}
             <div className="my-2 flex justify-center">
               <button
                 type="button"
-                onClick={() => {
-                  onOpen();
-                }}
+                onClick={handleCeremonialTrigger}
                 aria-label="Mở thiệp mời cưới"
                 className="group relative cursor-pointer focus:outline-none transition-transform hover:scale-105 active:scale-95"
               >
                 {/* Ambient pulse effect behind wax seal */}
                 <div
-                  className="absolute inset-0 rounded-full blur-md animate-pulse opacity-60"
-                  style={{backgroundColor: `${theme.waxPrimary}80`}}
+                  className={`absolute inset-0 rounded-full blur-md transition-all ${
+                    isCeremonyOpening ? 'scale-150 opacity-100' : 'animate-pulse opacity-60'
+                  }`}
+                  style={{backgroundColor: isCeremonyOpening ? theme.accentGold : `${theme.waxPrimary}80`}}
                 />
 
-                {/* Wax Seal Body */}
-                <div
+                {/* Wax Seal Body with Flash Feedback */}
+                <motion.div
+                  animate={
+                    isCeremonyOpening
+                      ? {
+                          scale: [1, 1.15, 0.95],
+                          rotate: [0, -5, 5, 0],
+                        }
+                      : {}
+                  }
+                  transition={{duration: 0.5}}
                   className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center transition-transform duration-300"
                   style={{
                     backgroundColor: theme.waxPrimary,
@@ -253,11 +352,11 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                         'FOREVER'}
                     </span>
                   </div>
-                </div>
+                </motion.div>
               </button>
             </div>
 
-            {/* Floral Motif Divider ✿ ✿ ✿ */}
+            {/* Floral Divider */}
             <div className="flex items-center justify-center gap-2 py-2">
               <span className="h-[1px] w-12 opacity-35" style={{backgroundColor: theme.accentGold}} />
               <div className="flex gap-1.5 text-[10px]" style={{color: theme.accentGold}}>
@@ -335,14 +434,12 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               </p>
             </div>
 
-            {/* Ceremonial Open Button */}
+            {/* Ceremonial Open Button with Shimmer Sweep */}
             <div className="pt-1">
               <button
                 type="button"
-                onClick={() => {
-                  onOpen();
-                }}
-                className="w-full py-3.5 px-6 rounded-xl font-sans text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg"
+                onClick={handleCeremonialTrigger}
+                className="w-full py-3.5 px-6 rounded-xl font-sans text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg relative overflow-hidden"
                 style={{
                   backgroundColor: theme.buttonBg,
                   color: theme.buttonText,
@@ -350,9 +447,11 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                   boxShadow: `0 8px 20px -4px rgba(0,0,0,0.25)`,
                 }}
               >
-                <Mail className="w-4 h-4 opacity-90" />
-                <span>Mở Thiệp Mời</span>
-                <Sparkles className="w-4 h-4 text-[#D4AF37] animate-pulse" />
+                {/* Shimmer sweep inside button */}
+                <div className="absolute inset-0 animate-shimmer opacity-30 pointer-events-none" />
+                <Mail className="w-4 h-4 opacity-90 relative z-10" />
+                <span className="relative z-10">Mở Thiệp Mời</span>
+                <Sparkles className="w-4 h-4 text-[#D4AF37] animate-pulse relative z-10" />
               </button>
             </div>
 
@@ -362,7 +461,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               style={{color: theme.textSecondary}}
             >
               <Music className="w-3 h-3 text-[#D4AF37]" />
-              <span>Chạm để mở thiệp cùng giai điệu tình yêu</span>
+              <span>Chạm con dấu sáp để mở thiệp cùng khúc nhạc tình</span>
               <Music className="w-3 h-3 text-[#D4AF37]" />
             </p>
           </motion.div>
