@@ -117,7 +117,7 @@ export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.9, delay: 0.25 }}
-                      className="absolute -bottom-24 sm:-bottom-28 -left-4 sm:-left-6 w-36 sm:w-44 h-56 sm:h-64 pointer-events-none select-none z-0"
+                      className="absolute -bottom-24 sm:-bottom-28 -left-4 sm:-left-6 w-36 sm:w-44 h-56 sm:h-64 pointer-events-none select-none z-20 drop-shadow-sm"
                     >
                       <Image
                         src={theme.loveStoryDecoration}
@@ -131,9 +131,9 @@ export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
 
                   <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-all shadow-sm relative z-10 backdrop-blur-[2px]"
+                    className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-all shadow-sm relative z-10"
                     style={{
-                      backgroundColor: `${theme.cardBg}F0`,
+                      backgroundColor: theme.cardBg,
                       borderColor: `${theme.accentGold}40`,
                     }}
                   >
