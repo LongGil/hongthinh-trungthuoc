@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
+import React, {useState, useEffect, useRef} from 'react';
+import {motion, AnimatePresence, useScroll, useTransform} from 'motion/react';
 import Image from 'next/image';
-import { ChevronDown, Heart } from 'lucide-react';
-import { WeddingConfig } from '@/src/weddingConfig';
-import { ThemeColors } from '@/lib/themes';
+import {ChevronDown, Heart} from 'lucide-react';
+import {WeddingConfig} from '@/src/weddingConfig';
+import {ThemeColors} from '@/lib/themes';
 
 interface HeroSectionProps {
   config: WeddingConfig;
@@ -14,17 +14,17 @@ interface HeroSectionProps {
 }
 
 // Subcomponent for smooth vertical number flip/slide
-const FlipNumber: React.FC<{ value: number }> = ({ value }) => {
+const FlipNumber: React.FC<{value: number}> = ({value}) => {
   const formatted = String(value).padStart(2, '0');
   return (
     <div className="relative h-7 sm:h-8 overflow-hidden flex items-center justify-center">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={formatted}
-          initial={{ y: 18, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -18, opacity: 0 }}
-          transition={{ duration: 0.28, ease: 'easeOut' }}
+          initial={{y: 18, opacity: 0}}
+          animate={{y: 0, opacity: 1}}
+          exit={{y: -18, opacity: 0}}
+          transition={{duration: 0.28, ease: 'easeOut'}}
           className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight block leading-none select-none"
         >
           {formatted}
@@ -40,7 +40,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreClick,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const {scrollYProgress} = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
@@ -88,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           seconds: Math.floor((difference / 1000) % 60),
         });
       } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        setTimeLeft({days: 0, hours: 0, minutes: 0, seconds: 0});
       }
     };
 
@@ -103,9 +103,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative min-h-[92vh] flex flex-col justify-between items-center text-center p-6 pb-8">
         {/* Full-bleed background hero photo with Ken Burns Cinematic Zoom */}
         <motion.div
-          initial={{ opacity: 0, scale: 1.12 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 2.0, ease: 'easeOut' }}
+          initial={{opacity: 0, scale: 1.12}}
+          animate={{opacity: 1, scale: 1}}
+          transition={{duration: 2.0, ease: 'easeOut'}}
           className="absolute inset-0 z-0 overflow-hidden"
         >
           <div className="relative w-full h-full animate-ken-burns">
@@ -131,9 +131,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Top Eyebrow Tag */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.25 }}
+          initial={{opacity: 0, y: -20}}
+          animate={{opacity: 1, y: 0}}
+          transition={{duration: 0.8, delay: 0.25}}
           className="relative z-10 pt-4"
         >
           <div className="inline-flex flex-col items-center px-6 py-2 rounded-full backdrop-blur-md bg-black/40 border border-white/20 shadow-md">
@@ -148,19 +148,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Central Titles with Parallax Float */}
         <motion.div
-          style={{ y: titleY, opacity: opacityFade }}
+          style={{y: titleY, opacity: opacityFade}}
           className="relative z-10 my-auto py-8 text-white space-y-2 max-w-[90%]"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.0, delay: 0.45 }}
+            initial={{opacity: 0, scale: 0.96}}
+            animate={{opacity: 1, scale: 1}}
+            transition={{duration: 1.0, delay: 0.45}}
             className="space-y-2"
           >
             <motion.p
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              initial={{opacity: 0, y: -10}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.8, delay: 0.6}}
               className="font-sans text-xs tracking-[0.3em] uppercase text-[#E5C07B] font-medium flex items-center justify-center gap-2"
             >
               <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
@@ -169,23 +169,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.8 }}
+              initial={{opacity: 0, y: 18}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.9, delay: 0.8}}
               className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight"
             >
               {config.couple.groom.name}
             </motion.h1>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 1.0 }}
+              initial={{opacity: 0, scale: 0.7}}
+              animate={{opacity: 1, scale: 1}}
+              transition={{duration: 0.8, delay: 1.0}}
               className="py-1"
             >
               <motion.span
-                animate={{ scale: [1, 1.15, 1] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                animate={{scale: [1, 1.15, 1]}}
+                transition={{duration: 2.2, repeat: Infinity, ease: 'easeInOut'}}
                 className="inline-block font-script text-3xl sm:text-4xl text-[#E5C07B] italic drop-shadow-sm"
               >
                 &
@@ -193,18 +193,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 1.2 }}
+              initial={{opacity: 0, y: 18}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.9, delay: 1.2}}
               className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight"
             >
               {config.couple.bride.name}
             </motion.h1>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.4 }}
+              initial={{opacity: 0, y: 14}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.8, delay: 1.4}}
               className="pt-4 space-y-1"
             >
               <p className="font-serif text-lg tracking-[0.2em] font-medium text-white/95">
@@ -219,24 +219,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Bottom Countdown & Explore Chevron */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.6 }}
+          initial={{opacity: 0, y: 24}}
+          animate={{opacity: 1, y: 0}}
+          transition={{duration: 0.8, delay: 1.6}}
           className="relative z-10 w-full max-w-sm space-y-5"
         >
           {/* Glass Countdown Capsules with Flip Animation */}
           <div className="grid grid-cols-4 gap-2 px-2">
             {[
-              { label: 'NGÀY', value: timeLeft.days },
-              { label: 'GIỜ', value: timeLeft.hours },
-              { label: 'PHÚT', value: timeLeft.minutes },
-              { label: 'GIÂY', value: timeLeft.seconds },
+              {label: 'NGÀY', value: timeLeft.days},
+              {label: 'GIỜ', value: timeLeft.hours},
+              {label: 'PHÚT', value: timeLeft.minutes},
+              {label: 'GIÂY', value: timeLeft.seconds},
             ].map((item, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 16, scale: 0.92 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.5, delay: 1.7 + idx * 0.1 }}
+                initial={{opacity: 0, y: 16, scale: 0.92}}
+                animate={{opacity: 1, y: 0, scale: 1}}
+                transition={{duration: 0.5, delay: 1.7 + idx * 0.1}}
                 className="py-2 px-1 rounded-xl backdrop-blur-md bg-black/45 border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
               >
                 <FlipNumber value={item.value} />

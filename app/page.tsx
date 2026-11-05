@@ -1,22 +1,22 @@
 'use client';
 
-import React, { useState, useEffect, useRef, Suspense } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useSearchParams } from 'next/navigation';
-import weddingConfig, { WeddingTheme } from '@/src/weddingConfig';
-import { THEMES, ThemeColors } from '@/lib/themes';
-import { CoverGate } from '@/components/CoverGate';
-import { Navbar } from '@/components/Navbar';
-import { HeroSection } from '@/components/HeroSection';
-import { FamilyIntro } from '@/components/FamilyIntro';
-import { LoveStory } from '@/components/LoveStory';
-import { EventSchedule } from '@/components/EventSchedule';
-import { PhotoGallery } from '@/components/PhotoGallery';
-import { RSVPAndGuestbook } from '@/components/RSVPAndGuestbook';
-import { MusicPlayer } from '@/components/MusicPlayer';
-import { BottomNav } from '@/components/BottomNav';
-import { QuickInviteModal } from '@/components/QuickInviteModal';
-import { ThemeSwitcher } from '@/components/ThemeSwitcher';
+import React, {useState, useEffect, useRef, Suspense} from 'react';
+import {motion, AnimatePresence} from 'motion/react';
+import {useSearchParams} from 'next/navigation';
+import weddingConfig, {WeddingTheme} from '@/src/weddingConfig';
+import {THEMES, ThemeColors} from '@/lib/themes';
+import {CoverGate} from '@/components/CoverGate';
+import {Navbar} from '@/components/Navbar';
+import {HeroSection} from '@/components/HeroSection';
+import {FamilyIntro} from '@/components/FamilyIntro';
+import {LoveStory} from '@/components/LoveStory';
+import {EventSchedule} from '@/components/EventSchedule';
+import {PhotoGallery} from '@/components/PhotoGallery';
+import {RSVPAndGuestbook} from '@/components/RSVPAndGuestbook';
+import {MusicPlayer} from '@/components/MusicPlayer';
+import {BottomNav} from '@/components/BottomNav';
+import {QuickInviteModal} from '@/components/QuickInviteModal';
+import {ThemeSwitcher} from '@/components/ThemeSwitcher';
 
 function WeddingAppContent() {
   const searchParams = useSearchParams();
@@ -100,7 +100,7 @@ function WeddingAppContent() {
   const handleExploreClick = () => {
     const el = document.getElementById('story-intro');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({behavior: 'smooth'});
     }
   };
 
@@ -108,8 +108,9 @@ function WeddingAppContent() {
 
   return (
     <div
-      className={`min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center paper-texture ${activeTheme.isDark ? 'paper-texture-dark' : ''
-        }`}
+      className={`min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center paper-texture ${
+        activeTheme.isDark ? 'paper-texture-dark' : ''
+      }`}
       style={{
         backgroundColor: activeTheme.bg,
         backgroundImage: activeTheme.watercolorBg,
@@ -131,12 +132,13 @@ function WeddingAppContent() {
         {isOpenCover && (
           <motion.main
             key="main-wedding-content"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl paper-texture ${activeTheme.isDark ? 'paper-texture-dark' : ''
-              }`}
+            initial={{opacity: 0, y: 16}}
+            animate={{opacity: 1, y: 0}}
+            exit={{opacity: 0, y: 16}}
+            transition={{duration: 0.8, ease: [0.22, 1, 0.36, 1]}}
+            className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl paper-texture ${
+              activeTheme.isDark ? 'paper-texture-dark' : ''
+            }`}
             style={{
               backgroundColor: activeTheme.bg,
               backgroundImage: activeTheme.watercolorBg,
@@ -210,7 +212,7 @@ function WeddingAppContent() {
           theme={activeTheme}
           onOpenCover={() => {
             setIsOpenCover(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({top: 0, behavior: 'smooth'});
           }}
           onOpenShareModal={() => setIsShareModalOpen(true)}
         />
