@@ -108,6 +108,33 @@ export interface WeddingConfig {
   };
 }
 
+/**
+ * =========================================================================
+ * 📅 CẤU HÌNH NGÀY CƯỚI - CHỈ CẦN SỬA DUY NHẤT 1 CHỖ TẠI ĐÂY
+ * =========================================================================
+ * Sau này bạn chỉ cần đổi Ngày / Tháng / Năm / Giờ tại đây:
+ * Toàn bộ hệ thống (Đồng hồ đếm ngược, Màn hình bì thư, Trang chính, Lịch trình, Google Calendar)
+ * sẽ TỰ ĐỘNG ĐỒNG BỘ 100%, không bao giờ phải sửa nhiều nơi!
+ */
+export const WEDDING_DATE_CONFIG = {
+  day: 1,           // Ngày dương lịch (ví dụ: 1)
+  month: 12,        // Tháng dương lịch (ví dụ: 12)
+  year: 2026,       // Năm dương lịch (ví dụ: 2026)
+  time: '18:00',    // Giờ bắt đầu tiệc (ví dụ: '18:00')
+  lunarDate: 'Nhằm ngày 23 tháng 10 năm Bính Ngọ', // Ngày âm lịch
+};
+
+const _d = String(WEDDING_DATE_CONFIG.day).padStart(2, '0');
+const _m = String(WEDDING_DATE_CONFIG.month).padStart(2, '0');
+const _y = String(WEDDING_DATE_CONFIG.year);
+const _t = WEDDING_DATE_CONFIG.time || '18:00';
+
+// Các định dạng chuẩn tự động suy ra từ cấu hình trên:
+const _weddingTimestamp = `${_y}-${_m}-${_d}T${_t}:00`;
+const _weddingSolarDot = `${_d} . ${_m} . ${_y}`;       // VD: '01 . 12 . 2026'
+const _weddingSolarCompact = `${_d}.${_m}.${_y}`;     // VD: '01.12.2026'
+const _coverDateFormatted = `${_d} ♦ ${_m} ♦ ${_y}`;   // VD: '01 ♦ 12 ♦ 2026'
+
 export const weddingConfig: WeddingConfig = {
   theme: 'romantic',
   meta: {
@@ -147,11 +174,11 @@ export const weddingConfig: WeddingConfig = {
       textTop: 'T&T', // Chữ dập nổi phía trên (chữ lồng tên cô dâu chú rể)
       textBottom: 'FOREVER', // Chữ dập nổi phía dưới (FOREVER, ALWAYS, ngày cưới...)
     },
-    coverDateFormatted: '28 ♦ 10 ♦ 2027',
+    coverDateFormatted: _coverDateFormatted,
     coverDateTag: 'SAVE OUR DATE',
-    weddingDateSolar: '26 . 10 . 2027',
-    weddingDateLunar: 'Nhằm ngày 06 tháng 09 năm Đinh Mùi',
-    weddingDateTimestamp: '2026-12-20T18:00:00',
+    weddingDateSolar: _weddingSolarDot,
+    weddingDateLunar: WEDDING_DATE_CONFIG.lunarDate,
+    weddingDateTimestamp: _weddingTimestamp,
     locationShort: 'Hà Nội · Việt Nam',
     heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
     thanksImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80',
@@ -181,9 +208,9 @@ export const weddingConfig: WeddingConfig = {
       id: 'tiec-cuoi',
       type: 'DẠ TIỆC',
       name: 'Tiệc Cưới',
-      time: '18:00',
-      solarDate: '24.10.2025',
-      lunarDate: 'Nhằm ngày 04/09 năm Ất Tỵ',
+      time: _t,
+      solarDate: _weddingSolarCompact,
+      lunarDate: WEDDING_DATE_CONFIG.lunarDate,
       venue: 'The Grand Palace',
       address: 'Số 98 Phố Hoàng Diệu, Ba Đình, Hà Nội',
       mapEmbedUrl: 'https://maps.google.com/maps?q=8.96994,105.089221&t=&z=16&ie=UTF8&iwloc=&output=embed',

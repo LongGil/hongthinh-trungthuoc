@@ -24,8 +24,8 @@ const FlipNumber: React.FC<{value: number}> = ({value}) => {
           initial={{y: 18, opacity: 0}}
           animate={{y: 0, opacity: 1}}
           exit={{y: -18, opacity: 0}}
-          transition={{duration: 0.35, ease: 'easeOut'}}
-          className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight block"
+          transition={{duration: 0.28, ease: 'easeOut'}}
+          className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight block leading-none select-none"
         >
           {formatted}
         </motion.span>
@@ -48,20 +48,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const titleY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const opacityFade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
-  // Countdown calculation
+  // Countdown calculation - Tự động đồng bộ chuẩn xác từ cấu hình ngày cưới
   const [timeLeft, setTimeLeft] = useState({
-    days: 45,
-    hours: 18,
-    minutes: 30,
-    seconds: 24,
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
   });
 
   useEffect(() => {
-    const targetDate = new Date(config.couple.weddingDateTimestamp).getTime();
+    const parseTarget = () => {
+      if (config.couple.weddingDateTimestamp) {
+        const t = new Date(config.couple.weddingDateTimestamp).getTime();
+        if (!isNaN(t)) return t;
+      }
+      if (config.couple.weddingDateSolar) {
+        const nums = config.couple.weddingDateSolar.match(/\d+/g);
+        if (nums && nums.length >= 3) {
+          const [d, m, y] = nums.map(Number);
+          const t = new Date(y, m - 1, d, 18, 0, 0).getTime();
+          if (!isNaN(t)) return t;
+        }
+      }
+      return 0;
+    };
+
+    const targetTime = parseTarget();
 
     const updateCountdown = () => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
+      if (!targetTime) return;
+      const now = Date.now();
+      const difference = targetTime - now;
 
       if (difference > 0) {
         setTimeLeft({
@@ -71,14 +88,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           seconds: Math.floor((difference / 1000) % 60),
         });
       } else {
-        setTimeLeft({days: 45, hours: 18, minutes: 30, seconds: 24});
+        setTimeLeft({days: 0, hours: 0, minutes: 0, seconds: 0});
       }
     };
 
     updateCountdown();
     const interval = setInterval(updateCountdown, 1000);
     return () => clearInterval(interval);
-  }, [config.couple.weddingDateTimestamp]);
+  }, [config.couple.weddingDateTimestamp, config.couple.weddingDateSolar]);
 
   return (
     <section ref={containerRef} className="relative w-full overflow-hidden select-none">
