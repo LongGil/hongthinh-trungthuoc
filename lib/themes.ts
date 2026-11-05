@@ -47,11 +47,12 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     navBg: 'rgba(255, 253, 249, 0.92)',
     isDark: false,
     watercolorBg: `
-      radial-gradient(at 15% 15%, rgba(232, 197, 200, 0.45) 0px, transparent 55%),
-      radial-gradient(at 85% 18%, rgba(212, 175, 55, 0.16) 0px, transparent 50%),
-      radial-gradient(at 50% 60%, rgba(250, 246, 238, 0.85) 0px, transparent 65%),
-      radial-gradient(at 80% 85%, rgba(232, 197, 200, 0.38) 0px, transparent 55%),
-      radial-gradient(at 10% 90%, rgba(212, 175, 55, 0.14) 0px, transparent 50%)
+      radial-gradient(ellipse 90% 55% at 30% 92%, rgba(240, 212, 215, 0.8) 0%, rgba(234, 198, 202, 0.5) 45%, rgba(248, 235, 236, 0.25) 70%, transparent 100%),
+      radial-gradient(ellipse 70% 45% at 80% 95%, rgba(244, 222, 224, 0.65) 0%, rgba(238, 206, 210, 0.35) 50%, transparent 85%),
+      radial-gradient(ellipse 80% 35% at 50% 75%, rgba(247, 232, 234, 0.55) 0%, transparent 70%),
+      radial-gradient(circle at 12% 55%, rgba(212, 175, 55, 0.1) 0%, transparent 45%),
+      radial-gradient(circle at 88% 12%, rgba(232, 197, 200, 0.28) 0%, transparent 50%),
+      radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 45%)
     `,
   },
   traditional: {
@@ -76,11 +77,11 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     navBg: 'rgba(253, 247, 244, 0.92)',
     isDark: false,
     watercolorBg: `
-      radial-gradient(at 12% 12%, rgba(201, 59, 71, 0.18) 0px, transparent 55%),
-      radial-gradient(at 88% 15%, rgba(217, 155, 38, 0.22) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(253, 247, 244, 0.75) 0px, transparent 60%),
-      radial-gradient(at 82% 85%, rgba(201, 59, 71, 0.15) 0px, transparent 55%),
-      radial-gradient(at 15% 90%, rgba(217, 155, 38, 0.18) 0px, transparent 48%)
+      radial-gradient(ellipse 85% 55% at 25% 92%, rgba(247, 218, 221, 0.8) 0%, rgba(235, 186, 191, 0.5) 45%, rgba(251, 236, 238, 0.25) 70%, transparent 100%),
+      radial-gradient(ellipse 75% 45% at 78% 95%, rgba(217, 155, 38, 0.22) 0%, rgba(217, 155, 38, 0.08) 55%, transparent 80%),
+      radial-gradient(ellipse 80% 35% at 50% 75%, rgba(248, 224, 226, 0.5) 0%, transparent 70%),
+      radial-gradient(circle at 86% 14%, rgba(201, 59, 71, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 50% 45%, rgba(253, 247, 244, 0.7) 0%, transparent 65%)
     `,
   },
   minimal: {
@@ -105,11 +106,11 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     navBg: 'rgba(249, 250, 247, 0.92)',
     isDark: false,
     watercolorBg: `
-      radial-gradient(at 15% 10%, rgba(200, 214, 199, 0.45) 0px, transparent 55%),
-      radial-gradient(at 85% 22%, rgba(125, 150, 130, 0.25) 0px, transparent 50%),
-      radial-gradient(at 50% 65%, rgba(240, 244, 239, 0.8) 0px, transparent 65%),
-      radial-gradient(at 18% 85%, rgba(125, 150, 130, 0.22) 0px, transparent 50%),
-      radial-gradient(at 82% 90%, rgba(200, 214, 199, 0.35) 0px, transparent 48%)
+      radial-gradient(ellipse 88% 55% at 28% 92%, rgba(220, 232, 218, 0.8) 0%, rgba(200, 216, 198, 0.5) 45%, rgba(238, 245, 237, 0.25) 70%, transparent 100%),
+      radial-gradient(ellipse 72% 45% at 82% 95%, rgba(208, 222, 206, 0.65) 0%, rgba(125, 150, 130, 0.18) 50%, transparent 85%),
+      radial-gradient(ellipse 80% 35% at 50% 75%, rgba(232, 240, 230, 0.6) 0%, transparent 70%),
+      radial-gradient(circle at 14% 15%, rgba(125, 150, 130, 0.16) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(249, 250, 247, 0.75) 0%, transparent 65%)
     `,
   },
   luxury: {
@@ -134,11 +135,11 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     navBg: 'rgba(14, 20, 34, 0.92)',
     isDark: true,
     watercolorBg: `
-      radial-gradient(at 18% 12%, rgba(47, 67, 98, 0.7) 0px, transparent 60%),
-      radial-gradient(at 85% 18%, rgba(229, 192, 123, 0.24) 0px, transparent 50%),
-      radial-gradient(at 50% 52%, rgba(20, 30, 51, 0.6) 0px, transparent 65%),
-      radial-gradient(at 82% 82%, rgba(47, 67, 98, 0.55) 0px, transparent 55%),
-      radial-gradient(at 15% 88%, rgba(229, 192, 123, 0.16) 0px, transparent 48%)
+      radial-gradient(ellipse 90% 60% at 30% 92%, rgba(28, 44, 74, 0.95) 0%, rgba(35, 52, 85, 0.65) 45%, rgba(18, 28, 48, 0.4) 70%, transparent 100%),
+      radial-gradient(ellipse 75% 45% at 82% 95%, rgba(229, 192, 123, 0.22) 0%, rgba(229, 192, 123, 0.08) 55%, transparent 85%),
+      radial-gradient(ellipse 80% 40% at 50% 75%, rgba(30, 46, 75, 0.65) 0%, transparent 70%),
+      radial-gradient(circle at 18% 14%, rgba(47, 67, 98, 0.7) 0%, transparent 60%),
+      radial-gradient(circle at 86% 16%, rgba(229, 192, 123, 0.18) 0%, transparent 50%)
     `,
   },
 };

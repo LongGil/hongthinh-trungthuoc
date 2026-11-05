@@ -107,7 +107,9 @@ function WeddingAppContent() {
 
   return (
     <div
-      className="min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center"
+      className={`min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center paper-texture ${
+        activeTheme.isDark ? 'paper-texture-dark' : ''
+      }`}
       style={{
         backgroundColor: activeTheme.bg,
         backgroundImage: activeTheme.watercolorBg,
@@ -126,7 +128,9 @@ function WeddingAppContent() {
 
       {/* State 2: Main Asymmetric Editorial Layout (max-w-[480px] centered mobile-first) */}
       <main
-        className="w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl transition-all duration-700"
+        className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl transition-all duration-700 paper-texture ${
+          activeTheme.isDark ? 'paper-texture-dark' : ''
+        }`}
         style={{
           backgroundColor: activeTheme.bg,
           backgroundImage: activeTheme.watercolorBg,

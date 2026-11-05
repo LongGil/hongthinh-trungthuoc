@@ -71,7 +71,9 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             scale: 0.97,
             transition: {duration: 0.85, ease: [0.22, 1, 0.36, 1]},
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto paper-texture ${
+            theme.isDark ? 'paper-texture-dark' : ''
+          }`}
           style={{backgroundColor: theme.bg, backgroundImage: theme.watercolorBg}}
         >
           {/* Floating Gold Dust & Petals Simulation */}
@@ -142,9 +144,12 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 : {opacity: 1, scale: 1, y: 0}
             }
             transition={{duration: 0.7, ease: 'easeOut'}}
-            className="relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl transition-colors duration-500 my-auto z-10"
+            className={`relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl transition-all duration-700 my-auto z-10 paper-texture overflow-hidden ${
+              theme.isDark ? 'paper-texture-dark' : ''
+            }`}
             style={{
               backgroundColor: theme.cardBg,
+              backgroundImage: theme.watercolorBg,
               border: `1.5px solid ${theme.accentGold}`,
               boxShadow: `0 22px 55px -10px rgba(0,0,0,0.18), 0 0 0 1px ${theme.accentGold}40, inset 0 0 0 4px ${theme.cardBg}, inset 0 0 0 5px ${theme.accentGold}30`,
             }}
@@ -266,31 +271,44 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             </div>
 
             {/* Couple Names */}
-            <div className="py-4 space-y-1">
+            <div className="relative z-10 py-4 space-y-1">
               <h1
-                className="font-serif text-3xl sm:text-4xl font-normal tracking-wide"
-                style={{color: theme.textPrimary}}
+                className="font-serif text-3xl sm:text-4xl font-normal tracking-wide drop-shadow-xs"
+                style={{
+                  color: theme.textPrimary,
+                  textShadow: theme.isDark
+                    ? '0 2px 10px rgba(0,0,0,0.8)'
+                    : `0 0 16px ${theme.cardBg}, 0 0 4px ${theme.cardBg}`,
+                }}
               >
                 {config.couple.groom.name}
               </h1>
               <div className="py-0.5">
                 <span
                   className="font-script text-2xl italic"
-                  style={{color: theme.accentGold}}
+                  style={{
+                    color: theme.accentGold,
+                    textShadow: theme.isDark ? '0 0 10px rgba(0,0,0,0.8)' : `0 0 10px ${theme.cardBg}`,
+                  }}
                 >
                   &
                 </span>
               </div>
               <h1
-                className="font-serif text-3xl sm:text-4xl font-normal tracking-wide"
-                style={{color: theme.textPrimary}}
+                className="font-serif text-3xl sm:text-4xl font-normal tracking-wide drop-shadow-xs"
+                style={{
+                  color: theme.textPrimary,
+                  textShadow: theme.isDark
+                    ? '0 2px 10px rgba(0,0,0,0.8)'
+                    : `0 0 16px ${theme.cardBg}, 0 0 4px ${theme.cardBg}`,
+                }}
               >
                 {config.couple.bride.name}
               </h1>
             </div>
 
             {/* 3D Realistic Burgundy Wax Seal with Golden Emboss & Crack Animation */}
-            <div className="my-2 flex justify-center">
+            <div className="relative z-10 my-2 flex justify-center">
               <button
                 type="button"
                 onClick={handleCeremonialTrigger}
@@ -358,7 +376,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             </div>
 
             {/* Floral Divider */}
-            <div className="flex items-center justify-center gap-2 py-2">
+            <div className="relative z-10 flex items-center justify-center gap-2 py-2">
               <span className="h-[1px] w-12 opacity-35" style={{backgroundColor: theme.accentGold}} />
               <div className="flex gap-1.5 text-[10px]" style={{color: theme.accentGold}}>
                 <span>✿</span>
@@ -370,9 +388,9 @@ export const CoverGate: React.FC<CoverGateProps> = ({
 
             {/* Personalized Guest Invitation Box */}
             <div
-              className="mt-2 mb-4 p-4 rounded-xl relative transition-all"
+              className="relative z-10 mt-2 mb-4 p-4 rounded-xl transition-all backdrop-blur-xs shadow-2xs"
               style={{
-                backgroundColor: `${theme.bgLight}`,
+                backgroundColor: theme.isDark ? 'rgba(21, 30, 49, 0.88)' : 'rgba(255, 253, 249, 0.88)',
                 border: `1px solid ${theme.cardBorder}`,
               }}
             >
