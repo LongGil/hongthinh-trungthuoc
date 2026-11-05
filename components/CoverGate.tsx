@@ -33,6 +33,18 @@ export const CoverGate: React.FC<CoverGateProps> = ({
     setTempName(guestName);
   }, [guestName]);
 
+  // Lock background scroll when cover gate is active
+  useEffect(() => {
+    if (!isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
   const handleSaveName = (e: React.FormEvent) => {
     e.preventDefault();
     if (tempName.trim()) {
@@ -74,7 +86,11 @@ export const CoverGate: React.FC<CoverGateProps> = ({
           className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto paper-texture ${
             theme.isDark ? 'paper-texture-dark' : ''
           }`}
-          style={{backgroundColor: theme.bg, backgroundImage: theme.watercolorBg}}
+          style={{
+            position: 'fixed',
+            backgroundColor: theme.bg,
+            backgroundImage: theme.watercolorBg,
+          }}
         >
           {/* Floating Gold Dust & Petals Simulation */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">

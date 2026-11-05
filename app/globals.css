@@ -204,6 +204,10 @@ body {
    VÂN GIẤY MỸ THUẬT & HIỆU ỨNG MÀU NƯỚC (FINE-ART PAPER & WATERCOLOR)
    ========================================================================= */
 .paper-texture {
+  isolation: isolate;
+}
+
+.paper-texture:not([class*="fixed"]):not([class*="absolute"]) {
   position: relative;
 }
 

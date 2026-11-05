@@ -130,7 +130,7 @@ function WeddingAppContent() {
       <main
         className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl transition-all duration-700 paper-texture ${
           activeTheme.isDark ? 'paper-texture-dark' : ''
-        }`}
+        } ${!isOpenCover ? 'hidden' : ''}`}
         style={{
           backgroundColor: activeTheme.bg,
           backgroundImage: activeTheme.watercolorBg,
@@ -187,22 +187,26 @@ function WeddingAppContent() {
       </main>
 
       {/* Floating Vinyl Player (Bottom-Left) */}
-      <MusicPlayer
-        config={weddingConfig}
-        theme={activeTheme}
-        isPlaying={isPlaying}
-        onToggle={handleToggleMusic}
-      />
+      {isOpenCover && (
+        <MusicPlayer
+          config={weddingConfig}
+          theme={activeTheme}
+          isPlaying={isPlaying}
+          onToggle={handleToggleMusic}
+        />
+      )}
 
       {/* Bottom Mobile Navigation Bar & Share Trigger */}
-      <BottomNav
-        theme={activeTheme}
-        onOpenCover={() => {
-          setIsOpenCover(false);
-          window.scrollTo({top: 0, behavior: 'smooth'});
-        }}
-        onOpenShareModal={() => setIsShareModalOpen(true)}
-      />
+      {isOpenCover && (
+        <BottomNav
+          theme={activeTheme}
+          onOpenCover={() => {
+            setIsOpenCover(false);
+            window.scrollTo({top: 0, behavior: 'smooth'});
+          }}
+          onOpenShareModal={() => setIsShareModalOpen(true)}
+        />
+      )}
 
       {/* Quick Invite Link Generator Modal */}
       <QuickInviteModal
