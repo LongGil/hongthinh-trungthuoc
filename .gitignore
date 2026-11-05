@@ -1,7 +1,76 @@
-node_modules/
-.next/
-coverage/
-.DS_Store
-*.log
+# =========================================================================
+# 1. Dependencies & Package Managers
+# =========================================================================
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.pnpm-store/
+
+# =========================================================================
+# 2. Next.js & Production Builds
+# =========================================================================
+/.next/
+/out/
+/build/
+/dist/
+
+# =========================================================================
+# 3. Vercel Deployment
+# =========================================================================
+.vercel
+.vercel/
+
+# =========================================================================
+# 4. TypeScript & Next.js Auto-generated Cache
+# =========================================================================
+*.tsbuildinfo
+next-env.d.ts
+
+# =========================================================================
+# 5. Environment Variables
+# =========================================================================
 .env*
 !.env.example
+
+# =========================================================================
+# 6. Testing & Debug Logs
+# =========================================================================
+/coverage
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# =========================================================================
+# 7. OS, Editor & AI Agent Local Files
+# =========================================================================
+.DS_Store
+*.pem
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+.gemini/
+.cursor/
+.claude/
+
+# =========================================================================
+# 8. Local Screenshots, Backups & Temporary Assets (Not Needed on Vercel)
+# =========================================================================
+/luxury_theme.png
+/mobile_cover.png
+/opened_main.png
+/themes_open.png
+/metadata.json
+/public/assets/aistudio/decorations/_originals/
+/public/assets/aistudio/*.markdown
+/public/assets/aistudio/image_*.png
