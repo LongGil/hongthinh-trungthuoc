@@ -195,10 +195,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
 
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="text-center space-y-2"
       >
         <p
@@ -546,9 +546,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
             return (
               <motion.div
                 key={entry.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+                transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
                 className="p-4 rounded-2xl border transition-all shadow-sm space-y-2 hover:shadow-md"
                 style={{
                   backgroundColor: theme.cardBg,
@@ -595,10 +596,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
 
       {/* Chân Thành Cảm Ơn Section */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        initial={{ opacity: 0, scale: 0.95, y: 24 }}
+        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+        transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
         className="pt-16 pb-8 text-center space-y-5"
       >
         {/* Botanical Flourish Emblem */}

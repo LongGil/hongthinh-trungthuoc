@@ -17,10 +17,10 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
     <section id="story-intro" className="py-16 px-4 max-w-[500px] mx-auto space-y-14 select-none">
       {/* Editorial Preface Header with Staggered Entrance */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.7 }}
+        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="text-center space-y-3"
       >
         <p
@@ -43,7 +43,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             className="w-12 h-[1px] origin-right"
             style={{ backgroundColor: theme.accentGold }}
           />
@@ -52,7 +52,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             className="w-12 h-[1px] origin-left"
             style={{ backgroundColor: theme.accentGold }}
           />
@@ -68,10 +68,10 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
 
       {/* Two Families Grid with Hairline Gold Divider */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.97, y: 20 }}
+        initial={{ opacity: 0, scale: 0.97, y: 28 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, delay: 0.2 }}
+        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+        transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         className="p-6 rounded-2xl relative transition-all shadow-sm hover:shadow-md overflow-hidden"
         style={{
           backgroundColor: theme.cardBg,
@@ -97,7 +97,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 1.3, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="absolute top-2 bottom-2 left-1/2 -translate-x-1/2 w-[1px] origin-top opacity-50"
             style={{ backgroundColor: theme.accentGold }}
           />
@@ -158,10 +158,10 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
       <div className="space-y-12">
         {/* Chú Rể (Groom) - Photo on Left, Text on Right */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-12 gap-4 items-center"
         >
           <div className="col-span-5 relative group cursor-pointer">
@@ -222,10 +222,10 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = ({ config, theme }) => {
 
         {/* Cô Dâu (Bride) - Text on Left, Photo on Right */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
+          initial={{ opacity: 0, x: 24 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-12 gap-4 items-center"
         >
           <div className="col-span-7 pr-1 text-right space-y-1.5">

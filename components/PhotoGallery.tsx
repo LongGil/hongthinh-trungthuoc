@@ -317,10 +317,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
     <section id="gallery" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none">
       {/* Section Header */}
       <motion.div
-        initial={{opacity: 0, y: 20}}
+        initial={{opacity: 0, y: 28}}
         whileInView={{opacity: 1, y: 0}}
-        viewport={{once: true}}
-        transition={{duration: 0.7}}
+        viewport={{once: true, margin: "0px 0px -80px 0px"}}
+        transition={{duration: 1.2, ease: [0.22, 1, 0.36, 1]}}
         className="text-center space-y-2"
       >
         <p
@@ -350,10 +350,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
         {/* Photo 1: Massive Cathedral Arch Top Photo */}
         {photos[0] && (
           <motion.div
-            initial={{opacity: 0, scale: 0.96}}
-            whileInView={{opacity: 1, scale: 1}}
-            viewport={{once: true}}
-            transition={{duration: 0.7}}
+            initial={{opacity: 0, scale: 0.95, y: 24}}
+            whileInView={{opacity: 1, scale: 1, y: 0}}
+            viewport={{once: true, margin: "0px 0px -80px 0px"}}
+            transition={{duration: 1.25, ease: [0.22, 1, 0.36, 1]}}
             onClick={(e) => handlePhotoClick(0, photos[0].id, e)}
             className="group relative cathedral-arch aspect-[3/4] w-full overflow-hidden shadow-xl border cursor-pointer select-none touch-manipulation"
             style={{borderColor: `${theme.accentGold}40`}}
@@ -384,9 +384,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
           {/* Photo 2 */}
           {photos[1] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 26}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true}}
+              viewport={{once: true, margin: "0px 0px -80px 0px"}}
+              transition={{duration: 1.15, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(1, photos[1].id, e)}
               className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -408,9 +409,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
           {/* Photo 3 */}
           {photos[2] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 26}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true}}
+              viewport={{once: true, margin: "0px 0px -80px 0px"}}
+              transition={{duration: 1.15, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(2, photos[2].id, e)}
               className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border flex flex-col justify-end p-3.5 cursor-pointer select-none touch-manipulation"
               style={{
@@ -443,9 +445,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
           {/* Photo 4 */}
           {photos[3] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 26}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true}}
+              viewport={{once: true, margin: "0px 0px -80px 0px"}}
+              transition={{duration: 1.15, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(3, photos[3].id, e)}
               className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -467,9 +470,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
           {/* Photo 5 */}
           {photos[4] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 26}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true}}
+              viewport={{once: true, margin: "0px 0px -80px 0px"}}
+              transition={{duration: 1.15, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(4, photos[4].id, e)}
               className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -492,9 +496,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
         {/* Photo 6: Extra Horizontal Photo */}
         {photos[5] && (
           <motion.div
-            initial={{opacity: 0, y: 20}}
+            initial={{opacity: 0, y: 26}}
             whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true}}
+            viewport={{once: true, margin: "0px 0px -80px 0px"}}
+            transition={{duration: 1.15, ease: [0.22, 1, 0.36, 1]}}
             onClick={(e) => handlePhotoClick(5, photos[5].id, e)}
             className="group relative aspect-[16/9] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
             style={{borderColor: `${theme.accentGold}35`}}
@@ -524,9 +529,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
               return (
                 <motion.div
                   key={photo.id || idx}
-                  initial={{opacity: 0, y: 20}}
+                  initial={{opacity: 0, y: 26}}
                   whileInView={{opacity: 1, y: 0}}
-                  viewport={{once: true}}
+                  viewport={{once: true, margin: "0px 0px -80px 0px"}}
+                  transition={{duration: 1.15, ease: [0.22, 1, 0.36, 1]}}
                   onClick={(e) => handlePhotoClick(idx, photo.id, e)}
                   className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
                   style={{borderColor: `${theme.accentGold}35`}}
