@@ -57,7 +57,7 @@ export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
               key={milestone.id}
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.65, delay: idx * 0.12 }}
               className="space-y-3 relative group"
             >

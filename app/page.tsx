@@ -1,22 +1,22 @@
 'use client';
 
-import React, {useState, useEffect, useRef, Suspense} from 'react';
-import {motion, AnimatePresence} from 'motion/react';
-import {useSearchParams} from 'next/navigation';
-import weddingConfig, {WeddingTheme} from '@/src/weddingConfig';
-import {THEMES, ThemeColors} from '@/lib/themes';
-import {CoverGate} from '@/components/CoverGate';
-import {Navbar} from '@/components/Navbar';
-import {HeroSection} from '@/components/HeroSection';
-import {FamilyIntro} from '@/components/FamilyIntro';
-import {LoveStory} from '@/components/LoveStory';
-import {EventSchedule} from '@/components/EventSchedule';
-import {PhotoGallery} from '@/components/PhotoGallery';
-import {RSVPAndGuestbook} from '@/components/RSVPAndGuestbook';
-import {MusicPlayer} from '@/components/MusicPlayer';
-import {BottomNav} from '@/components/BottomNav';
-import {QuickInviteModal} from '@/components/QuickInviteModal';
-import {ThemeSwitcher} from '@/components/ThemeSwitcher';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useSearchParams } from 'next/navigation';
+import weddingConfig, { WeddingTheme } from '@/src/weddingConfig';
+import { THEMES, ThemeColors } from '@/lib/themes';
+import { CoverGate } from '@/components/CoverGate';
+import { Navbar } from '@/components/Navbar';
+import { HeroSection } from '@/components/HeroSection';
+import { FamilyIntro } from '@/components/FamilyIntro';
+import { LoveStory } from '@/components/LoveStory';
+import { EventSchedule } from '@/components/EventSchedule';
+import { PhotoGallery } from '@/components/PhotoGallery';
+import { RSVPAndGuestbook } from '@/components/RSVPAndGuestbook';
+import { MusicPlayer } from '@/components/MusicPlayer';
+import { BottomNav } from '@/components/BottomNav';
+import { QuickInviteModal } from '@/components/QuickInviteModal';
+import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 
 function WeddingAppContent() {
   const searchParams = useSearchParams();
@@ -100,7 +100,7 @@ function WeddingAppContent() {
   const handleExploreClick = () => {
     const el = document.getElementById('story-intro');
     if (el) {
-      el.scrollIntoView({behavior: 'smooth'});
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -108,9 +108,8 @@ function WeddingAppContent() {
 
   return (
     <div
-      className={`min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center paper-texture ${
-        activeTheme.isDark ? 'paper-texture-dark' : ''
-      }`}
+      className={`min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center paper-texture ${activeTheme.isDark ? 'paper-texture-dark' : ''
+        }`}
       style={{
         backgroundColor: activeTheme.bg,
         backgroundImage: activeTheme.watercolorBg,
@@ -128,64 +127,72 @@ function WeddingAppContent() {
       />
 
       {/* State 2: Main Asymmetric Editorial Layout (max-w-[480px] centered mobile-first) */}
-      <main
-        className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl transition-all duration-700 paper-texture ${
-          activeTheme.isDark ? 'paper-texture-dark' : ''
-        } ${!isOpenCover ? 'hidden' : ''}`}
-        style={{
-          backgroundColor: activeTheme.bg,
-          backgroundImage: activeTheme.watercolorBg,
-        }}
-      >
-        {/* Top Header Navbar */}
-        <Navbar
-          config={weddingConfig}
-          theme={activeTheme}
-          isPlaying={isPlaying}
-          onToggleMusic={handleToggleMusic}
-          onOpenCover={() => setIsOpenCover(false)}
-          onOpenShareModal={() => setIsShareModalOpen(true)}
-          onOpenThemeModal={() => setIsThemeModalOpen(true)}
-        />
+      <AnimatePresence>
+        {isOpenCover && (
+          <motion.main
+            key="main-wedding-content"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl paper-texture ${activeTheme.isDark ? 'paper-texture-dark' : ''
+              }`}
+            style={{
+              backgroundColor: activeTheme.bg,
+              backgroundImage: activeTheme.watercolorBg,
+            }}
+          >
+            {/* Top Header Navbar */}
+            <Navbar
+              config={weddingConfig}
+              theme={activeTheme}
+              isPlaying={isPlaying}
+              onToggleMusic={handleToggleMusic}
+              onOpenCover={() => setIsOpenCover(false)}
+              onOpenShareModal={() => setIsShareModalOpen(true)}
+              onOpenThemeModal={() => setIsThemeModalOpen(true)}
+            />
 
-        {/* 1. Hero Section */}
-        <HeroSection
-          config={weddingConfig}
-          theme={activeTheme}
-          onExploreClick={handleExploreClick}
-        />
+            {/* 1. Hero Section */}
+            <HeroSection
+              config={weddingConfig}
+              theme={activeTheme}
+              onExploreClick={handleExploreClick}
+            />
 
-        {/* 2. Editorial Preface & Two Families */}
-        <FamilyIntro
-          config={weddingConfig}
-          theme={activeTheme}
-        />
+            {/* 2. Editorial Preface & Two Families */}
+            <FamilyIntro
+              config={weddingConfig}
+              theme={activeTheme}
+            />
 
-        {/* 3. Love Chronicles (Timeline) */}
-        <LoveStory
-          config={weddingConfig}
-          theme={activeTheme}
-        />
+            {/* 3. Love Chronicles (Timeline) */}
+            <LoveStory
+              config={weddingConfig}
+              theme={activeTheme}
+            />
 
-        {/* 4. Events Schedule & Maps */}
-        <EventSchedule
-          config={weddingConfig}
-          theme={activeTheme}
-        />
+            {/* 4. Events Schedule & Maps */}
+            <EventSchedule
+              config={weddingConfig}
+              theme={activeTheme}
+            />
 
-        {/* 5. Curated Photo Gallery & Lightbox */}
-        <PhotoGallery
-          config={weddingConfig}
-          theme={activeTheme}
-        />
+            {/* 5. Curated Photo Gallery & Lightbox */}
+            <PhotoGallery
+              config={weddingConfig}
+              theme={activeTheme}
+            />
 
-        {/* 6. RSVP, Guestbook & Thank You Note */}
-        <RSVPAndGuestbook
-          config={weddingConfig}
-          theme={activeTheme}
-          guestName={guestName}
-        />
-      </main>
+            {/* 6. RSVP, Guestbook & Thank You Note */}
+            <RSVPAndGuestbook
+              config={weddingConfig}
+              theme={activeTheme}
+              guestName={guestName}
+            />
+          </motion.main>
+        )}
+      </AnimatePresence>
 
       {/* Floating Vinyl Player (Bottom-Left) */}
       {isOpenCover && (
@@ -203,7 +210,7 @@ function WeddingAppContent() {
           theme={activeTheme}
           onOpenCover={() => {
             setIsOpenCover(false);
-            window.scrollTo({top: 0, behavior: 'smooth'});
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenShareModal={() => setIsShareModalOpen(true)}
         />
