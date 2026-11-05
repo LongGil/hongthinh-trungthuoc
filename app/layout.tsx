@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {Playfair_Display, Plus_Jakarta_Sans, Cormorant_Garamond} from 'next/font/google';
+import weddingConfig from '@/src/weddingConfig';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -21,18 +22,56 @@ const cormorant = Cormorant_Garamond({
   variable: '--font-cormorant',
 });
 
+// Lấy toàn bộ dữ liệu hoàn toàn tự động từ weddingConfig (không dùng dữ liệu cứng)
+const groomName = weddingConfig.couple.groom.name;
+const brideName = weddingConfig.couple.bride.name;
+const coupleNames = `${groomName} & ${brideName}`;
+
+const metaTitle = weddingConfig.meta?.title || `💍 Thiệp Cưới · ${coupleNames}`;
+const metaDescription =
+  weddingConfig.meta?.description ||
+  `Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của ${coupleNames}.`;
+
+const heroImage = weddingConfig.couple.heroImage;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://trungthuoc-hongthinh.vercel.app';
+
 export const metadata: Metadata = {
-  title: 'Thiệp Cưới Cao Cấp - Atelier Romance | Trung Thuộc & Hồng Thịnh',
-  description: 'Thiệp mời cưới cao cấp chuẩn Mobile-First phong cách báo chí nghệ thuật với giao diện sang trọng, mở thiệp nghệ thuật, countdown, chuyện tình yêu, album ảnh và RSVP.',
+  metadataBase: new URL(siteUrl),
+  title: metaTitle,
+  description: metaDescription,
+  applicationName: `Thiệp Cưới ${coupleNames}`,
+  authors: [{name: coupleNames}],
+  keywords: [
+    'thiệp cưới',
+    'thiệp mời cưới',
+    'wedding invitation',
+    groomName,
+    brideName,
+    coupleNames,
+    weddingConfig.couple.groom.fullName,
+    weddingConfig.couple.bride.fullName,
+  ],
   openGraph: {
-    title: 'Thiệp Cưới Cao Cấp - Trung Thuộc & Hồng Thịnh',
-    description: 'Trân trọng kính mời quý khách tham dự lễ thành hôn của chúng tôi.',
     type: 'website',
+    locale: 'vi_VN',
+    url: siteUrl,
+    title: metaTitle,
+    description: metaDescription,
+    siteName: `Thiệp Cưới ${coupleNames}`,
+    images: [
+      {
+        url: heroImage,
+        width: 1200,
+        height: 630,
+        alt: `Thiệp Cưới ${coupleNames}`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Thiệp Cưới Cao Cấp - Trung Thuộc & Hồng Thịnh',
-    description: 'Trân trọng kính mời quý khách tham dự lễ thành hôn của chúng tôi.',
+    title: metaTitle,
+    description: metaDescription,
+    images: [heroImage],
   },
 };
 

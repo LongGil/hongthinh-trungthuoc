@@ -111,8 +111,8 @@ export interface WeddingConfig {
 export const weddingConfig: WeddingConfig = {
   theme: 'romantic',
   meta: {
-    title: 'Thiệp Mời Cưới · Trung Thuộc & Hồng Thịnh',
-    description: 'Trân trọng kính mời quý khách tới tham dự lễ thành hôn của Trung Thuộc & Hồng Thịnh.',
+    title: '💍 Thiệp Cưới · Trung Thuộc & Hồng Thịnh',
+    description: 'Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của Trung Thuộc & Hồng Thịnh.',
   },
   couple: {
     groom: {
