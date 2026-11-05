@@ -23,6 +23,7 @@ export interface ThemeColors {
   isDark?: boolean;
   watercolorBg: string;
   botanicalMotif: string;
+  loveStoryDecoration: string;
 }
 
 export const THEMES: Record<WeddingTheme, ThemeColors> = {
@@ -56,6 +57,7 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
       radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 45%)
     `,
     botanicalMotif: '/decorations/botanicals/romantic.png',
+    loveStoryDecoration: '/assets/aistudio/decorations/romantic/romanticLoveStory.png',
   },
   traditional: {
     id: 'traditional',
@@ -86,6 +88,7 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
       radial-gradient(circle at 50% 45%, rgba(253, 247, 244, 0.7) 0%, transparent 65%)
     `,
     botanicalMotif: '/decorations/botanicals/traditional.png',
+    loveStoryDecoration: '/assets/aistudio/decorations/traditional/traditionalLoveStory.png',
   },
   minimal: {
     id: 'minimal',
@@ -116,6 +119,7 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
       radial-gradient(circle at 50% 50%, rgba(249, 250, 247, 0.75) 0%, transparent 65%)
     `,
     botanicalMotif: '/decorations/botanicals/minimal.png',
+    loveStoryDecoration: '/assets/aistudio/decorations/minimal/minimalLoveStory.png',
   },
   luxury: {
     id: 'luxury',
@@ -146,5 +150,6 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
       radial-gradient(circle at 86% 16%, rgba(229, 192, 123, 0.18) 0%, transparent 50%)
     `,
     botanicalMotif: '/decorations/botanicals/luxury.png',
+    loveStoryDecoration: '/assets/aistudio/decorations/luxury/luxuryLoveStory.png',
   },
 };

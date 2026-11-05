@@ -110,11 +110,30 @@ export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
               {/* Media Container with Vintage Tilt Hover */}
               {isHomeIcon ? (
                 <div className="relative pt-2">
+                  {/* Dedicated Love Story Floral Accent (Trailing down to Events Schedule) */}
+                  {theme.loveStoryDecoration && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 20, scale: 0.92 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: 0.25 }}
+                      className="absolute -bottom-24 sm:-bottom-28 -left-4 sm:-left-6 w-36 sm:w-44 h-56 sm:h-64 pointer-events-none select-none z-0"
+                    >
+                      <Image
+                        src={theme.loveStoryDecoration}
+                        alt="Love Story Floral Decoration"
+                        fill
+                        sizes="(max-width: 500px) 180px, 220px"
+                        className="object-contain object-bottom-left"
+                      />
+                    </motion.div>
+                  )}
+
                   <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-all shadow-sm"
+                    className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-all shadow-sm relative z-10 backdrop-blur-[2px]"
                     style={{
-                      backgroundColor: theme.cardBg,
+                      backgroundColor: `${theme.cardBg}F0`,
                       borderColor: `${theme.accentGold}40`,
                     }}
                   >
