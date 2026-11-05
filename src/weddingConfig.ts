@@ -89,6 +89,9 @@ export interface WeddingConfig {
     weddingDateLunar: string;
     weddingDateTimestamp: string;
     locationShort: string;
+    ceremonyType?: string; // Tên nghi lễ trên banner chính: 'LỄ THÀNH HÔN', 'LỄ VU QUY', 'LỄ TÂN HÔN', 'TIỆC BÁO HỶ'
+    preface?: string; // Lời ngỏ mở đầu trong phần Giới thiệu hai bên gia đình
+    invitationSubtext?: string; // Câu văn kính mời trên thiệp bì thư
     heroImage: string;
     thanksImage: string;
   };
@@ -148,8 +151,8 @@ export const weddingConfig: WeddingConfig = {
       roleTitle: 'GROOM · CHÚ RỂ',
       familyOrder: 'Trưởng nam',
       parents: {
-        father: 'Nguyễn Văn An',
-        mother: 'Lê Thị Mai',
+        father: 'Nguyễn Văn A',
+        mother: 'Lê Thị B',
       },
       quote: 'Chúng ta tìm thấy nhau không phải để lấp đầy những khoảng trống mà là cùng nhau sẻ chia mọi khoảnh khắc diệu kỳ.',
       avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80',
@@ -158,10 +161,10 @@ export const weddingConfig: WeddingConfig = {
       name: 'Hồng Thịnh',
       fullName: 'Hoàng Hồng Thịnh',
       roleTitle: 'BRIDE · CÔ DÂU',
-      familyOrder: 'Út nữ',
+      familyOrder: 'Trưởng nữ',
       parents: {
-        father: 'Trần Quốc Dũng',
-        mother: 'Phạm Thị Lan',
+        father: 'Hoàng Văn C',
+        mother: 'Phạm Thị D',
       },
       quote: 'Có anh bên cạnh, mỗi hành trình đều trở nên ấm áp và bình yên hơn bao giờ hết.',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
@@ -179,7 +182,10 @@ export const weddingConfig: WeddingConfig = {
     weddingDateSolar: _weddingSolarDot,
     weddingDateLunar: WEDDING_DATE_CONFIG.lunarDate,
     weddingDateTimestamp: _weddingTimestamp,
-    locationShort: 'Hà Nội · Việt Nam',
+    locationShort: 'Cà Mau · Việt Nam',
+    ceremonyType: 'LỄ THÀNH HÔN',
+    preface: 'Trân trọng kính mời quý khách tới tham dự ngày vui của hai gia đình chúng tôi. Tình yêu bắt đầu từ một ánh nhìn đầu tiên, lớn lên qua từng ngày sẻ chia, đơm hoa và kết trái trong lời thề nguyền bền chặt.',
+    invitationSubtext: 'Tới dự hôn lễ và chung vui cùng đôi uyên ương trong ngày hạnh phúc viên mãn',
     heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
     thanksImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80',
   },
@@ -335,7 +341,7 @@ export const weddingConfig: WeddingConfig = {
     },
   ],
   rsvpConfig: {
-    deadline: '2025-10-20',
+    deadline: '2027-11-20',
     googleSheetScriptUrl: 'https://script.google.com/macros/s/AKfycbwFFUfgAhiS9aLj2qTza3Dbs2EKrEvolH-vyO8bnd1PeVfjtN-oLwYSJ5rc25ItG-7b/exec',
     defaultGuestName: 'Quý khách và Gia đình',
   },

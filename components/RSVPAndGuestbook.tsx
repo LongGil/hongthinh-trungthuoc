@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   Mail,
   Heart,
-  Sparkles,
   CheckCircle,
   Send,
   Check,
@@ -494,7 +493,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
       {/* Infinite Wishes Marquee Ticker */}
       <div className="space-y-3 pt-2">
         <div className="flex items-center gap-2 text-xs px-1">
-          <Sparkles className="w-3.5 h-3.5 animate-pulse" style={{ color: theme.accentGold }} />
+          <Heart className="w-3.5 h-3.5 fill-current" style={{ color: theme.accentGold }} />
           <span className="font-sans font-semibold tracking-wider uppercase text-[10px]" style={{ color: theme.accentGold }}>
             DÒNG LỜI CHÚC YÊU THƯƠNG
           </span>
@@ -602,15 +601,40 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
         transition={{ duration: 0.7 }}
         className="pt-16 pb-8 text-center space-y-5"
       >
-        {/* Couple Circle Portrait with Dashed Halo */}
-        <div className="relative w-20 h-20 mx-auto rounded-full overflow-hidden shadow-lg border-2" style={{ borderColor: theme.accentGold }}>
-          <Image
-            src={config.couple.thanksImage}
-            alt={`${config.couple.groom.name} & ${config.couple.bride.name}`}
-            fill
-            sizes="100px"
-            className="object-cover"
+        {/* Botanical Flourish Emblem */}
+        {theme.botanicalMotif && (
+          <div className="relative w-16 h-24 mx-auto -mb-3 pointer-events-none select-none opacity-90 drop-shadow-xs">
+            <Image
+              src={theme.botanicalMotif}
+              alt="Botanical Emblem"
+              fill
+              sizes="80px"
+              className="object-contain"
+            />
+          </div>
+        )}
+
+        {/* Couple Circle Portrait with Rotating Halo */}
+        <div className="relative w-24 h-24 mx-auto flex items-center justify-center">
+          {/* Animated Rotating Golden Ring */}
+          <div
+            className="absolute inset-0 rounded-full border border-dashed pointer-events-none opacity-60 animate-spin-slow"
+            style={{ borderColor: theme.accentGold }}
           />
+          {/* Breathing Glow */}
+          <div
+            className="absolute inset-2 rounded-full blur-md opacity-30 animate-pulse pointer-events-none"
+            style={{ backgroundColor: theme.accentGold }}
+          />
+          <div className="relative w-20 h-20 rounded-full overflow-hidden shadow-lg border-2 z-10" style={{ borderColor: theme.accentGold }}>
+            <Image
+              src={config.couple.thanksImage}
+              alt={`${config.couple.groom.name} & ${config.couple.bride.name}`}
+              fill
+              sizes="100px"
+              className="object-cover"
+            />
+          </div>
         </div>
 
         <div className="space-y-2">
@@ -628,7 +652,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = ({
             {config.couple.groom.name} & {config.couple.bride.name}
           </h4>
           <p className="font-sans text-[10px] font-semibold tracking-[0.25em] uppercase opacity-75" style={{ color: theme.accentGold }}>
-            HANOI · OCTOBER 2025
+            {config.couple.locationShort.toUpperCase()} · {config.couple.weddingDateSolar}
           </p>
         </div>
       </motion.div>

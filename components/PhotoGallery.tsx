@@ -3,7 +3,7 @@
 import React, {useState, useEffect, useMemo} from 'react';
 import Image from 'next/image';
 import {motion, AnimatePresence} from 'motion/react';
-import {X, ChevronLeft, ChevronRight, Heart, Sparkles} from 'lucide-react';
+import {X, ChevronLeft, ChevronRight, Heart} from 'lucide-react';
 import {WeddingConfig, GalleryPhoto} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 import {getAutoGalleryPhotos} from '@/src/assets/galleryLoader';
@@ -202,7 +202,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({config, theme}) => {
 
             <div className="absolute bottom-4 left-0 right-0 text-center px-4">
               <span className="inline-block px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-[0.2em] text-white/95 uppercase backdrop-blur-md bg-black/40 border border-white/20">
-                {config.couple.weddingDateSolar ? `HANOI HERITAGE · AUTUMN 2025` : photos[0].title}
+                {photos[0]?.title || `${config.couple.groom.name} & ${config.couple.bride.name}`}
               </span>
             </div>
           </motion.div>

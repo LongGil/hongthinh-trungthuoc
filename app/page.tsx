@@ -1,6 +1,7 @@
 'use client';
 
 import React, {useState, useEffect, useRef, Suspense} from 'react';
+import {motion, AnimatePresence} from 'motion/react';
 import {useSearchParams} from 'next/navigation';
 import weddingConfig, {WeddingTheme} from '@/src/weddingConfig';
 import {THEMES, ThemeColors} from '@/lib/themes';

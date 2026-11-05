@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="text-[9px] font-sans tracking-[0.2em] uppercase opacity-75"
             style={{color: theme.accentGold}}
           >
-            FOREVER & ALWAYS
+            {config.couple.monogramFull || 'FOREVER & ALWAYS'}
           </span>
         </motion.div>
 

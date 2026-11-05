@@ -1,8 +1,9 @@
 'use client';
 
 import React, {useState} from 'react';
+import Image from 'next/image';
 import {motion} from 'motion/react';
-import {Clock, MapPin, Navigation, Map, Calendar, Wine, HeartHandshake, Sparkles} from 'lucide-react';
+import {Clock, MapPin, Navigation, Map, Calendar, Wine, HeartHandshake, Heart} from 'lucide-react';
 import {WeddingConfig, WeddingEvent} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 import {MapModal} from './MapModal';
@@ -17,11 +18,19 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
 
   // Helper to generate Google Calendar link
   const createGoogleCalendarLink = (event: WeddingEvent) => {
-    const [day, month, year] = event.solarDate.split('.');
-    const [hour, minute] = event.time.split(':');
-    const startStr = `${year || '2025'}${month || '10'}${day || '24'}T${hour || '09'}${minute || '00'}00`;
-    const endHour = String(Number(hour || '09') + 3).padStart(2, '0');
-    const endStr = `${year || '2025'}${month || '10'}${day || '24'}T${endHour}${minute || '00'}00`;
+    const [day, month, year] = (event.solarDate || '').split('.');
+    const [hour, minute] = (event.time || '').split(':');
+    const [defDay, defMonth, defYear] = (config.couple.weddingDateSolar || '').split('.');
+
+    const validYear = year || defYear || String(new Date().getFullYear());
+    const validMonth = (month || defMonth || '12').padStart(2, '0');
+    const validDay = (day || defDay || '01').padStart(2, '0');
+    const validHour = (hour || '18').padStart(2, '0');
+    const validMinute = (minute || '00').padStart(2, '0');
+
+    const startStr = `${validYear}${validMonth}${validDay}T${validHour}${validMinute}00`;
+    const endHour = String(Number(validHour) + 3).padStart(2, '0');
+    const endStr = `${validYear}${validMonth}${validDay}T${endHour}${validMinute}00`;
 
     const title = encodeURIComponent(event.calendarTitle);
     const details = encodeURIComponent(
@@ -88,6 +97,19 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
                 <div className="absolute inset-0 animate-shimmer opacity-15 pointer-events-none" />
               )}
 
+              {/* Botanical Watermark Accent on Event Card */}
+              {theme.botanicalMotif && (
+                <div className="absolute -top-4 -right-4 w-28 h-36 pointer-events-none opacity-20 group-hover:opacity-35 transition-opacity z-0 overflow-hidden rotate-12">
+                  <Image
+                    src={theme.botanicalMotif}
+                    alt="Botanical Accent"
+                    fill
+                    sizes="120px"
+                    className="object-contain"
+                  />
+                </div>
+              )}
+
               {/* Event Badge & Icon with Radar Pulse */}
               <div className="flex items-start justify-between relative z-10">
                 <div className="space-y-1">
@@ -102,8 +124,8 @@ export const EventSchedule: React.FC<EventScheduleProps> = ({config, theme}) => 
                       {event.type}
                     </span>
                     {isParty && (
-                      <span className="flex items-center gap-1 text-[9px] font-bold text-amber-500 uppercase tracking-widest animate-pulse">
-                        <Sparkles className="w-3 h-3" />
+                      <span className="flex items-center gap-1 text-[9px] font-bold text-amber-500 uppercase tracking-widest">
+                        <Heart className="w-3 h-3 fill-current" />
                         Trọng Thể
                       </span>
                     )}

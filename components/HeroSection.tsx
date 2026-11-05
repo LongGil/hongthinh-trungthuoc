@@ -3,7 +3,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {motion, AnimatePresence, useScroll, useTransform} from 'motion/react';
 import Image from 'next/image';
-import {ChevronDown, Sparkles} from 'lucide-react';
+import {ChevronDown, Heart} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -102,7 +102,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Container simulating a mobile-first editorial frame */}
       <div className="relative min-h-[92vh] flex flex-col justify-between items-center text-center p-6 pb-8">
         {/* Full-bleed background hero photo with Ken Burns Cinematic Zoom */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
+        <motion.div
+          initial={{opacity: 0, scale: 1.12}}
+          animate={{opacity: 1, scale: 1}}
+          transition={{duration: 2.0, ease: 'easeOut'}}
+          className="absolute inset-0 z-0 overflow-hidden"
+        >
           <div className="relative w-full h-full animate-ken-burns">
             <Image
               src={config.couple.heroImage}
@@ -122,13 +127,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               background: `radial-gradient(circle at 50% 25%, ${theme.accentGold} 0%, transparent 65%)`,
             }}
           />
-        </div>
+        </motion.div>
 
         {/* Top Eyebrow Tag */}
         <motion.div
           initial={{opacity: 0, y: -20}}
           animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.8, delay: 0.2}}
+          transition={{duration: 1.0, delay: 0.5}}
           className="relative z-10 pt-4"
         >
           <div className="inline-flex flex-col items-center px-6 py-2 rounded-full backdrop-blur-md bg-black/40 border border-white/20 shadow-md">
@@ -144,46 +149,75 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Central Titles with Parallax Float */}
         <motion.div
           style={{y: titleY, opacity: opacityFade}}
-          initial={{opacity: 0, scale: 0.95}}
+          initial={{opacity: 0, scale: 0.96}}
           animate={{opacity: 1, scale: 1}}
-          transition={{duration: 0.9, delay: 0.4}}
+          transition={{duration: 1.2, delay: 0.7}}
           className="relative z-10 my-auto py-8 text-white space-y-2 max-w-[90%]"
         >
-          <p className="font-sans text-xs tracking-[0.3em] uppercase text-[#E5C07B] font-medium flex items-center justify-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#E5C07B] animate-pulse" />
-            <span>LỄ THÀNH HÔN</span>
-            <Sparkles className="w-3.5 h-3.5 text-[#E5C07B] animate-pulse" />
-          </p>
+          <motion.p
+            initial={{opacity: 0, y: -10}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 0.9, delay: 0.85}}
+            className="font-sans text-xs tracking-[0.3em] uppercase text-[#E5C07B] font-medium flex items-center justify-center gap-2"
+          >
+            <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
+            <span>{config.couple.ceremonyType || 'LỄ THÀNH HÔN'}</span>
+            <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
+          </motion.p>
 
-          <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight">
+          <motion.h1
+            initial={{opacity: 0, y: 18}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 1.0, delay: 1.1}}
+            className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight"
+          >
             {config.couple.groom.name}
-          </h1>
+          </motion.h1>
 
-          <div className="py-1">
-            <span className="font-script text-3xl sm:text-4xl text-[#E5C07B] italic">
+          <motion.div
+            initial={{opacity: 0, scale: 0.7}}
+            animate={{opacity: 1, scale: 1}}
+            transition={{duration: 0.9, delay: 1.4}}
+            className="py-1"
+          >
+            <motion.span
+              animate={{scale: [1, 1.15, 1]}}
+              transition={{duration: 2.2, repeat: Infinity, ease: 'easeInOut'}}
+              className="inline-block font-script text-3xl sm:text-4xl text-[#E5C07B] italic drop-shadow-sm"
+            >
               &
-            </span>
-          </div>
+            </motion.span>
+          </motion.div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight">
+          <motion.h1
+            initial={{opacity: 0, y: 18}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 1.0, delay: 1.7}}
+            className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight"
+          >
             {config.couple.bride.name}
-          </h1>
+          </motion.h1>
 
-          <div className="pt-4 space-y-1">
+          <motion.div
+            initial={{opacity: 0, y: 14}}
+            animate={{opacity: 1, y: 0}}
+            transition={{duration: 1.0, delay: 2.0}}
+            className="pt-4 space-y-1"
+          >
             <p className="font-serif text-lg tracking-[0.2em] font-medium text-white/95">
               {config.couple.weddingDateSolar}
             </p>
             <p className="font-sans text-xs text-white/80 font-light tracking-wider">
               {config.couple.weddingDateLunar}
             </p>
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Bottom Countdown & Explore Chevron */}
         <motion.div
           initial={{opacity: 0, y: 30}}
           animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.8, delay: 0.6}}
+          transition={{duration: 1.0, delay: 2.3}}
           className="relative z-10 w-full max-w-sm space-y-5"
         >
           {/* Glass Countdown Capsules with Flip Animation */}
@@ -194,15 +228,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {label: 'PHÚT', value: timeLeft.minutes},
               {label: 'GIÂY', value: timeLeft.seconds},
             ].map((item, idx) => (
-              <div
+              <motion.div
                 key={idx}
+                initial={{opacity: 0, y: 18, scale: 0.9}}
+                animate={{opacity: 1, y: 0, scale: 1}}
+                transition={{duration: 0.6, delay: 2.45 + idx * 0.15}}
                 className="py-2 px-1 rounded-xl backdrop-blur-md bg-black/45 border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
               >
                 <FlipNumber value={item.value} />
                 <div className="text-[9px] font-sans font-medium tracking-widest text-[#E5C07B] uppercase mt-0.5">
                   {item.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 

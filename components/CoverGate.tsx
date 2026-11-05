@@ -1,8 +1,9 @@
 'use client';
 
 import React, {useState, useEffect} from 'react';
+import Image from 'next/image';
 import {motion, AnimatePresence} from 'motion/react';
-import {Mail, Sparkles, Heart, Music, Edit3, Check} from 'lucide-react';
+import {Mail, Heart, Music, Edit3, Check} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -79,8 +80,9 @@ export const CoverGate: React.FC<CoverGateProps> = ({
           initial={{opacity: 1, scale: 1, y: 0}}
           exit={{
             opacity: 0,
-            y: -50,
-            scale: 0.97,
+            y: -35,
+            scale: 1.04,
+            filter: 'blur(8px)',
             transition: {duration: 0.85, ease: [0.22, 1, 0.36, 1]},
           }}
           className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto paper-texture ${
@@ -130,7 +132,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                         filter: 'drop-shadow(0 0 6px rgba(255,235,160,0.8))',
                       }}
                     >
-                      ✦
+                      ♥
                     </span>
                   )}
                 </div>
@@ -170,6 +172,20 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               boxShadow: `0 22px 55px -10px rgba(0,0,0,0.18), 0 0 0 1px ${theme.accentGold}40, inset 0 0 0 4px ${theme.cardBg}, inset 0 0 0 5px ${theme.accentGold}30`,
             }}
           >
+            {/* Top-Right Corner Botanical Motif Accent */}
+            {theme.botanicalMotif && (
+              <div className="absolute top-2 right-2 w-20 h-28 pointer-events-none opacity-80 select-none z-0 rotate-12 overflow-hidden">
+                <Image
+                  src={theme.botanicalMotif}
+                  alt={`${theme.label} Botanical Motif`}
+                  fill
+                  sizes="100px"
+                  className="object-contain object-top-right"
+                  priority
+                />
+              </div>
+            )}
+
             {/* 3D Envelope Flap Visual on Top when opening */}
             <motion.div
               initial={false}
@@ -331,6 +347,24 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 aria-label="Mở thiệp mời cưới"
                 className="group relative cursor-pointer focus:outline-none transition-transform hover:scale-105 active:scale-95"
               >
+                {/* Botanical sprig tucked behind 3D wax seal */}
+                {theme.botanicalMotif && (
+                  <motion.div
+                    initial={{opacity: 0, scale: 0.8, rotate: -25}}
+                    animate={{opacity: 0.95, scale: 1, rotate: -20}}
+                    transition={{duration: 0.8, delay: 0.2}}
+                    className="absolute -top-12 -left-10 w-24 h-32 pointer-events-none select-none z-0 drop-shadow-xs group-hover:rotate-[-24deg] group-hover:scale-105 transition-transform duration-300"
+                  >
+                    <Image
+                      src={theme.botanicalMotif}
+                      alt="Botanical Sprig"
+                      fill
+                      sizes="100px"
+                      className="object-contain"
+                    />
+                  </motion.div>
+                )}
+
                 {/* Ambient pulse effect behind wax seal */}
                 <div
                   className={`absolute inset-0 rounded-full blur-md transition-all ${
@@ -338,6 +372,54 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                   }`}
                   style={{backgroundColor: isCeremonyOpening ? theme.accentGold : `${theme.waxPrimary}80`}}
                 />
+
+                {/* Ceremonial Gold Shockwave Wave */}
+                {isCeremonyOpening && (
+                  <motion.div
+                    initial={{scale: 0.8, opacity: 1}}
+                    animate={{scale: 2.8, opacity: 0}}
+                    transition={{duration: 0.75, ease: 'easeOut'}}
+                    className="absolute inset-0 rounded-full pointer-events-none z-20"
+                    style={{
+                      border: `2px solid ${theme.accentGold}`,
+                      boxShadow: `0 0 20px ${theme.accentGold}`,
+                    }}
+                  />
+                )}
+
+                {/* 360-Degree Ceremonial Flower & Sparkle Burst */}
+                {isCeremonyOpening && (
+                  <div className="absolute inset-0 pointer-events-none z-30 flex items-center justify-center">
+                    {[...Array(24)].map((_, idx) => {
+                      const angle = (idx / 24) * 2 * Math.PI;
+                      const distance = 85 + (idx % 4) * 35;
+                      const x = Math.cos(angle) * distance;
+                      const y = Math.sin(angle) * distance;
+                      const isFlower = idx % 2 === 0;
+                      return (
+                        <motion.span
+                          key={idx}
+                          initial={{x: 0, y: 0, opacity: 1, scale: 0.4, rotate: 0}}
+                          animate={{
+                            x,
+                            y,
+                            opacity: [1, 1, 0],
+                            scale: [0.4, 1.25, 0.3],
+                            rotate: 180 + idx * 30,
+                          }}
+                          transition={{duration: 0.75, ease: 'easeOut'}}
+                          className="absolute text-xs sm:text-sm select-none"
+                          style={{
+                            color: theme.accentGold,
+                            filter: `drop-shadow(0 0 6px ${theme.accentGold}95)`,
+                          }}
+                        >
+                          {isFlower ? '🌸' : '♥'}
+                        </motion.span>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* Wax Seal Body with Flash Feedback */}
                 <motion.div
@@ -465,7 +547,8 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 className="text-[12px] sm:text-[13px] leading-relaxed mt-2 opacity-85"
                 style={{color: theme.textSecondary}}
               >
-                Tới dự hôn lễ và chung vui cùng đôi uyên ương trong ngày hạnh phúc viên mãn
+                {config.couple.invitationSubtext ||
+                  'Tới dự hôn lễ và chung vui cùng đôi uyên ương trong ngày hạnh phúc viên mãn'}
               </p>
             </div>
 
@@ -486,7 +569,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 <div className="absolute inset-0 animate-shimmer opacity-30 pointer-events-none" />
                 <Mail className="w-4 h-4 opacity-90 relative z-10" />
                 <span className="relative z-10">Mở Thiệp Mời</span>
-                <Sparkles className="w-4 h-4 text-[#D4AF37] animate-pulse relative z-10" />
+                <Heart className="w-4 h-4 text-[#D4AF37] fill-current relative z-10" />
               </button>
             </div>
 
