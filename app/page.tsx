@@ -108,7 +108,7 @@ function WeddingAppContent() {
 
   return (
     <div
-      className={`min-h-screen transition-all duration-700 relative flex flex-col justify-start items-center paper-texture ${
+      className={`min-h-screen transition-colors duration-500 relative flex flex-col justify-start items-center w-full overflow-x-clip paper-texture ${
         activeTheme.isDark ? 'paper-texture-dark' : ''
       }`}
       style={{
@@ -136,7 +136,7 @@ function WeddingAppContent() {
             animate={{opacity: 1, y: 0}}
             exit={{opacity: 0, y: 16}}
             transition={{duration: 0.8, ease: [0.22, 1, 0.36, 1]}}
-            className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl paper-texture ${
+            className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl overflow-x-clip paper-texture ${
               activeTheme.isDark ? 'paper-texture-dark' : ''
             }`}
             style={{

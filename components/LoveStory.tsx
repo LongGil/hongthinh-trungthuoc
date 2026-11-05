@@ -14,7 +14,7 @@ interface LoveStoryProps {
 
 export const LoveStory: React.FC<LoveStoryProps> = ({ config, theme }) => {
   return (
-    <section id="love-story" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 select-none">
+    <section id="love-story" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 select-none overflow-x-clip">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 28 }}
