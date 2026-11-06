@@ -50,7 +50,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
         initial={{opacity: 0, y: 24}}
         whileInView={{opacity: 1, y: 0}}
         viewport={{once: true, margin: "0px 0px -35% 0px"}}
-        transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+        transition={{duration: 1.1, ease: [0.22, 1, 0.36, 1]}}
         className="text-center space-y-2"
       >
         <p
@@ -86,7 +86,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
               initial={{opacity: 0, y: 24}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 0.65, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1]}}
+              transition={{duration: 1.05, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1]}}
               whileHover={{y: -3, transition: {duration: 0.2}}}
               className="p-6 rounded-2xl relative transition-all shadow-md overflow-hidden group"
               style={{

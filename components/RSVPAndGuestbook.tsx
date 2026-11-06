@@ -207,7 +207,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         className="text-center space-y-2"
       >
         <p
@@ -558,7 +558,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -30% 0px" }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 className="p-4 rounded-2xl border transition-all shadow-sm space-y-2 hover:shadow-md"
                 style={{
                   backgroundColor: theme.cardBg,
@@ -608,7 +608,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
         initial={{ opacity: 0, scale: 0.96, y: 20 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -25% 0px" }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         className="pt-16 pb-8 text-center space-y-5"
       >
         {/* Botanical Flourish Emblem */}

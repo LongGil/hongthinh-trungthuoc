@@ -322,7 +322,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
         initial={{opacity: 0, y: 24}}
         whileInView={{opacity: 1, y: 0}}
         viewport={{once: true, margin: "0px 0px -35% 0px"}}
-        transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+        transition={{duration: 1.1, ease: [0.22, 1, 0.36, 1]}}
         className="text-center space-y-2"
       >
         <p
@@ -355,7 +355,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
             initial={{opacity: 0, scale: 0.96, y: 20}}
             whileInView={{opacity: 1, scale: 1, y: 0}}
             viewport={{once: true, margin: "0px 0px -35% 0px"}}
-            transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+            transition={{duration: 1.1, ease: [0.22, 1, 0.36, 1]}}
             onClick={(e) => handlePhotoClick(0, photos[0].id, e)}
             className="group relative cathedral-arch aspect-[3/4] w-full overflow-hidden shadow-xl border cursor-pointer select-none touch-manipulation"
             style={{borderColor: `${theme.accentGold}40`}}
@@ -389,7 +389,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
               initial={{opacity: 0, y: 20}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(1, photos[1].id, e)}
               className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -414,7 +414,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
               initial={{opacity: 0, y: 20}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(2, photos[2].id, e)}
               className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border flex flex-col justify-end p-3.5 cursor-pointer select-none touch-manipulation"
               style={{
@@ -450,7 +450,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
               initial={{opacity: 0, y: 20}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(3, photos[3].id, e)}
               className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -475,7 +475,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
               initial={{opacity: 0, y: 20}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
               onClick={(e) => handlePhotoClick(4, photos[4].id, e)}
               className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -534,7 +534,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                   initial={{opacity: 0, y: 20}}
                   whileInView={{opacity: 1, y: 0}}
                   viewport={{once: true, margin: "0px 0px -35% 0px"}}
-                  transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+                  transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
                   onClick={(e) => handlePhotoClick(idx, photo.id, e)}
                   className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
                   style={{borderColor: `${theme.accentGold}35`}}
