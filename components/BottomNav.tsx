@@ -22,51 +22,65 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   const isManualScrolling = useRef<boolean>(false);
   const scrollLockTimer = useRef<NodeJS.Timeout | null>(null);
 
-  // Smooth & optimized active section detection via requestAnimationFrame & cached element refs
+  // Smooth & optimized active section detection via IntersectionObserver (zero forced reflow)
   useEffect(() => {
-    let ticking = false;
-    let rsvpEl: HTMLElement | null = null;
-    let eventsEl: HTMLElement | null = null;
-    let storyEl: HTMLElement | null = null;
+    const sectionIds: {id: string; tab: TabType}[] = [
+      {id: 'love-story', tab: 'story'},
+      {id: 'events', tab: 'events'},
+      {id: 'rsvp', tab: 'rsvp'},
+    ];
 
-    const updateActiveSection = () => {
-      if (isManualScrolling.current) {
-        ticking = false;
-        return;
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      return;
+    }
+
+    const visibleMap: Record<string, number> = {};
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isManualScrolling.current) return;
+
+        entries.forEach((entry) => {
+          visibleMap[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
+        });
+
+        if (window.scrollY < 300) {
+          setActiveTab('invite');
+          return;
+        }
+
+        let currentActive: TabType = 'invite';
+        for (const item of sectionIds) {
+          if ((visibleMap[item.id] || 0) > 0) {
+            currentActive = item.tab;
+          }
+        }
+        setActiveTab(currentActive);
+      },
+      {
+        root: null,
+        rootMargin: '-15% 0px -45% 0px',
+        threshold: [0, 0.1, 0.25, 0.5],
       }
+    );
 
-      if (!rsvpEl) rsvpEl = document.getElementById('rsvp');
-      if (!eventsEl) eventsEl = document.getElementById('events');
-      if (!storyEl) storyEl = document.getElementById('love-story');
+    sectionIds.forEach((s) => {
+      const el = document.getElementById(s.id);
+      if (el) observer.observe(el);
+    });
 
-      // Natural reading eye level (around 40% from top of viewport)
-      const triggerPoint = window.innerHeight * 0.4;
-
-      let nextTab: TabType = 'invite';
-      if (rsvpEl && rsvpEl.getBoundingClientRect().top <= triggerPoint) {
-        nextTab = 'rsvp';
-      } else if (eventsEl && eventsEl.getBoundingClientRect().top <= triggerPoint) {
-        nextTab = 'events';
-      } else if (storyEl && storyEl.getBoundingClientRect().top <= triggerPoint) {
-        nextTab = 'story';
+    const handleScrollTop = () => {
+      if (isManualScrolling.current) return;
+      if (window.scrollY < 300) {
+        setActiveTab('invite');
       }
-
-      setActiveTab((prev) => (prev === nextTab ? prev : nextTab));
-      ticking = false;
     };
 
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateActiveSection);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, {passive: true});
-    updateActiveSection();
+    window.addEventListener('scroll', handleScrollTop, {passive: true});
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScrollTop);
       if (scrollLockTimer.current) {
         clearTimeout(scrollLockTimer.current);
       }

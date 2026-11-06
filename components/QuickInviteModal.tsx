@@ -13,6 +13,8 @@ interface QuickInviteModalProps {
   onSelectGuest: (name: string) => void;
 }
 
+const emptySubscribe = () => () => {};
+
 export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
   isOpen,
   onClose,
@@ -22,13 +24,7 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
 }) => {
   const [customName, setCustomName] = useState(currentGuestName || '');
   const [copied, setCopied] = useState(false);
-  const [originUrl, setOriginUrl] = useState('');
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setOriginUrl(window.location.origin);
-    }
-  }, []);
+  const originUrl = React.useSyncExternalStore(emptySubscribe, () => window.location.origin, () => '');
 
   const sampleGuests = [
     'Gia đình Anh Nam',

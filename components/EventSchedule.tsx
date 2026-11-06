@@ -44,13 +44,13 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
   };
 
   return (
-    <section id="events" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none">
+    <section id="events" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none content-auto">
       {/* Section Header */}
       <motion.div
-        initial={{opacity: 0, y: 28}}
+        initial={{opacity: 0, y: 24}}
         whileInView={{opacity: 1, y: 0}}
-        viewport={{once: true, margin: "0px 0px -80px 0px"}}
-        transition={{duration: 1.2, ease: [0.22, 1, 0.36, 1]}}
+        viewport={{once: true, margin: "0px 0px -35% 0px"}}
+        transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
         className="text-center space-y-2"
       >
         <p
@@ -83,10 +83,10 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
           return (
             <motion.div
               key={event.id}
-              initial={{opacity: 0, y: 32}}
+              initial={{opacity: 0, y: 24}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, margin: "0px 0px -80px 0px"}}
-              transition={{duration: 1.15, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1]}}
+              viewport={{once: true, margin: "0px 0px -35% 0px"}}
+              transition={{duration: 0.65, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1]}}
               whileHover={{y: -3, transition: {duration: 0.2}}}
               className="p-6 rounded-2xl relative transition-all shadow-md overflow-hidden group"
               style={{

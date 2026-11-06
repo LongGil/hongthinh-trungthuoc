@@ -17,10 +17,10 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
     <section id="love-story" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 select-none overflow-x-clip">
       {/* Section Header */}
       <motion.div
-        initial={{ opacity: 0, y: 28 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="text-center space-y-2"
       >
         <p
@@ -55,10 +55,10 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
           return (
             <motion.div
               key={milestone.id}
-              initial={{ opacity: 0, x: -24 }}
+              initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-              transition={{ duration: 1.15, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, margin: "0px 0px -35% 0px" }}
+              transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-3 relative group"
             >
               {/* Timeline Time Tag & Pulsing Diamond Node */}
@@ -115,8 +115,8 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
                     <motion.div
                       initial={{ opacity: 0, y: 24, scale: 0.92 }}
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-                      transition={{ duration: 1.3, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                      viewport={{ once: true, margin: "0px 0px -35% 0px" }}
+                      transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                       className="absolute -bottom-28 sm:-bottom-30 -left-6 sm:-left-8 w-28 sm:w-36 h-52 sm:h-56 pointer-events-none select-none z-20 drop-shadow-sm"
                     >
                       <Image

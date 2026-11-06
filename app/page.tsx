@@ -20,8 +20,10 @@ const BottomNav = dynamic(() => import('@/components/BottomNav'));
 const QuickInviteModal = dynamic(() => import('@/components/QuickInviteModal'), {ssr: false});
 const ThemeSwitcher = dynamic(() => import('@/components/ThemeSwitcher'), {ssr: false});
 
+const emptySubscribe = () => () => {};
+
 export default function Page() {
-  const [mounted, setMounted] = useState<boolean>(false);
+  const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [guestName, setGuestName] = useState<string>(weddingConfig.rsvpConfig.defaultGuestName);
   const [isOpenCover, setIsOpenCover] = useState<boolean>(false);
   const [currentTheme, setCurrentTheme] = useState<WeddingTheme>(weddingConfig.theme);
@@ -33,12 +35,13 @@ export default function Page() {
 
   // Read URL query parameter for personalized invitation (?to=... or ?guest=...) without blocking SSR
   useEffect(() => {
-    setMounted(true);
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const to = params.get('to') || params.get('guest') || params.get('name');
       if (to && to.trim()) {
-        setGuestName(to.trim());
+        queueMicrotask(() => {
+          setGuestName(to.trim());
+        });
       }
     }
   }, []);
@@ -173,8 +176,7 @@ export default function Page() {
               activeTheme.isDark ? 'paper-texture-dark' : ''
             }`}
             style={{
-              backgroundColor: activeTheme.bg,
-              backgroundImage: activeTheme.watercolorBg,
+              backgroundColor: 'transparent',
             }}
           >
             {/* Top Header Navbar */}

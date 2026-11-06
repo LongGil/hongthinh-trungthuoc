@@ -168,34 +168,34 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
   };
 
   return (
-    <section id="rsvp" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 relative select-none">
+    <section id="rsvp" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 relative select-none content-auto">
       {/* 3D Golden Confetti & Petals Shower on submit (GPU-optimized) */}
       <AnimatePresence>
         {showCelebration && (
           <div className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center overflow-hidden">
-            {[...Array(22)].map((_, i) => (
+            {[...Array(14)].map((_, i) => (
               <motion.div
                 key={i}
                 initial={{
                   y: -50,
-                  x: (Math.random() - 0.5) * 420,
+                  x: (Math.random() - 0.5) * 360,
                   opacity: 1,
-                  scale: Math.random() * 0.85 + 0.5,
+                  scale: Math.random() * 0.7 + 0.5,
                   rotate: Math.random() * 360,
                 }}
                 animate={{
-                  y: 850,
-                  x: (Math.random() - 0.5) * 560,
+                  y: 750,
+                  x: (Math.random() - 0.5) * 460,
                   opacity: 0,
-                  rotate: Math.random() * 1080,
+                  rotate: Math.random() * 720,
                 }}
                 transition={{
-                  duration: 2.8 + Math.random() * 1.8,
+                  duration: 2.5 + Math.random() * 1.5,
                   ease: 'easeOut',
                 }}
                 className="absolute text-2xl select-none will-change-transform"
               >
-                {i % 5 === 0 ? '✨' : i % 5 === 1 ? '🌸' : i % 5 === 2 ? '💖' : i % 5 === 3 ? '🎉' : '🥂'}
+                {i % 4 === 0 ? '✨' : i % 4 === 1 ? '🌸' : i % 4 === 2 ? '💖' : '🎉'}
               </motion.div>
             ))}
           </div>
@@ -204,10 +204,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
 
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 28 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="text-center space-y-2"
       >
         <p
@@ -514,7 +514,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
             {[...wishes, ...wishes].map((item, idx) => (
               <div
                 key={`${item.id}-${idx}`}
-                className="py-2 px-3.5 rounded-xl border backdrop-blur-xs flex items-center gap-2 shrink-0 shadow-2xs"
+                className="py-2 px-3.5 rounded-xl border flex items-center gap-2 shrink-0 shadow-2xs"
                 style={{
                   backgroundColor: theme.cardBg,
                   borderColor: `${theme.accentGold}30`,
@@ -555,10 +555,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
             return (
               <motion.div
                 key={entry.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-                transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, margin: "0px 0px -30% 0px" }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="p-4 rounded-2xl border transition-all shadow-sm space-y-2 hover:shadow-md"
                 style={{
                   backgroundColor: theme.cardBg,
@@ -605,10 +605,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
 
       {/* Chân Thành Cảm Ơn Section */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 24 }}
+        initial={{ opacity: 0, scale: 0.96, y: 20 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-        transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, margin: "0px 0px -25% 0px" }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="pt-16 pb-8 text-center space-y-5"
       >
         {/* Botanical Flourish Emblem */}

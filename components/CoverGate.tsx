@@ -16,6 +16,8 @@ interface CoverGateProps {
   isOpen: boolean;
 }
 
+const emptySubscribe = () => () => {};
+
 export const CoverGate: React.FC<CoverGateProps> = ({
   config,
   theme,
@@ -24,15 +26,16 @@ export const CoverGate: React.FC<CoverGateProps> = ({
   onUpdateGuestName,
   isOpen,
 }) => {
-  const [mounted, setMounted] = useState(false);
+  const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [isEditingGuest, setIsEditingGuest] = useState(false);
   const [tempName, setTempName] = useState(guestName);
+  const [prevGuestName, setPrevGuestName] = useState(guestName);
   const [isCeremonyOpening, setIsCeremonyOpening] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
+  if (prevGuestName !== guestName) {
+    setPrevGuestName(guestName);
     setTempName(guestName);
-  }, [guestName]);
+  }
 
   // Lock background scroll when cover gate is active
   useEffect(() => {
@@ -108,11 +111,11 @@ export const CoverGate: React.FC<CoverGateProps> = ({
 
           {/* Floating Gold Dust & Petals Simulation (GPU-optimized) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-            {[...Array(10)].map((_, i) => {
-              const leftPos = (i * 9.5 + (i % 3) * 3) % 94;
-              const duration = 9.5 + (i % 5) * 2.2;
-              const delay = (i % 5) * 1.1;
-              const size = i % 3 === 0 ? 14 : i % 2 === 0 ? 10 : 8;
+            {[...Array(6)].map((_, i) => {
+              const leftPos = (i * 16 + 8) % 94;
+              const duration = 10 + (i % 3) * 2.5;
+              const delay = i * 0.9;
+              const size = i % 2 === 0 ? 12 : 9;
               const isPetal = i % 2 === 0;
 
               return (
@@ -131,7 +134,6 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                       style={{
                         fontSize: `${size}px`,
                         color: theme.accentGold,
-                        textShadow: '0 2px 4px rgba(212,175,55,0.28)',
                       }}
                     >
                       🌸
@@ -141,7 +143,6 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                       style={{
                         fontSize: `${size}px`,
                         color: theme.accentGold,
-                        textShadow: '0 0 5px rgba(255,235,160,0.75)',
                       }}
                     >
                       ♥
@@ -402,9 +403,9 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 {/* 360-Degree Ceremonial Flower & Sparkle Burst */}
                 {isCeremonyOpening && (
                   <div className="absolute inset-0 pointer-events-none z-30 flex items-center justify-center">
-                    {[...Array(16)].map((_, idx) => {
-                      const angle = (idx / 16) * 2 * Math.PI;
-                      const distance = 85 + (idx % 4) * 32;
+                    {[...Array(10)].map((_, idx) => {
+                      const angle = (idx / 10) * 2 * Math.PI;
+                      const distance = 80 + (idx % 3) * 28;
                       const x = Math.cos(angle) * distance;
                       const y = Math.sin(angle) * distance;
                       const isFlower = idx % 2 === 0;
@@ -417,13 +418,12 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                             y,
                             opacity: [1, 1, 0],
                             scale: [0.4, 1.2, 0.3],
-                            rotate: 180 + idx * 30,
+                            rotate: 180 + idx * 36,
                           }}
-                          transition={{duration: 0.7, ease: 'easeOut'}}
+                          transition={{duration: 0.65, ease: 'easeOut'}}
                           className="absolute text-xs sm:text-sm select-none will-change-transform"
                           style={{
                             color: theme.accentGold,
-                            textShadow: `0 0 6px ${theme.accentGold}`,
                           }}
                         >
                           {isFlower ? '🌸' : '♥'}

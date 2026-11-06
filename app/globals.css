@@ -89,25 +89,25 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Metallic Shimmer Sweep */
+/* Metallic Shimmer Sweep (GPU Transform translate3d) */
 @keyframes shimmer-sweep {
   0% {
-    background-position: -200% 0;
+    transform: translate3d(-100%, 0, 0);
   }
   100% {
-    background-position: 200% 0;
+    transform: translate3d(100%, 0, 0);
   }
 }
 
 .animate-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(212, 175, 55, 0.1) 0%,
-    rgba(255, 235, 160, 0.8) 50%,
-    rgba(212, 175, 55, 0.1) 100%
+    transparent 0%,
+    rgba(255, 235, 160, 0.5) 50%,
+    transparent 100%
   );
-  background-size: 200% 100%;
-  animation: shimmer-sweep 3.5s infinite;
+  animation: shimmer-sweep 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
 }
 
 /* Ken Burns Subtle Cinematic Zoom */
@@ -144,25 +144,31 @@ body {
   animation: radar-ripple 2.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
 }
 
-/* Audio Equalizer Jumping Bars */
+/* Audio Equalizer Jumping Bars (GPU Transform scaleY to prevent reflow) */
 @keyframes eq-bounce-1 {
-  0%, 100% { height: 4px; }
-  50% { height: 16px; }
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
 }
 
 @keyframes eq-bounce-2 {
-  0%, 100% { height: 14px; }
-  50% { height: 6px; }
+  0%, 100% { transform: scaleY(0.85); }
+  50% { transform: scaleY(0.35); }
 }
 
 @keyframes eq-bounce-3 {
-  0%, 100% { height: 8px; }
-  50% { height: 18px; }
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
 }
 
-.animate-eq-1 { animation: eq-bounce-1 0.75s ease-in-out infinite; }
-.animate-eq-2 { animation: eq-bounce-2 0.6s ease-in-out infinite; }
-.animate-eq-3 { animation: eq-bounce-3 0.85s ease-in-out infinite; }
+.animate-eq-1 { animation: eq-bounce-1 0.75s ease-in-out infinite; transform-origin: bottom; will-change: transform; }
+.animate-eq-2 { animation: eq-bounce-2 0.6s ease-in-out infinite; transform-origin: bottom; will-change: transform; }
+.animate-eq-3 { animation: eq-bounce-3 0.85s ease-in-out infinite; transform-origin: bottom; will-change: transform; }
+
+/* Skip layout & paint for offscreen sections until scrolled near */
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
 
 /* Infinite Marquee for Wishes Ticker */
 @keyframes marquee-scroll {

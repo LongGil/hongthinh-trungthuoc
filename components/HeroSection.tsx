@@ -123,7 +123,7 @@ const CountdownGrid: React.FC<{
           initial={{opacity: 0, y: 16, scale: 0.92}}
           animate={{opacity: 1, y: 0, scale: 1}}
           transition={{duration: 0.5, delay: 1.7 + idx * 0.1}}
-          className="py-2 px-1 rounded-xl backdrop-blur-md bg-black/45 border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
+          className="py-2 px-1 rounded-xl bg-black/65 sm:backdrop-blur-md border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
         >
           <FlipNumber value={item.value} />
           <div className="text-[9px] font-sans font-medium tracking-widest text-[#E5C07B] uppercase mt-0.5">
@@ -175,7 +175,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           {/* Film grain & gradient vignettes */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/60 pointer-events-none" />
           <div
-            className="absolute inset-0 opacity-30 mix-blend-overlay pointer-events-none"
+            className="absolute inset-0 opacity-20 pointer-events-none"
             style={{
               background: `radial-gradient(circle at 50% 25%, ${theme.accentGold} 0%, transparent 65%)`,
             }}
@@ -189,7 +189,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           transition={{duration: 0.8, delay: 0.25}}
           className="relative z-10 pt-4"
         >
-          <div className="inline-flex flex-col items-center px-6 py-2 rounded-full backdrop-blur-md bg-black/40 border border-white/20 shadow-md">
+          <div className="inline-flex flex-col items-center px-6 py-2 rounded-full bg-black/60 sm:backdrop-blur-md border border-white/20 shadow-md">
             <span className="font-sans text-[10px] font-semibold tracking-[0.28em] text-white/90 uppercase">
               THE WEDDING CELEBRATION
             </span>
