@@ -139,7 +139,7 @@ const _weddingSolarCompact = `${_d}.${_m}.${_y}`;     // VD: '01.12.2026'
 const _coverDateFormatted = `${_d} ♦ ${_m} ♦ ${_y}`;   // VD: '01 ♦ 12 ♦ 2026'
 
 export const weddingConfig: WeddingConfig = {
-  theme: 'romantic',
+  theme: 'minimal', // Botanical Sage · Tối Giản Hiện Đại (Xanh Sage & Trắng Ngà)
   meta: {
     title: '💍 Thiệp Cưới · Trung Thuộc & Hồng Thịnh',
     description: 'Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của Trung Thuộc & Hồng Thịnh.',

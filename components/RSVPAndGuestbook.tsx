@@ -81,7 +81,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
     // Defer online guestbook sync to browser idle time so above-the-fold images load first
     const timer = setTimeout(() => {
       if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-        (window as any).requestIdleCallback(() => void syncOnlineWishes(), {timeout: 2500});
+        (window as any).requestIdleCallback(() => void syncOnlineWishes(), { timeout: 2500 });
       } else {
         void syncOnlineWishes();
       }
@@ -405,7 +405,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                     }}
                   >
                     <Heart className="w-3.5 h-3.5 text-rose-500" />
-                    <span>Gửi chúc từ xa</span>
+                    <span>Lời chúc từ xa</span>
                   </button>
                 </div>
               </div>

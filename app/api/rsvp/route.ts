@@ -1,15 +1,15 @@
-import {NextRequest, NextResponse} from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import weddingConfig from '@/src/weddingConfig';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const {name, side, attendance, guestCount, message} = body;
+    const { name, side, attendance, guestCount, message } = body;
 
     if (!name || typeof name !== 'string' || !name.trim()) {
       return NextResponse.json(
-        {success: false, error: 'Tên khách mời không được để trống'},
-        {status: 400}
+        { success: false, error: 'Tên khách mời không được để trống' },
+        { status: 400 }
       );
     }
 
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     const sideText =
       side === 'groom' ? 'Nhà Trai' : side === 'bride' ? 'Nhà Gái' : 'Cả Hai Bên';
     const attendanceText =
-      attendance === 'attending' ? 'Chắc chắn sẽ tới' : 'Không tham dự (gửi chúc từ xa)';
+      attendance === 'attending' ? 'Chắc chắn sẽ tới' : 'Không tham dự (lời chúc từ xa)';
 
     // Safely parse guestCount (supports 0, 1, 2, '3+')
     const parsedCount =
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
       try {
         const response = await fetch(scriptUrl.trim(), {
           method: 'POST',
-          headers: {'Content-Type': 'application/json; charset=utf-8'},
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
           body: JSON.stringify(payload),
           redirect: 'follow',
           signal: AbortSignal.timeout(6000),
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
             entry: payload,
             warning: 'Không thể kết nối đến Google Sheet, đã lưu tạm trên thiết bị',
           },
-          {status: 200}
+          { status: 200 }
         );
       }
     }
@@ -83,8 +83,8 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error('[RSVP API Error]:', err);
     return NextResponse.json(
-      {success: false, error: err.message || 'Lỗi xử lý server'},
-      {status: 500}
+      { success: false, error: err.message || 'Lỗi xử lý server' },
+      { status: 500 }
     );
   }
 }
@@ -100,13 +100,13 @@ export async function GET() {
         const response = await fetch(`${scriptUrl.trim()}?action=getWishes`, {
           method: 'GET',
           redirect: 'follow',
-          next: {revalidate: 30},
+          next: { revalidate: 30 },
           signal: AbortSignal.timeout(5000),
         });
         const data = await response.json();
         if (Array.isArray(data) && data.length > 0) {
           return NextResponse.json(
-            {success: true, source: 'google_sheet', wishes: data},
+            { success: true, source: 'google_sheet', wishes: data },
             {
               headers: {
                 'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=120',

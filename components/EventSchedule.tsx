@@ -4,7 +4,7 @@ import React, {useState} from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import {motion} from 'motion/react';
-import {Clock, MapPin, Navigation, Map, Calendar, Wine, HeartHandshake, Heart} from 'lucide-react';
+import {Clock, MapPin, Navigation, Map, Calendar, Wine, HeartHandshake} from 'lucide-react';
 import {WeddingConfig, WeddingEvent} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 
@@ -125,12 +125,6 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                     >
                       {event.type}
                     </span>
-                    {isParty && (
-                      <span className="flex items-center gap-1 text-[9px] font-bold text-amber-500 uppercase tracking-widest">
-                        <Heart className="w-3 h-3 fill-current" />
-                        Trọng Thể
-                      </span>
-                    )}
                   </div>
                   <h3
                     className="font-serif text-2xl font-normal"
