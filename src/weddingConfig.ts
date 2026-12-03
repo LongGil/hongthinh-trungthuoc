@@ -216,7 +216,7 @@ export const weddingConfig: WeddingConfig = {
       venue: 'Tư Gia Nhà Gái',
       address: 'Ấp Khai Hoang, xã Quách Phẩm, Tỉnh Cà Mau',
       mapEmbedUrl: 'https://maps.google.com/maps?q=8.8926635,105.1179252&t=&z=16&ie=UTF8&iwloc=&output=embed',
-      googleMapsUrl: 'https://maps.app.goo.gl/kUVWFA2WMR9DpEfX6?g_st=az',
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=8.8926635,105.1179252',
       calendarTitle: 'Tiệc Cưới Nhà Gái - Hồng Thịnh & Trung Thuộc',
       dressCode: 'Áo Dài / Trang phục lịch sự',
       iconType: 'tiec-cuoi',
