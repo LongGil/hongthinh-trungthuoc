@@ -200,6 +200,12 @@ const DioramaShadowbox: React.FC<DioramaShadowboxProps> = React.memo(({milestone
 DioramaShadowbox.displayName = 'DioramaShadowbox';
 
 export const LoveStory: React.FC<LoveStoryProps> = React.memo(({config, theme}) => {
+  const goldTextClass = theme.isGoldFoil
+    ? theme.isDark
+      ? 'gold-foil-text-dark'
+      : 'gold-foil-text'
+    : '';
+
   return (
     <section
       id="love-story"
@@ -214,7 +220,7 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({config, theme}) 
         className="text-center space-y-2"
       >
         <p
-          className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
+          className={`font-sans text-[11px] font-semibold tracking-[0.25em] uppercase ${goldTextClass}`}
           style={{color: theme.accentGold}}
         >
           LOVE CHRONICLES
@@ -228,7 +234,7 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({config, theme}) 
         </h2>
 
         <p
-          className="font-script text-lg italic opacity-85"
+          className={`font-script text-lg italic py-0.5 px-1 ${goldTextClass}`}
           style={{color: theme.accentGold}}
         >
           Những bước chân chung nhịp đập

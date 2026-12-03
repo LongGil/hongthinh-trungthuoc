@@ -26,6 +26,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenThemeModal,
 }) => {
   const {scrollYProgress} = useScroll();
+  const goldTextClass = theme.isGoldFoil
+    ? theme.isDark
+      ? 'gold-foil-text-dark'
+      : 'gold-foil-text'
+    : '';
 
   const handleScrollToTop = () => {
     if (typeof window !== 'undefined') {
@@ -72,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="absolute inset-0 animate-shimmer opacity-25 pointer-events-none" />
           </div>
           <span
-            className="text-[9px] font-sans tracking-[0.2em] uppercase opacity-75"
+            className={`text-[9px] font-sans font-semibold tracking-[0.2em] uppercase opacity-95 ${goldTextClass}`}
             style={{color: theme.accentGold}}
           >
             {config.couple.monogramFull || 'FOREVER & ALWAYS'}

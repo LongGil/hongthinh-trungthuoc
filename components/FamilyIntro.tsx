@@ -15,6 +15,12 @@ interface FamilyIntroProps {
 }
 
 export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, theme }) => {
+  const goldTextClass = theme.isGoldFoil
+    ? theme.isDark
+      ? 'gold-foil-text-dark'
+      : 'gold-foil-text'
+    : '';
+
   return (
     <section id="story-intro" className="py-16 px-4 max-w-[500px] mx-auto space-y-14 select-none overflow-x-clip">
       {/* Editorial Preface Header with Staggered Entrance */}
@@ -26,7 +32,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
         className="text-center space-y-3"
       >
         <p
-          className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
+          className={`font-sans text-[11px] font-semibold tracking-[0.25em] uppercase ${goldTextClass}`}
           style={{ color: theme.accentGold }}
         >
           EDITORIAL PREFACE · LỜI MỞ ĐẦU
@@ -195,7 +201,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
           <div className="col-span-7 pl-1 space-y-1.5">
             <span
-              className="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase block"
+              className={`font-sans text-[10px] font-semibold tracking-[0.22em] uppercase block ${goldTextClass}`}
               style={{ color: theme.accentGold }}
             >
               {config.couple.groom.roleTitle}
@@ -237,7 +243,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
         >
           <div className="col-span-7 pr-1 text-right space-y-1.5">
             <span
-              className="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase block"
+              className={`font-sans text-[10px] font-semibold tracking-[0.22em] uppercase block ${goldTextClass}`}
               style={{ color: theme.accentGold }}
             >
               {config.couple.bride.roleTitle}

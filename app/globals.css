@@ -81,11 +81,37 @@ body {
     0 1px 3px rgba(212, 175, 55, 0.15);
 }
 
-/* Gold shimmer gradient */
-.gold-gradient-text {
-  background: linear-gradient(135deg, #d4af37 0%, #edd88b 50%, #c49a26 100%);
+/* 24K Hot-Stamped Burnished Gold Foil Text (for light stationery surfaces - high contrast, no washout) */
+.gold-foil-text {
+  background-image: linear-gradient(
+    112deg,
+    #6e470c 0%,
+    #a6741e 24%,
+    #c99532 48%,
+    #d6a33e 54%,
+    #9c6b18 76%,
+    #6b440b 100%
+  );
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Bright Champagne 24K Gold Foil Text (for dark surfaces: wax seal, hero overlay, dark theme) */
+.gold-foil-text-dark {
+  background-image: linear-gradient(
+    115deg,
+    #c89838 0%,
+    #f3db92 32%,
+    #fff6d6 50%,
+    #e0b554 72%,
+    #b68426 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 /* Metallic Shimmer Sweep (GPU Transform translate3d) */

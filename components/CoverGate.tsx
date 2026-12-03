@@ -43,6 +43,12 @@ export const CoverGate: React.FC<CoverGateProps> = ({
   const [prevGuestName, setPrevGuestName] = useState(guestName);
   const [isCeremonyOpening, setIsCeremonyOpening] = useState(false);
   const isOpeningLockRef = useRef(false);
+  const goldTextClass = theme.isGoldFoil
+    ? theme.isDark
+      ? 'gold-foil-text-dark'
+      : 'gold-foil-text'
+    : '';
+  const darkFoilClass = theme.isGoldFoil ? 'gold-foil-text-dark' : '';
 
   useEffect(() => {
     const timer = setTimeout(() => setGyroCheckReady(true), 450);
@@ -375,7 +381,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             {/* Eyebrow Header */}
             <div className="space-y-1.5 pt-2">
               <p
-                className="font-sans text-[11px] font-semibold tracking-[0.24em] uppercase"
+                className={`font-sans text-[11px] font-semibold tracking-[0.24em] uppercase ${goldTextClass}`}
                 style={{color: theme.accentGold}}
               >
                 {config.couple.coverDateTag}
@@ -406,14 +412,14 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               {/* Date Capsule */}
               <div className="pt-1">
                 <span
-                  className="inline-block px-4 py-0.5 text-xs font-serif font-medium tracking-widest rounded-full shadow-sm"
+                  className="inline-block px-4 py-0.5 text-xs font-serif font-semibold tracking-widest rounded-full shadow-sm"
                   style={{
                     backgroundColor: `${theme.accentGold}18`,
                     color: theme.accentGold,
-                    border: `1px solid ${theme.accentGold}40`,
+                    border: `1px solid ${theme.accentGold}45`,
                   }}
                 >
-                  {config.couple.coverDateFormatted}
+                  <span className={goldTextClass}>{config.couple.coverDateFormatted}</span>
                 </span>
               </div>
             </div>
@@ -433,10 +439,14 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               </h1>
               <div className="py-0.5">
                 <span
-                  className="font-script text-2xl italic"
+                  className={`inline-block font-script text-2xl italic px-1 ${goldTextClass}`}
                   style={{
                     color: theme.accentGold,
-                    textShadow: theme.isDark ? '0 0 10px rgba(0,0,0,0.8)' : `0 0 10px ${theme.cardBg}`,
+                    textShadow: theme.isGoldFoil
+                      ? 'none'
+                      : theme.isDark
+                        ? '0 0 10px rgba(0,0,0,0.8)'
+                        : `0 0 10px ${theme.cardBg}`,
                   }}
                 >
                   &
@@ -556,20 +566,31 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                         }}
                       >
                         <span
-                          className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] drop-shadow-sm select-none"
-                          style={{
-                            textShadow: '0 1px 2px rgba(0,0,0,0.7), 0 -1px 0 rgba(255,255,255,0.2)',
-                          }}
+                          className={`font-serif text-base sm:text-lg font-bold tracking-widest select-none ${
+                            darkFoilClass || 'text-[#E5C07B]'
+                          }`}
+                          style={
+                            theme.isGoldFoil
+                              ? {textShadow: 'none'}
+                              : {
+                                  textShadow:
+                                    '0 1px 2px rgba(0,0,0,0.7), 0 -1px 0 rgba(255,255,255,0.2)',
+                                }
+                          }
                         >
                           {config.couple.waxSeal?.textTop ||
                             config.couple.monogramFull?.split(' ')[0] ||
                             'T&H'}
                         </span>
                         <span
-                          className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none"
-                          style={{
-                            textShadow: '0 1px 2px rgba(0,0,0,0.7)',
-                          }}
+                          className={`font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase opacity-95 mt-0.5 select-none ${
+                            darkFoilClass || 'text-[#E5C07B]'
+                          }`}
+                          style={
+                            theme.isGoldFoil
+                              ? {textShadow: 'none'}
+                              : {textShadow: '0 1px 2px rgba(0,0,0,0.7)'}
+                          }
                         >
                           {config.couple.waxSeal?.textBottom ||
                             config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
@@ -610,12 +631,20 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                             border: `1.5px dashed ${theme.accentGold}80`,
                           }}
                         >
-                          <span className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] select-none">
+                          <span
+                            className={`font-serif text-base sm:text-lg font-bold tracking-widest select-none ${
+                              darkFoilClass || 'text-[#E5C07B]'
+                            }`}
+                          >
                             {config.couple.waxSeal?.textTop ||
                               config.couple.monogramFull?.split(' ')[0] ||
                               'T&H'}
                           </span>
-                          <span className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none">
+                          <span
+                            className={`font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase opacity-95 mt-0.5 select-none ${
+                              darkFoilClass || 'text-[#E5C07B]'
+                            }`}
+                          >
                             {config.couple.waxSeal?.textBottom ||
                               config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
                               'FOREVER'}
@@ -642,12 +671,20 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                             border: `1.5px dashed ${theme.accentGold}80`,
                           }}
                         >
-                          <span className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] select-none">
+                          <span
+                            className={`font-serif text-base sm:text-lg font-bold tracking-widest select-none ${
+                              darkFoilClass || 'text-[#E5C07B]'
+                            }`}
+                          >
                             {config.couple.waxSeal?.textTop ||
                               config.couple.monogramFull?.split(' ')[0] ||
                               'T&H'}
                           </span>
-                          <span className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none">
+                          <span
+                            className={`font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase opacity-95 mt-0.5 select-none ${
+                              darkFoilClass || 'text-[#E5C07B]'
+                            }`}
+                          >
                             {config.couple.waxSeal?.textBottom ||
                               config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
                               'FOREVER'}
@@ -755,8 +792,14 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                 {/* Shimmer sweep inside button */}
                 <div className="absolute inset-0 animate-shimmer opacity-30 pointer-events-none" />
                 <Mail className="w-4 h-4 opacity-90 relative z-10" />
-                <span className="relative z-10">Mở Thiệp Mời</span>
-                <Heart className="w-4 h-4 text-[#D4AF37] fill-current relative z-10" />
+                <span
+                  className={`relative z-10 ${
+                    theme.isGoldFoil && !theme.isDark ? 'gold-foil-text-dark' : ''
+                  }`}
+                >
+                  Mở Thiệp Mời
+                </span>
+                <Heart className="w-4 h-4 text-[#F3DB92] fill-current relative z-10" />
               </button>
             </div>
 

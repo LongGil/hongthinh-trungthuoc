@@ -21,6 +21,7 @@ export interface ThemeColors {
   buttonHover: string;
   navBg: string;
   isDark?: boolean;
+  isGoldFoil?: boolean;
   watercolorBg: string;
   botanicalMotif: string;
   loveStoryDecoration: string;
@@ -48,6 +49,7 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     buttonHover: '#382B2D',
     navBg: 'rgba(255, 253, 249, 0.92)',
     isDark: false,
+    isGoldFoil: true,
     watercolorBg: `
       radial-gradient(ellipse 90% 55% at 30% 92%, rgba(240, 212, 215, 0.8) 0%, rgba(234, 198, 202, 0.5) 45%, rgba(248, 235, 236, 0.25) 70%, transparent 100%),
       radial-gradient(ellipse 70% 45% at 80% 95%, rgba(244, 222, 224, 0.65) 0%, rgba(238, 206, 210, 0.35) 50%, transparent 85%),
@@ -62,30 +64,31 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
   traditional: {
     id: 'traditional',
     label: 'Crimson Heritage',
-    subLabel: 'Đỏ Rượu Vang & Vàng Kim',
+    subLabel: 'Đỏ Nhung Hỷ Sự & Vàng Hoàng Kim',
     badge: 'Truyền thống Á Đông',
-    bg: '#FDF7F4',
-    bgLight: '#F7EBE6',
-    textPrimary: '#2B1316',
-    textSecondary: '#663238',
-    textMuted: '#8E5A60',
-    accentGold: '#D99B26',
-    accentRose: '#C93B47',
-    cardBg: '#FAECE7',
-    cardBorder: 'rgba(217, 155, 38, 0.45)',
-    waxPrimary: '#8B1420',
-    waxSecondary: '#AD1B29',
-    buttonBg: '#7A131C',
-    buttonText: '#FFF7EB',
-    buttonHover: '#610F17',
-    navBg: 'rgba(253, 247, 244, 0.92)',
+    bg: '#FCF6F3',
+    bgLight: '#F8ECE8',
+    textPrimary: '#4E141B',
+    textSecondary: '#75353C',
+    textMuted: '#966066',
+    accentGold: '#C6922C',
+    accentRose: '#B83B48',
+    cardBg: '#FAF0EC',
+    cardBorder: 'rgba(198, 146, 44, 0.42)',
+    waxPrimary: '#7D1520',
+    waxSecondary: '#9E212E',
+    buttonBg: '#7A1621',
+    buttonText: '#FDF3DC',
+    buttonHover: '#631019',
+    navBg: 'rgba(252, 246, 243, 0.92)',
     isDark: false,
+    isGoldFoil: true,
     watercolorBg: `
-      radial-gradient(ellipse 85% 55% at 25% 92%, rgba(247, 218, 221, 0.8) 0%, rgba(235, 186, 191, 0.5) 45%, rgba(251, 236, 238, 0.25) 70%, transparent 100%),
-      radial-gradient(ellipse 75% 45% at 78% 95%, rgba(217, 155, 38, 0.22) 0%, rgba(217, 155, 38, 0.08) 55%, transparent 80%),
-      radial-gradient(ellipse 80% 35% at 50% 75%, rgba(248, 224, 226, 0.5) 0%, transparent 70%),
-      radial-gradient(circle at 86% 14%, rgba(201, 59, 71, 0.18) 0%, transparent 50%),
-      radial-gradient(circle at 50% 45%, rgba(253, 247, 244, 0.7) 0%, transparent 65%)
+      radial-gradient(ellipse 88% 55% at 22% 92%, rgba(176, 48, 60, 0.22) 0%, rgba(205, 102, 112, 0.12) 48%, transparent 100%),
+      radial-gradient(ellipse 75% 48% at 82% 94%, rgba(202, 152, 52, 0.18) 0%, rgba(176, 48, 60, 0.08) 55%, transparent 85%),
+      radial-gradient(ellipse 80% 38% at 50% 78%, rgba(232, 182, 186, 0.26) 0%, transparent 72%),
+      radial-gradient(circle at 88% 12%, rgba(176, 48, 60, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 14% 16%, rgba(202, 152, 52, 0.15) 0%, transparent 48%)
     `,
     botanicalMotif: '/decorations/botanicals/traditional.png',
     loveStoryDecoration: '/assets/aistudio/decorations/traditional/traditionalLoveStory.png',
@@ -111,6 +114,7 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     buttonHover: '#253227',
     navBg: 'rgba(249, 250, 247, 0.92)',
     isDark: false,
+    isGoldFoil: false,
     watercolorBg: `
       radial-gradient(ellipse 88% 55% at 28% 92%, rgba(220, 232, 218, 0.8) 0%, rgba(200, 216, 198, 0.5) 45%, rgba(238, 245, 237, 0.25) 70%, transparent 100%),
       radial-gradient(ellipse 72% 45% at 82% 95%, rgba(208, 222, 206, 0.65) 0%, rgba(125, 150, 130, 0.18) 50%, transparent 85%),
@@ -142,6 +146,7 @@ export const THEMES: Record<WeddingTheme, ThemeColors> = {
     buttonHover: '#D4AF37',
     navBg: 'rgba(14, 20, 34, 0.92)',
     isDark: true,
+    isGoldFoil: true,
     watercolorBg: `
       radial-gradient(ellipse 90% 60% at 30% 92%, rgba(28, 44, 74, 0.95) 0%, rgba(35, 52, 85, 0.65) 45%, rgba(18, 28, 48, 0.4) 70%, transparent 100%),
       radial-gradient(ellipse 75% 45% at 82% 95%, rgba(229, 192, 123, 0.22) 0%, rgba(229, 192, 123, 0.08) 55%, transparent 85%),

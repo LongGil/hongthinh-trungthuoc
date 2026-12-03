@@ -248,6 +248,11 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
   };
 
   const currentPhoto = selectedIdx !== null ? photos[selectedIdx] : null;
+  const goldTextClass = theme.isGoldFoil
+    ? theme.isDark
+      ? 'gold-foil-text-dark'
+      : 'gold-foil-text'
+    : '';
 
   // Reusable Heart Effect Elements (Center Burst + Floating Particles)
   const renderHeartEffects = (photoId: string) => (
@@ -329,7 +334,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
         className="text-center space-y-2"
       >
         <p
-          className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
+          className={`font-sans text-[11px] font-semibold tracking-[0.25em] uppercase ${goldTextClass}`}
           style={{color: theme.accentGold}}
         >
           CURATED GALLERY
@@ -343,10 +348,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
         </h2>
 
         <p
-          className="font-script text-lg italic opacity-85"
+          className="font-script text-lg italic py-0.5 px-1"
           style={{color: theme.accentGold}}
         >
-          Chạm đúp vào ảnh để gửi trao yêu thương ❤️
+          <span className={goldTextClass}>Chạm đúp vào ảnh để gửi trao yêu thương</span> ❤️
         </p>
       </motion.div>
 

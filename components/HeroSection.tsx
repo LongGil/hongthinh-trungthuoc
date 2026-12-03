@@ -42,7 +42,8 @@ const CountdownGrid: React.FC<{
   weddingDateSolar?: string;
   isActive: boolean;
   isRevealed: boolean;
-}> = React.memo(({weddingDateTimestamp, weddingDateSolar, isActive, isRevealed}) => {
+  isGoldFoil?: boolean;
+}> = React.memo(({weddingDateTimestamp, weddingDateSolar, isActive, isRevealed, isGoldFoil}) => {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -130,7 +131,11 @@ const CountdownGrid: React.FC<{
           className="py-2 px-1 rounded-xl bg-black/65 sm:backdrop-blur-md border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
         >
           <FlipNumber value={item.value} />
-          <div className="text-[9px] font-sans font-medium tracking-widest text-[#E5C07B] uppercase mt-0.5">
+          <div
+            className={`text-[9px] font-sans font-semibold tracking-widest uppercase mt-0.5 ${
+              isGoldFoil ? 'gold-foil-text-dark' : 'text-[#E5C07B]'
+            }`}
+          >
             {item.label}
           </div>
         </motion.div>
@@ -155,6 +160,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
 
   const titleY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const opacityFade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
+  const heroFoilClass = theme.isGoldFoil ? 'gold-foil-text-dark' : 'text-[#E5C07B]';
 
   return (
     <section ref={containerRef} className="relative w-full overflow-hidden select-none">
@@ -199,7 +205,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             <span className="font-sans text-[10px] font-semibold tracking-[0.28em] text-white/90 uppercase">
               THE WEDDING CELEBRATION
             </span>
-            <span className="font-script text-base text-[#E5C07B] italic">
+            <span className={`font-script text-base italic px-1 ${heroFoilClass}`}>
               Save Our Date
             </span>
           </div>
@@ -223,7 +229,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               className="font-sans text-xs tracking-[0.3em] uppercase text-[#E5C07B] font-medium flex items-center justify-center gap-2"
             >
               <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
-              <span>{config.couple.ceremonyType || 'LỄ THÀNH HÔN'}</span>
+              <span className={heroFoilClass}>{config.couple.ceremonyType || 'LỄ THÀNH HÔN'}</span>
               <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
             </motion.p>
 
@@ -242,7 +248,10 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               transition={{duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1]}}
               className="py-1"
             >
-              <span className="inline-block font-script text-3xl sm:text-4xl text-[#E5C07B] italic drop-shadow-sm">
+              <span
+                className={`inline-block font-script text-3xl sm:text-4xl italic px-1.5 ${heroFoilClass}`}
+                style={theme.isGoldFoil ? {textShadow: 'none'} : undefined}
+              >
                 &
               </span>
             </motion.div>
@@ -285,6 +294,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             weddingDateSolar={config.couple.weddingDateSolar}
             isActive={isRevealed && isHeroInView}
             isRevealed={isRevealed}
+            isGoldFoil={theme.isGoldFoil}
           />
 
           {/* Explore Scroll Trigger */}

@@ -48,6 +48,11 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
   const [showCelebration, setShowCelebration] = useState(false);
 
   const activeSticker = getStickerById(selectedSticker);
+  const goldTextClass = theme.isGoldFoil
+    ? theme.isDark
+      ? 'gold-foil-text-dark'
+      : 'gold-foil-text'
+    : '';
 
   useEffect(() => {
     if (!hasEditedNameRef.current && guestName && guestName !== defaultGuest) {
@@ -244,7 +249,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
         className="text-center space-y-2"
       >
         <p
-          className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
+          className={`font-sans text-[11px] font-semibold tracking-[0.25em] uppercase ${goldTextClass}`}
           style={{ color: theme.accentGold }}
         >
           R.S.V.P & BEST WISHES

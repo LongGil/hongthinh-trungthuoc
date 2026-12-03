@@ -18,6 +18,11 @@ interface EventScheduleProps {
 
 export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, theme}) => {
   const [activeMapEvent, setActiveMapEvent] = useState<WeddingEvent | null>(null);
+  const goldTextClass = theme.isGoldFoil
+    ? theme.isDark
+      ? 'gold-foil-text-dark'
+      : 'gold-foil-text'
+    : '';
 
   // Helper to generate Google Calendar link
   const createGoogleCalendarLink = (event: WeddingEvent) => {
@@ -55,7 +60,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
         className="text-center space-y-2"
       >
         <p
-          className="font-sans text-[11px] font-semibold tracking-[0.25em] uppercase"
+          className={`font-sans text-[11px] font-semibold tracking-[0.25em] uppercase ${goldTextClass}`}
           style={{color: theme.accentGold}}
         >
           EVENTS SCHEDULE
