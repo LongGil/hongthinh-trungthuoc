@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { Heart, Home } from 'lucide-react';
 import { WeddingConfig } from '@/src/weddingConfig';
 import { ThemeColors } from '@/lib/themes';
+import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from '@/lib/motion';
 
 interface LoveStoryProps {
   config: WeddingConfig;
@@ -17,10 +18,10 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
     <section id="love-story" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 select-none overflow-x-clip">
       {/* Section Header */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        viewport={REVEAL_VIEWPORT}
+        transition={REVEAL_TRANSITION}
         className="text-center space-y-2"
       >
         <p
@@ -55,18 +56,15 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
           return (
             <motion.div
               key={milestone.id}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-              transition={{ duration: 1.05, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              viewport={REVEAL_VIEWPORT}
+              transition={REVEAL_TRANSITION}
               className="space-y-3 relative group"
             >
-              {/* Timeline Time Tag & Pulsing Diamond Node */}
+              {/* Timeline Time Tag & Diamond Node */}
               <div className="flex items-center gap-2 -ml-[23px] sm:-ml-[31px]">
-                {/* Node with heartbeat */}
-                <motion.span
-                  whileInView={{ scale: [1, 1.4, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                <span
                   className="w-3.5 h-3.5 rotate-45 inline-block shrink-0 rounded-xs shadow-sm border"
                   style={{
                     backgroundColor: theme.accentGold,
@@ -75,7 +73,7 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
                 />
 
                 <span
-                  className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase px-2 py-0.5 rounded-full backdrop-blur-xs ml-1"
+                  className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase px-2 py-0.5 rounded-full sm:backdrop-blur-xs ml-1"
                   style={{
                     backgroundColor: `${theme.accentGold}18`,
                     color: theme.accentGold,
@@ -113,11 +111,11 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
                   {/* Dedicated Love Story Floral Accent (Trailing down to Events Schedule) */}
                   {theme.loveStoryDecoration && (
                     <motion.div
-                      initial={{ opacity: 0, y: 24, scale: 0.92 }}
+                      initial={{ opacity: 0, y: 16, scale: 0.94 }}
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                      viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-                      transition={{ duration: 1.1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute -bottom-28 sm:-bottom-30 -left-6 sm:-left-8 w-28 sm:w-36 h-52 sm:h-56 pointer-events-none select-none z-20 drop-shadow-sm"
+                      viewport={REVEAL_VIEWPORT}
+                      transition={REVEAL_TRANSITION}
+                      className="absolute -bottom-28 sm:-bottom-30 -left-6 sm:-left-8 w-28 sm:w-36 h-52 sm:h-56 pointer-events-none select-none z-20"
                     >
                       <Image
                         src={theme.loveStoryDecoration}
@@ -131,7 +129,7 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
 
                   <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-all shadow-sm relative z-10"
+                    className="p-8 rounded-2xl flex flex-col items-center justify-center text-center space-y-3 border transition-shadow shadow-sm relative z-10"
                     style={{
                       backgroundColor: theme.cardBg,
                       borderColor: `${theme.accentGold}40`,
@@ -161,7 +159,7 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({ config, theme }
               ) : (
                 <div className="pt-2">
                   <div
-                    className={`relative w-full overflow-hidden shadow-md border transition-all duration-500 group-hover:scale-[1.02] group-hover:shadow-xl ${isArch ? 'cathedral-arch aspect-[4/3]' : 'rounded-2xl aspect-[16/10]'
+                    className={`relative w-full overflow-hidden shadow-md border transition-transform duration-500 group-hover:scale-[1.02] group-hover:shadow-xl ${isArch ? 'cathedral-arch aspect-[4/3]' : 'rounded-2xl aspect-[16/10]'
                       } ${isEven ? 'rotate-[-0.75deg]' : 'rotate-[0.75deg]'} group-hover:rotate-0`}
                     style={{ borderColor: `${theme.accentGold}35` }}
                   >

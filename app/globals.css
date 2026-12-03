@@ -53,7 +53,6 @@ body {
 
 .animate-spin-slow {
   animation: spin-slow 10s linear infinite;
-  will-change: transform;
 }
 
 .animate-spin-pause {
@@ -107,7 +106,6 @@ body {
     transparent 100%
   );
   animation: shimmer-sweep 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform;
 }
 
 /* Ken Burns Subtle Cinematic Zoom */
@@ -160,9 +158,9 @@ body {
   50% { transform: scaleY(1); }
 }
 
-.animate-eq-1 { animation: eq-bounce-1 0.75s ease-in-out infinite; transform-origin: bottom; will-change: transform; }
-.animate-eq-2 { animation: eq-bounce-2 0.6s ease-in-out infinite; transform-origin: bottom; will-change: transform; }
-.animate-eq-3 { animation: eq-bounce-3 0.85s ease-in-out infinite; transform-origin: bottom; will-change: transform; }
+.animate-eq-1 { animation: eq-bounce-1 0.75s ease-in-out infinite; transform-origin: bottom; }
+.animate-eq-2 { animation: eq-bounce-2 0.6s ease-in-out infinite; transform-origin: bottom; }
+.animate-eq-3 { animation: eq-bounce-3 0.85s ease-in-out infinite; transform-origin: bottom; }
 
 /* Skip layout & paint for offscreen sections until scrolled near */
 .content-auto {
@@ -184,7 +182,6 @@ body {
   display: flex;
   width: max-content;
   animation: marquee-scroll 32s linear infinite;
-  will-change: transform;
 }
 
 .animate-marquee:hover {
@@ -211,7 +208,6 @@ body {
 
 .animate-drift {
   animation: petal-drift var(--drift-duration, 12s) linear infinite;
-  will-change: transform, opacity;
 }
 
 /* =========================================================================
@@ -231,7 +227,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   opacity: 0.04;
   background-image: radial-gradient(rgba(74, 59, 62, 0.55) 0.75px, transparent 0.75px),
     radial-gradient(rgba(212, 175, 55, 0.4) 0.75px, transparent 0.75px);
@@ -245,5 +241,15 @@ body {
   opacity: 0.06;
   background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.75px, transparent 0.75px),
     radial-gradient(rgba(229, 192, 123, 0.4) 0.75px, transparent 0.75px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-drift,
+  .animate-shimmer,
+  .animate-radar,
+  .animate-spin-slow {
+    animation: none !important;
+  }
 }
 

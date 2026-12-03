@@ -11,6 +11,7 @@ interface CoverGateProps {
   config: WeddingConfig;
   theme: ThemeColors;
   guestName: string;
+  onStartOpen?: () => void;
   onOpen: () => void;
   onUpdateGuestName: (newName: string) => void;
   isOpen: boolean;
@@ -22,6 +23,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
   config,
   theme,
   guestName,
+  onStartOpen,
   onOpen,
   onUpdateGuestName,
   isOpen,
@@ -37,15 +39,22 @@ export const CoverGate: React.FC<CoverGateProps> = ({
     setTempName(guestName);
   }
 
-  // Lock background scroll when cover gate is active
+  // Lock background scroll when cover gate is active; defer unlock until exit slide finishes
   useEffect(() => {
     if (!isOpen) {
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
+      return () => {
+        document.body.style.overflow = '';
+      };
     }
+
+    const fallbackTimer = setTimeout(() => {
+      document.body.style.overflow = '';
+    }, 700);
+
     return () => {
-      document.body.style.overflow = 'unset';
+      clearTimeout(fallbackTimer);
+      document.body.style.overflow = '';
     };
   }, [isOpen]);
 
@@ -60,6 +69,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
   const handleCeremonialTrigger = () => {
     if (isCeremonyOpening) return;
     setIsCeremonyOpening(true);
+    onStartOpen?.();
 
     if (typeof window !== 'undefined' && 'vibrate' in navigator) {
       try {
@@ -72,22 +82,27 @@ export const CoverGate: React.FC<CoverGateProps> = ({
     setTimeout(() => {
       onOpen();
       setIsCeremonyOpening(false);
-    }, 750);
+    }, 650);
   };
 
   return (
-    <AnimatePresence>
+    <AnimatePresence
+      onExitComplete={() => {
+        document.body.style.overflow = '';
+      }}
+    >
       {!isOpen && (
         <motion.div
           key="cover-gate"
-          initial={{opacity: 1, scale: 1, y: 0}}
+          initial={{opacity: 1, y: 0}}
           exit={{
             opacity: 0,
-            y: -32,
-            scale: 1.03,
-            transition: {duration: 0.7, ease: [0.22, 1, 0.36, 1]},
+            y: -28,
+            transition: {duration: 0.55, ease: [0.22, 1, 0.36, 1]},
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto will-change-[transform,opacity]"
+          className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 will-change-[transform,opacity] ${
+            isCeremonyOpening ? 'overflow-hidden' : 'overflow-y-auto'
+          }`}
           style={{
             position: 'fixed',
             backgroundColor: theme.bg,
@@ -167,15 +182,14 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             animate={
               isCeremonyOpening
                 ? {
-                    y: -30,
-                    scale: 1.02,
-                    boxShadow: '0 30px 70px -10px rgba(0,0,0,0.35)',
-                    transition: {duration: 0.65, ease: 'easeInOut'},
+                    y: -24,
+                    scale: 1.015,
+                    transition: {duration: 0.6, ease: [0.22, 1, 0.36, 1]},
                   }
                 : {opacity: 1, scale: 1, y: 0}
             }
             transition={{duration: 0.7, ease: 'easeOut'}}
-            className={`relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl transition-all duration-700 my-auto z-10 paper-texture overflow-hidden ${
+            className={`relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl my-auto z-10 paper-texture overflow-hidden ${
               theme.isDark ? 'paper-texture-dark' : ''
             }`}
             style={{
@@ -498,9 +512,9 @@ export const CoverGate: React.FC<CoverGateProps> = ({
 
             {/* Personalized Guest Invitation Box */}
             <div
-              className="relative z-10 mt-2 mb-4 p-4 rounded-xl transition-all backdrop-blur-xs shadow-2xs"
+              className="relative z-10 mt-2 mb-4 p-4 rounded-xl sm:backdrop-blur-xs shadow-2xs"
               style={{
-                backgroundColor: theme.isDark ? 'rgba(21, 30, 49, 0.88)' : 'rgba(255, 253, 249, 0.88)',
+                backgroundColor: theme.isDark ? 'rgba(21, 30, 49, 0.92)' : 'rgba(255, 253, 249, 0.92)',
                 border: `1px solid ${theme.cardBorder}`,
               }}
             >
@@ -569,7 +583,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               <button
                 type="button"
                 onClick={handleCeremonialTrigger}
-                className="w-full py-3.5 px-6 rounded-xl font-sans text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg relative overflow-hidden"
+                className="w-full py-3.5 px-6 rounded-xl font-sans text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2.5 transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-lg relative overflow-hidden"
                 style={{
                   backgroundColor: theme.buttonBg,
                   color: theme.buttonText,

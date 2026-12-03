@@ -17,12 +17,12 @@ export const MapModal: React.FC<MapModalProps> = ({event, theme, onClose}) => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm select-none">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 sm:bg-black/65 sm:backdrop-blur-sm select-none">
         <motion.div
-          initial={{opacity: 0, scale: 0.92, y: 24}}
+          initial={{opacity: 0, scale: 0.94, y: 16}}
           animate={{opacity: 1, scale: 1, y: 0}}
-          exit={{opacity: 0, scale: 0.92, y: 24}}
-          transition={{type: 'spring', damping: 25, stiffness: 320}}
+          exit={{opacity: 0, scale: 0.94, y: 16}}
+          transition={{duration: 0.24, ease: [0.22, 1, 0.36, 1]}}
           className="relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border"
           style={{
             backgroundColor: theme.cardBg,
@@ -91,7 +91,7 @@ export const MapModal: React.FC<MapModalProps> = ({event, theme, onClose}) => {
                 href={event.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
                 style={{
                   backgroundColor: theme.buttonBg,
                   color: theme.buttonText,

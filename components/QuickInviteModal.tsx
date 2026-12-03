@@ -62,12 +62,12 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm select-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 sm:bg-black/65 sm:backdrop-blur-sm select-none">
           <motion.div
-            initial={{opacity: 0, scale: 0.92, y: 24}}
+            initial={{opacity: 0, scale: 0.94, y: 16}}
             animate={{opacity: 1, scale: 1, y: 0}}
-            exit={{opacity: 0, scale: 0.92, y: 24}}
-            transition={{type: 'spring', damping: 25, stiffness: 320}}
+            exit={{opacity: 0, scale: 0.94, y: 16}}
+            transition={{duration: 0.24, ease: [0.22, 1, 0.36, 1]}}
             className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border p-6 space-y-5"
             style={{
               backgroundColor: theme.cardBg,
@@ -136,7 +136,7 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
                     whileTap={{scale: 0.96}}
                     type="button"
                     onClick={() => handleApply(guest)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-sans border transition-all cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-sans border transition-colors cursor-pointer"
                     style={{
                       backgroundColor: customName === guest ? `${theme.accentGold}25` : theme.bg,
                       borderColor: customName === guest ? theme.accentGold : `${theme.accentGold}35`,
@@ -172,7 +172,7 @@ export const QuickInviteModal: React.FC<QuickInviteModalProps> = ({
                 whileTap={{scale: 0.98}}
                 type="button"
                 onClick={handleCopy}
-                className="flex-1 py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
                 style={{
                   backgroundColor: theme.buttonBg,
                   color: theme.buttonText,

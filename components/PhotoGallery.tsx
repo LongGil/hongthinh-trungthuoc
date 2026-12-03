@@ -8,6 +8,7 @@ import {X, ChevronLeft, ChevronRight, Heart} from 'lucide-react';
 import {WeddingConfig, GalleryPhoto} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 import {getAutoGalleryPhotos} from '@/src/assets/galleryLoader';
+import {REVEAL_VIEWPORT, REVEAL_TRANSITION} from '@/lib/motion';
 
 interface PhotoGalleryProps {
   config: WeddingConfig;
@@ -308,7 +309,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
         lastTapRef.current = {time: 0, photoId: ''};
         triggerLike(photoId);
       }}
-      className={`absolute ${positionClass} flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-md bg-black/50 hover:bg-black/70 text-white text-[11px] font-sans border border-white/25 transition-all z-20 cursor-pointer shadow-md`}
+      className={`absolute ${positionClass} flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 sm:bg-black/50 sm:backdrop-blur-md hover:bg-black/70 text-white text-[11px] font-sans border border-white/25 transition-colors z-20 cursor-pointer shadow-md`}
       title="Chạm để trao yêu thương"
     >
       <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500" />
@@ -317,13 +318,13 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
   );
 
   return (
-    <section id="gallery" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none content-auto">
+    <section id="gallery" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none">
       {/* Section Header */}
       <motion.div
-        initial={{opacity: 0, y: 24}}
+        initial={{opacity: 0, y: 16}}
         whileInView={{opacity: 1, y: 0}}
-        viewport={{once: true, margin: "0px 0px -35% 0px"}}
-        transition={{duration: 1.1, ease: [0.22, 1, 0.36, 1]}}
+        viewport={REVEAL_VIEWPORT}
+        transition={REVEAL_TRANSITION}
         className="text-center space-y-2"
       >
         <p
@@ -353,10 +354,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
         {/* Photo 1: Massive Cathedral Arch Top Photo */}
         {photos[0] && (
           <motion.div
-            initial={{opacity: 0, scale: 0.96, y: 20}}
+            initial={{opacity: 0, scale: 0.97, y: 16}}
             whileInView={{opacity: 1, scale: 1, y: 0}}
-            viewport={{once: true, margin: "0px 0px -35% 0px"}}
-            transition={{duration: 1.1, ease: [0.22, 1, 0.36, 1]}}
+            viewport={REVEAL_VIEWPORT}
+            transition={REVEAL_TRANSITION}
             onClick={(e) => handlePhotoClick(0, photos[0].id, e)}
             className="group relative cathedral-arch aspect-[3/4] w-full overflow-hidden shadow-xl border cursor-pointer select-none touch-manipulation"
             style={{borderColor: `${theme.accentGold}40`}}
@@ -376,7 +377,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
             {renderHeartEffects(photos[0].id)}
 
             <div className="absolute bottom-4 left-0 right-0 text-center px-4 pointer-events-none">
-              <span className="inline-block px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-[0.2em] text-white/95 uppercase backdrop-blur-md bg-black/40 border border-white/20">
+              <span className="inline-block px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-[0.2em] text-white/95 uppercase bg-black/65 sm:bg-black/40 sm:backdrop-blur-md border border-white/20">
                 {photos[0]?.title || `${config.couple.groom.name} & ${config.couple.bride.name}`}
               </span>
             </div>
@@ -388,10 +389,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
           {/* Photo 2 */}
           {photos[1] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 16}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
+              viewport={REVEAL_VIEWPORT}
+              transition={REVEAL_TRANSITION}
               onClick={(e) => handlePhotoClick(1, photos[1].id, e)}
               className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -414,10 +415,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
           {/* Photo 3 */}
           {photos[2] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 16}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
+              viewport={REVEAL_VIEWPORT}
+              transition={REVEAL_TRANSITION}
               onClick={(e) => handlePhotoClick(2, photos[2].id, e)}
               className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border flex flex-col justify-end p-3.5 cursor-pointer select-none touch-manipulation"
               style={{
@@ -451,10 +452,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
           {/* Photo 4 */}
           {photos[3] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 16}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
+              viewport={REVEAL_VIEWPORT}
+              transition={REVEAL_TRANSITION}
               onClick={(e) => handlePhotoClick(3, photos[3].id, e)}
               className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -464,7 +465,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                 alt={photos[3].title}
                 fill
                 sizes="(max-width: 500px) 50vw, 250px"
-                className="object-cover saturate-[1.05] brightness-[1.02] group-hover:saturate-[1.15] group-hover:brightness-105 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                className="object-cover saturate-[1.05] brightness-[1.02] group-hover:saturate-[1.15] group-hover:brightness-105 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
                 style={{objectPosition: photos[3].objectPosition || 'center 20%'}}
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/20 via-transparent to-white/15 opacity-70 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -478,10 +479,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
           {/* Photo 5 */}
           {photos[4] && (
             <motion.div
-              initial={{opacity: 0, y: 20}}
+              initial={{opacity: 0, y: 16}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
+              viewport={REVEAL_VIEWPORT}
+              transition={REVEAL_TRANSITION}
               onClick={(e) => handlePhotoClick(4, photos[4].id, e)}
               className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
               style={{borderColor: `${theme.accentGold}35`}}
@@ -505,10 +506,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
         {/* Photo 6: Extra Horizontal Photo */}
         {photos[5] && (
           <motion.div
-            initial={{opacity: 0, y: 20}}
+            initial={{opacity: 0, y: 16}}
             whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, margin: "0px 0px -35% 0px"}}
-            transition={{duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+            viewport={REVEAL_VIEWPORT}
+            transition={REVEAL_TRANSITION}
             onClick={(e) => handlePhotoClick(5, photos[5].id, e)}
             className="group relative aspect-[16/9] rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
             style={{borderColor: `${theme.accentGold}35`}}
@@ -539,10 +540,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
               return (
                 <motion.div
                   key={photo.id || idx}
-                  initial={{opacity: 0, y: 20}}
+                  initial={{opacity: 0, y: 16}}
                   whileInView={{opacity: 1, y: 0}}
-                  viewport={{once: true, margin: "0px 0px -35% 0px"}}
-                  transition={{duration: 1.05, ease: [0.22, 1, 0.36, 1]}}
+                  viewport={REVEAL_VIEWPORT}
+                  transition={REVEAL_TRANSITION}
                   onClick={(e) => handlePhotoClick(idx, photo.id, e)}
                   className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
                   style={{borderColor: `${theme.accentGold}35`}}
@@ -577,7 +578,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                 exit={{opacity: 0}}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
-                className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 select-none"
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 sm:backdrop-blur-md p-4 select-none"
               >
                 {/* Top Bar with Counter, Heart Button & Close */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white/90 z-20">
@@ -594,7 +595,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                         e.stopPropagation();
                         triggerLike(currentPhoto.id);
                       }}
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs border border-white/20 transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 sm:backdrop-blur-md text-white text-xs border border-white/20 transition-colors cursor-pointer"
                       title="Thả tim trao yêu thương"
                     >
                       <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500" />
@@ -618,7 +619,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                   whileHover={{scale: 1.1}}
                   whileTap={{scale: 0.9}}
                   onClick={handlePrev}
-                  className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white z-20 backdrop-blur-sm transition-all cursor-pointer"
+                  className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/55 sm:bg-black/40 hover:bg-black/70 text-white z-20 sm:backdrop-blur-sm transition-colors cursor-pointer"
                   title="Ảnh trước"
                 >
                   <ChevronLeft className="w-6 h-6" />
@@ -634,10 +635,10 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                 >
                   <motion.div
                     key={selectedIdx}
-                    initial={{opacity: 0, scale: 0.95}}
+                    initial={{opacity: 0, scale: 0.96}}
                     animate={{opacity: 1, scale: 1}}
-                    exit={{opacity: 0, scale: 0.95}}
-                    transition={{duration: 0.3}}
+                    exit={{opacity: 0, scale: 0.96}}
+                    transition={{duration: 0.22, ease: 'easeOut'}}
                     className="relative w-full h-full"
                   >
                     <Image
@@ -659,7 +660,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                   whileHover={{scale: 1.1}}
                   whileTap={{scale: 0.9}}
                   onClick={handleNext}
-                  className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white z-20 backdrop-blur-sm transition-all cursor-pointer"
+                  className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/55 sm:bg-black/40 hover:bg-black/70 text-white z-20 sm:backdrop-blur-sm transition-colors cursor-pointer"
                   title="Ảnh tiếp theo"
                 >
                   <ChevronRight className="w-6 h-6" />

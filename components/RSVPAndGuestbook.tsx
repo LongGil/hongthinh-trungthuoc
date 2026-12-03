@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { WeddingConfig, GuestbookEntry } from '@/src/weddingConfig';
 import { ThemeColors } from '@/lib/themes';
+import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from '@/lib/motion';
 
 interface RSVPAndGuestbookProps {
   config: WeddingConfig;
@@ -168,7 +169,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
   };
 
   return (
-    <section id="rsvp" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 relative select-none content-auto">
+    <section id="rsvp" className="py-16 px-4 max-w-[500px] mx-auto space-y-12 relative select-none">
       {/* 3D Golden Confetti & Petals Shower on submit (GPU-optimized) */}
       <AnimatePresence>
         {showCelebration && (
@@ -204,10 +205,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
 
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        viewport={REVEAL_VIEWPORT}
+        transition={REVEAL_TRANSITION}
         className="text-center space-y-2"
       >
         <p
@@ -233,9 +234,8 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
       </motion.div>
 
       {/* RSVP Main Trigger Card */}
-      <motion.div
-        layout
-        className="p-6 rounded-2xl relative shadow-md transition-all text-center space-y-5"
+      <div
+        className="p-6 rounded-2xl relative shadow-md text-center space-y-5"
         style={{
           backgroundColor: theme.cardBg,
           border: `1.5px solid ${theme.cardBorder}`,
@@ -268,7 +268,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setIsFormOpen(true)}
-            className="w-full py-3.5 px-6 rounded-xl font-sans text-xs font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer relative overflow-hidden"
+            className="w-full py-3.5 px-6 rounded-xl font-sans text-xs font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2 transition-colors shadow-md cursor-pointer relative overflow-hidden"
             style={{
               backgroundColor: theme.buttonBg,
               color: theme.buttonText,
@@ -313,16 +313,21 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
         )}
 
         {/* Interactive RSVP Form Drawer */}
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {isFormOpen && !isSubmitted && (
-            <motion.form
+            <motion.div
+              key="rsvp-form-drawer"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              onSubmit={handleSubmit}
-              className="space-y-4 text-left pt-2 border-t"
-              style={{ borderColor: `${theme.accentGold}25` }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
             >
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-4 text-left pt-4 mt-1 border-t"
+                style={{ borderColor: `${theme.accentGold}25` }}
+              >
               {/* Name */}
               <div className="space-y-1">
                 <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
@@ -494,10 +499,11 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                   Thu gọn
                 </button>
               </div>
-            </motion.form>
+              </form>
+            </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
       {/* Infinite Wishes Marquee Ticker */}
       <div className="space-y-3 pt-2">
@@ -557,9 +563,9 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                 key={entry.id}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -30% 0px" }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                className="p-4 rounded-2xl border transition-all shadow-sm space-y-2 hover:shadow-md"
+                viewport={REVEAL_VIEWPORT}
+                transition={REVEAL_TRANSITION}
+                className="p-4 rounded-2xl border transition-shadow shadow-sm space-y-2 hover:shadow-md"
                 style={{
                   backgroundColor: theme.cardBg,
                   borderColor: `${theme.accentGold}25`,
@@ -605,10 +611,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
 
       {/* Chân Thành Cảm Ơn Section */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 20 }}
+        initial={{ opacity: 0, scale: 0.97, y: 16 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -25% 0px" }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        viewport={REVEAL_VIEWPORT}
+        transition={REVEAL_TRANSITION}
         className="pt-16 pb-8 text-center space-y-5"
       >
         {/* Botanical Flourish Emblem */}

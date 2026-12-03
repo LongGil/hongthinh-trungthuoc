@@ -1,8 +1,7 @@
 'use client';
 
-import React, {useState, useEffect, useRef, useCallback} from 'react';
+import React, {useState, useEffect, useRef, useCallback, startTransition} from 'react';
 import dynamic from 'next/dynamic';
-import {motion, AnimatePresence} from 'motion/react';
 import weddingConfig, {WeddingTheme} from '@/src/weddingConfig';
 import {THEMES, ThemeColors} from '@/lib/themes';
 import {CoverGate} from '@/components/CoverGate';
@@ -26,6 +25,7 @@ export default function Page() {
   const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [guestName, setGuestName] = useState<string>(weddingConfig.rsvpConfig.defaultGuestName);
   const [isOpenCover, setIsOpenCover] = useState<boolean>(false);
+  const [isMainMounted, setIsMainMounted] = useState<boolean>(false);
   const [currentTheme, setCurrentTheme] = useState<WeddingTheme>(weddingConfig.theme);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -85,11 +85,31 @@ export default function Page() {
     };
   }, []);
 
+  const handleStartOpen = useCallback(() => {
+    // Auto-play audio immediately inside user tap gesture (required for mobile Safari / WebViews)
+    if (audioRef.current && audioRef.current.paused) {
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
+    }
+
+    // Mount below-the-fold sections behind the opaque CoverGate before the exit slide starts
+    startTransition(() => {
+      setIsMainMounted(true);
+    });
+  }, []);
+
   const handleOpenCover = useCallback(() => {
+    setIsMainMounted(true);
     setIsOpenCover(true);
 
-    // Auto-play audio on user gesture
-    if (audioRef.current) {
+    // Fallback autoplay if not already started during handleStartOpen
+    if (audioRef.current && audioRef.current.paused) {
       audioRef.current
         .play()
         .then(() => {
@@ -149,87 +169,91 @@ export default function Page() {
       className="min-h-screen transition-colors duration-500 relative flex flex-col justify-start items-center w-full overflow-x-clip"
       style={{
         backgroundColor: activeTheme.bg,
-        backgroundImage: activeTheme.watercolorBg,
         color: activeTheme.textPrimary,
       }}
     >
+      {/* Single fixed viewport backdrop (rasterized once at 100vw x 100vh) */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 pointer-events-none z-0 paper-texture ${
+          activeTheme.isDark ? 'paper-texture-dark' : ''
+        }`}
+        style={{
+          backgroundColor: activeTheme.bg,
+          backgroundImage: activeTheme.watercolorBg,
+        }}
+      />
+
       {/* State 1: Cover Gate / Splash Gate (SSR pre-rendered for instant FCP/LCP) */}
       <CoverGate
         config={weddingConfig}
         theme={activeTheme}
         guestName={mounted ? guestName : weddingConfig.rsvpConfig.defaultGuestName}
+        onStartOpen={handleStartOpen}
         onOpen={handleOpenCover}
         onUpdateGuestName={setGuestName}
         isOpen={isOpenCover}
       />
 
       {/* State 2: Main Asymmetric Editorial Layout (max-w-[500px] centered mobile-first) */}
-      <AnimatePresence>
-        {isOpenCover && (
-          <motion.main
-            key="main-wedding-content"
-            initial={{opacity: 0, y: 16}}
-            animate={{opacity: 1, y: 0}}
-            exit={{opacity: 0, y: 16}}
-            transition={{duration: 0.7, ease: [0.22, 1, 0.36, 1]}}
-            className={`w-full max-w-[500px] mx-auto min-h-screen relative pb-28 shadow-xl overflow-x-clip paper-texture ${
-              activeTheme.isDark ? 'paper-texture-dark' : ''
-            }`}
-            style={{
-              backgroundColor: 'transparent',
-            }}
-          >
-            {/* Top Header Navbar */}
-            <Navbar
-              config={weddingConfig}
-              theme={activeTheme}
-              isPlaying={isPlaying}
-              onToggleMusic={handleToggleMusic}
-              onOpenCover={handleCloseCover}
-              onOpenShareModal={handleOpenShareModal}
-              onOpenThemeModal={handleOpenThemeModal}
-            />
+      {(isMainMounted || isOpenCover) && (
+        <main
+          className="w-full max-w-[500px] mx-auto min-h-screen relative z-10 pb-28 shadow-xl overflow-x-clip"
+          style={{
+            backgroundColor: 'transparent',
+          }}
+        >
+          {/* Top Header Navbar */}
+          <Navbar
+            config={weddingConfig}
+            theme={activeTheme}
+            isPlaying={isPlaying}
+            onToggleMusic={handleToggleMusic}
+            onOpenCover={handleCloseCover}
+            onOpenShareModal={handleOpenShareModal}
+            onOpenThemeModal={handleOpenThemeModal}
+          />
 
-            {/* 1. Hero Section */}
-            <HeroSection
-              config={weddingConfig}
-              theme={activeTheme}
-              onExploreClick={handleExploreClick}
-            />
+          {/* 1. Hero Section */}
+          <HeroSection
+            config={weddingConfig}
+            theme={activeTheme}
+            onExploreClick={handleExploreClick}
+            isRevealed={isOpenCover}
+          />
 
-            {/* 2. Editorial Preface & Two Families */}
-            <FamilyIntro
-              config={weddingConfig}
-              theme={activeTheme}
-            />
+          {/* 2. Editorial Preface & Two Families */}
+          <FamilyIntro
+            config={weddingConfig}
+            theme={activeTheme}
+          />
 
-            {/* 3. Love Chronicles (Timeline) */}
-            <LoveStory
-              config={weddingConfig}
-              theme={activeTheme}
-            />
+          {/* 3. Love Chronicles (Timeline) */}
+          <LoveStory
+            config={weddingConfig}
+            theme={activeTheme}
+          />
 
-            {/* 4. Events Schedule & Maps */}
-            <EventSchedule
-              config={weddingConfig}
-              theme={activeTheme}
-            />
+          {/* 4. Events Schedule & Maps */}
+          <EventSchedule
+            config={weddingConfig}
+            theme={activeTheme}
+          />
 
-            {/* 5. Curated Photo Gallery & Lightbox */}
-            <PhotoGallery
-              config={weddingConfig}
-              theme={activeTheme}
-            />
+          {/* 5. Curated Photo Gallery & Lightbox */}
+          <PhotoGallery
+            config={weddingConfig}
+            theme={activeTheme}
+          />
 
-            {/* 6. RSVP, Guestbook & Thank You Note */}
-            <RSVPAndGuestbook
-              config={weddingConfig}
-              theme={activeTheme}
-              guestName={guestName}
-            />
-          </motion.main>
-        )}
-      </AnimatePresence>
+          {/* 6. RSVP, Guestbook & Thank You Note */}
+          <RSVPAndGuestbook
+            config={weddingConfig}
+            theme={activeTheme}
+            guestName={guestName}
+          />
+        </main>
+      )}
 
       {/* Floating Vinyl Player (Bottom-Left) */}
       {isOpenCover && (

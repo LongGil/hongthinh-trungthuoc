@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { Heart } from 'lucide-react';
 import { WeddingConfig } from '@/src/weddingConfig';
 import { ThemeColors } from '@/lib/themes';
+import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from '@/lib/motion';
 
 interface FamilyIntroProps {
   config: WeddingConfig;
@@ -14,13 +15,13 @@ interface FamilyIntroProps {
 
 export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, theme }) => {
   return (
-    <section id="story-intro" className="py-16 px-4 max-w-[500px] mx-auto space-y-14 select-none">
+    <section id="story-intro" className="py-16 px-4 max-w-[500px] mx-auto space-y-14 select-none overflow-x-clip">
       {/* Editorial Preface Header with Staggered Entrance */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        viewport={REVEAL_VIEWPORT}
+        transition={REVEAL_TRANSITION}
         className="text-center space-y-3"
       >
         <p
@@ -42,8 +43,8 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           <motion.span
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-            transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+            viewport={REVEAL_VIEWPORT}
+            transition={REVEAL_TRANSITION}
             className="w-12 h-[1px] origin-right"
             style={{ backgroundColor: theme.accentGold }}
           />
@@ -51,8 +52,8 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           <motion.span
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-            transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+            viewport={REVEAL_VIEWPORT}
+            transition={REVEAL_TRANSITION}
             className="w-12 h-[1px] origin-left"
             style={{ backgroundColor: theme.accentGold }}
           />
@@ -68,11 +69,11 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
       {/* Two Families Grid with Hairline Gold Divider */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.97, y: 24 }}
+        initial={{ opacity: 0, scale: 0.98, y: 16 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-        transition={{ duration: 1.1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className="p-6 rounded-2xl relative transition-all shadow-sm hover:shadow-md overflow-hidden"
+        viewport={REVEAL_VIEWPORT}
+        transition={REVEAL_TRANSITION}
+        className="p-6 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
         style={{
           backgroundColor: theme.cardBg,
           border: `1px solid ${theme.cardBorder}`,
@@ -96,8 +97,8 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           <motion.div
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-            transition={{ duration: 1.1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            viewport={REVEAL_VIEWPORT}
+            transition={REVEAL_TRANSITION}
             className="absolute top-2 bottom-2 left-1/2 -translate-x-1/2 w-[1px] origin-top opacity-50"
             style={{ backgroundColor: theme.accentGold }}
           />
@@ -158,10 +159,10 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
       <div className="space-y-12">
         {/* Chú Rể (Groom) - Photo on Left, Text on Right */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          viewport={REVEAL_VIEWPORT}
+          transition={REVEAL_TRANSITION}
           className="grid grid-cols-12 gap-4 items-center"
         >
           <div className="col-span-5 relative group cursor-pointer">
@@ -182,7 +183,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
             {/* Rotating Dashed Aura on background */}
             <div
-              className="absolute -bottom-2 -left-2 w-16 h-16 cathedral-arch border border-dashed pointer-events-none opacity-40 -z-10 animate-spin-slow"
+              className="absolute -bottom-2 -left-2 w-16 h-16 rounded-full border border-dashed pointer-events-none opacity-40 -z-10 sm:animate-spin-slow"
               style={{ borderColor: theme.accentGold }}
             />
           </div>
@@ -223,10 +224,10 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
         {/* Cô Dâu (Bride) - Text on Left, Photo on Right */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
+          initial={{ opacity: 0, x: 16 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          viewport={REVEAL_VIEWPORT}
+          transition={REVEAL_TRANSITION}
           className="grid grid-cols-12 gap-4 items-center"
         >
           <div className="col-span-7 pr-1 text-right space-y-1.5">
@@ -268,7 +269,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
             {/* Rotating Dashed Aura */}
             <div
-              className="absolute -bottom-2 -right-2 w-16 h-16 cathedral-arch border border-dashed pointer-events-none opacity-40 -z-10 animate-spin-slow"
+              className="absolute -bottom-2 -right-2 w-16 h-16 rounded-full border border-dashed pointer-events-none opacity-40 -z-10 sm:animate-spin-slow"
               style={{ borderColor: theme.accentGold }}
             />
           </div>

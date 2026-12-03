@@ -7,6 +7,7 @@ import {motion} from 'motion/react';
 import {Clock, MapPin, Navigation, Map, Calendar, Wine, HeartHandshake} from 'lucide-react';
 import {WeddingConfig, WeddingEvent} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
+import {REVEAL_VIEWPORT, REVEAL_TRANSITION} from '@/lib/motion';
 
 const MapModal = dynamic(() => import('./MapModal'), {ssr: false});
 
@@ -44,13 +45,13 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
   };
 
   return (
-    <section id="events" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none content-auto">
+    <section id="events" className="py-16 px-4 max-w-[500px] mx-auto space-y-10 select-none">
       {/* Section Header */}
       <motion.div
-        initial={{opacity: 0, y: 24}}
+        initial={{opacity: 0, y: 16}}
         whileInView={{opacity: 1, y: 0}}
-        viewport={{once: true, margin: "0px 0px -35% 0px"}}
-        transition={{duration: 1.1, ease: [0.22, 1, 0.36, 1]}}
+        viewport={REVEAL_VIEWPORT}
+        transition={REVEAL_TRANSITION}
         className="text-center space-y-2"
       >
         <p
@@ -83,12 +84,12 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
           return (
             <motion.div
               key={event.id}
-              initial={{opacity: 0, y: 24}}
+              initial={{opacity: 0, y: 16}}
               whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, margin: "0px 0px -35% 0px"}}
-              transition={{duration: 1.05, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1]}}
+              viewport={REVEAL_VIEWPORT}
+              transition={REVEAL_TRANSITION}
               whileHover={{y: -3, transition: {duration: 0.2}}}
-              className="p-6 rounded-2xl relative transition-all shadow-md overflow-hidden group"
+              className="p-6 rounded-2xl relative transition-shadow shadow-md overflow-hidden group"
               style={{
                 backgroundColor: theme.cardBg,
                 border: `1.5px solid ${isParty ? theme.accentGold : theme.cardBorder}`,
@@ -190,7 +191,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                   href={event.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                   style={{
                     backgroundColor: isParty ? theme.buttonBg : `${theme.accentGold}20`,
                     color: isParty ? theme.buttonText : theme.textPrimary,
@@ -205,7 +206,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                   whileHover={{scale: 1.03}}
                   whileTap={{scale: 0.96}}
                   onClick={() => setActiveMapEvent(event)}
-                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   style={{
                     backgroundColor: 'transparent',
                     color: theme.textPrimary,

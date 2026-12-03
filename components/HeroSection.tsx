@@ -1,7 +1,7 @@
 'use client';
 
 import React, {useState, useEffect, useRef} from 'react';
-import {motion, AnimatePresence, useScroll, useTransform} from 'motion/react';
+import {motion, AnimatePresence, useScroll, useTransform, useInView} from 'motion/react';
 import Image from 'next/image';
 import {ChevronDown, Heart} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
@@ -11,21 +11,22 @@ interface HeroSectionProps {
   config: WeddingConfig;
   theme: ThemeColors;
   onExploreClick: () => void;
+  isRevealed?: boolean;
 }
 
 // Memoized subcomponent for smooth vertical number flip/slide (only re-renders when value changes)
 const FlipNumber: React.FC<{value: number}> = React.memo(({value}) => {
   const formatted = String(value).padStart(2, '0');
   return (
-    <div className="relative h-7 sm:h-8 overflow-hidden flex items-center justify-center">
-      <AnimatePresence mode="popLayout" initial={false}>
+    <div className="relative h-7 sm:h-8 w-full overflow-hidden flex items-center justify-center">
+      <AnimatePresence initial={false}>
         <motion.span
           key={formatted}
-          initial={{y: 18, opacity: 0}}
+          initial={{y: 16, opacity: 0}}
           animate={{y: 0, opacity: 1}}
-          exit={{y: -18, opacity: 0}}
-          transition={{duration: 0.28, ease: 'easeOut'}}
-          className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight block leading-none select-none"
+          exit={{y: -16, opacity: 0}}
+          transition={{duration: 0.25, ease: 'easeOut'}}
+          className="absolute inset-0 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-white tracking-tight leading-none select-none"
         >
           {formatted}
         </motion.span>
@@ -39,7 +40,9 @@ FlipNumber.displayName = 'FlipNumber';
 const CountdownGrid: React.FC<{
   weddingDateTimestamp?: string;
   weddingDateSolar?: string;
-}> = React.memo(({weddingDateTimestamp, weddingDateSolar}) => {
+  isActive: boolean;
+  isRevealed: boolean;
+}> = React.memo(({weddingDateTimestamp, weddingDateSolar, isActive, isRevealed}) => {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -67,7 +70,7 @@ const CountdownGrid: React.FC<{
     const targetTime = parseTarget();
 
     const updateCountdown = () => {
-      if (!targetTime) return;
+      if (!targetTime || !isActive) return;
       if (typeof document !== 'undefined' && document.hidden) return;
       const now = Date.now();
       const difference = targetTime - now;
@@ -104,9 +107,10 @@ const CountdownGrid: React.FC<{
     };
 
     updateCountdown();
+    if (!isActive) return;
     const interval = setInterval(updateCountdown, 1000);
     return () => clearInterval(interval);
-  }, [weddingDateTimestamp, weddingDateSolar]);
+  }, [weddingDateTimestamp, weddingDateSolar, isActive]);
 
   const items = [
     {label: 'NGÀY', value: timeLeft.days},
@@ -120,9 +124,9 @@ const CountdownGrid: React.FC<{
       {items.map((item, idx) => (
         <motion.div
           key={item.label}
-          initial={{opacity: 0, y: 16, scale: 0.92}}
-          animate={{opacity: 1, y: 0, scale: 1}}
-          transition={{duration: 0.5, delay: 1.7 + idx * 0.1}}
+          initial={{opacity: 0, y: 14, scale: 0.95}}
+          animate={isRevealed ? {opacity: 1, y: 0, scale: 1} : {opacity: 0, y: 14, scale: 0.95}}
+          transition={{duration: 0.45, delay: 0.35 + idx * 0.06, ease: [0.22, 1, 0.36, 1]}}
           className="py-2 px-1 rounded-xl bg-black/65 sm:backdrop-blur-md border border-white/20 text-center shadow-lg transition-transform hover:scale-105"
         >
           <FlipNumber value={item.value} />
@@ -140,8 +144,10 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
   config,
   theme,
   onExploreClick,
+  isRevealed = true,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isHeroInView = useInView(containerRef, {margin: '100px 0px 100px 0px'});
   const {scrollYProgress} = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
@@ -154,14 +160,13 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
     <section ref={containerRef} className="relative w-full overflow-hidden select-none">
       {/* Container simulating a mobile-first editorial frame */}
       <div className="relative min-h-[92vh] flex flex-col justify-between items-center text-center p-6 pb-8">
-        {/* Full-bleed background hero photo with Ken Burns Cinematic Zoom */}
-        <motion.div
-          initial={{opacity: 0, scale: 1.12}}
-          animate={{opacity: 1, scale: 1}}
-          transition={{duration: 2.0, ease: 'easeOut'}}
-          className="absolute inset-0 z-0 overflow-hidden"
-        >
-          <div className="relative w-full h-full animate-ken-burns">
+        {/* Full-bleed background hero photo with Ken Burns Cinematic Zoom (paused offscreen) */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <div
+            className={`relative w-full h-full animate-ken-burns ${
+              !isHeroInView || !isRevealed ? 'animate-spin-pause' : ''
+            }`}
+          >
             <Image
               src={config.couple.heroImage}
               alt={`${config.couple.groom.name} & ${config.couple.bride.name}`}
@@ -181,13 +186,13 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               background: `radial-gradient(circle at 50% 25%, ${theme.accentGold} 0%, transparent 65%)`,
             }}
           />
-        </motion.div>
+        </div>
 
         {/* Top Eyebrow Tag */}
         <motion.div
-          initial={{opacity: 0, y: -20}}
-          animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.8, delay: 0.25}}
+          initial={{opacity: 0, y: -14}}
+          animate={isRevealed ? {opacity: 1, y: 0} : {opacity: 0, y: -14}}
+          transition={{duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1]}}
           className="relative z-10 pt-4"
         >
           <div className="inline-flex flex-col items-center px-6 py-2 rounded-full bg-black/60 sm:backdrop-blur-md border border-white/20 shadow-md">
@@ -206,15 +211,15 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           className="relative z-10 my-auto py-8 text-white space-y-2 max-w-[90%]"
         >
           <motion.div
-            initial={{opacity: 0, scale: 0.96}}
-            animate={{opacity: 1, scale: 1}}
-            transition={{duration: 1.0, delay: 0.45}}
+            initial={{opacity: 0, scale: 0.97}}
+            animate={isRevealed ? {opacity: 1, scale: 1} : {opacity: 0, scale: 0.97}}
+            transition={{duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1]}}
             className="space-y-2"
           >
             <motion.p
-              initial={{opacity: 0, y: -10}}
-              animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.8, delay: 0.6}}
+              initial={{opacity: 0, y: -8}}
+              animate={isRevealed ? {opacity: 1, y: 0} : {opacity: 0, y: -8}}
+              transition={{duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1]}}
               className="font-sans text-xs tracking-[0.3em] uppercase text-[#E5C07B] font-medium flex items-center justify-center gap-2"
             >
               <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
@@ -223,42 +228,38 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             </motion.p>
 
             <motion.h1
-              initial={{opacity: 0, y: 18}}
-              animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.9, delay: 0.8}}
+              initial={{opacity: 0, y: 14}}
+              animate={isRevealed ? {opacity: 1, y: 0} : {opacity: 0, y: 14}}
+              transition={{duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1]}}
               className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight"
             >
               {config.couple.groom.name}
             </motion.h1>
 
             <motion.div
-              initial={{opacity: 0, scale: 0.7}}
-              animate={{opacity: 1, scale: 1}}
-              transition={{duration: 0.8, delay: 1.0}}
+              initial={{opacity: 0, scale: 0.85}}
+              animate={isRevealed ? {opacity: 1, scale: 1} : {opacity: 0, scale: 0.85}}
+              transition={{duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1]}}
               className="py-1"
             >
-              <motion.span
-                animate={{scale: [1, 1.15, 1]}}
-                transition={{duration: 2.2, repeat: Infinity, ease: 'easeInOut'}}
-                className="inline-block font-script text-3xl sm:text-4xl text-[#E5C07B] italic drop-shadow-sm"
-              >
+              <span className="inline-block font-script text-3xl sm:text-4xl text-[#E5C07B] italic drop-shadow-sm">
                 &
-              </motion.span>
+              </span>
             </motion.div>
 
             <motion.h1
-              initial={{opacity: 0, y: 18}}
-              animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.9, delay: 1.2}}
+              initial={{opacity: 0, y: 14}}
+              animate={isRevealed ? {opacity: 1, y: 0} : {opacity: 0, y: 14}}
+              transition={{duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1]}}
               className="font-serif text-4xl sm:text-5xl font-normal tracking-wide text-white drop-shadow-md leading-tight"
             >
               {config.couple.bride.name}
             </motion.h1>
 
             <motion.div
-              initial={{opacity: 0, y: 14}}
-              animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.8, delay: 1.4}}
+              initial={{opacity: 0, y: 12}}
+              animate={isRevealed ? {opacity: 1, y: 0} : {opacity: 0, y: 12}}
+              transition={{duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1]}}
               className="pt-4 space-y-1"
             >
               <p className="font-serif text-lg tracking-[0.2em] font-medium text-white/95">
@@ -273,15 +274,17 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
 
         {/* Bottom Countdown & Explore Chevron */}
         <motion.div
-          initial={{opacity: 0, y: 24}}
-          animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.8, delay: 1.6}}
+          initial={{opacity: 0, y: 16}}
+          animate={isRevealed ? {opacity: 1, y: 0} : {opacity: 0, y: 16}}
+          transition={{duration: 0.55, delay: 0.3, ease: [0.22, 1, 0.36, 1]}}
           className="relative z-10 w-full max-w-sm space-y-5"
         >
           {/* Glass Countdown Capsules with Flip Animation */}
           <CountdownGrid
             weddingDateTimestamp={config.couple.weddingDateTimestamp}
             weddingDateSolar={config.couple.weddingDateSolar}
+            isActive={isRevealed && isHeroInView}
+            isRevealed={isRevealed}
           />
 
           {/* Explore Scroll Trigger */}

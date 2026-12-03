@@ -26,12 +26,12 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm select-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 sm:bg-black/65 sm:backdrop-blur-sm select-none">
           <motion.div
-            initial={{opacity: 0, scale: 0.92, y: 24}}
+            initial={{opacity: 0, scale: 0.94, y: 16}}
             animate={{opacity: 1, scale: 1, y: 0}}
-            exit={{opacity: 0, scale: 0.92, y: 24}}
-            transition={{type: 'spring', damping: 25, stiffness: 320}}
+            exit={{opacity: 0, scale: 0.94, y: 16}}
+            transition={{duration: 0.24, ease: [0.22, 1, 0.36, 1]}}
             className="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border p-5 space-y-4"
             style={{
               backgroundColor: activeThemeColors.cardBg,
@@ -77,7 +77,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                       onSelectTheme(t.id);
                       onClose();
                     }}
-                    className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
+                    className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-colors cursor-pointer ${
                       isSelected ? 'ring-2 ring-offset-1 shadow-md' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{

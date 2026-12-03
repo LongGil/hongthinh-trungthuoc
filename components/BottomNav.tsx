@@ -1,7 +1,6 @@
 'use client';
 
 import React, {useState, useEffect, useRef} from 'react';
-import {motion} from 'motion/react';
 import {Heart, Clock, BookOpen, CheckSquare} from 'lucide-react';
 import {ThemeColors} from '@/lib/themes';
 
@@ -123,16 +122,37 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     {id: 'rsvp', target: 'rsvp', label: 'RSVP', icon: CheckSquare},
   ];
 
+  const activeIndex = Math.max(0, navItems.findIndex((i) => i.id === activeTab));
+
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-md select-none"
+      className="fixed bottom-0 left-0 right-0 z-30 border-t sm:backdrop-blur-md select-none"
       style={{
         backgroundColor: theme.navBg,
         borderColor: `${theme.accentGold}25`,
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       }}
     >
-      <div className="max-w-[500px] mx-auto px-2 h-14 flex items-center justify-around relative">
+      <div className="max-w-[500px] mx-auto px-2 h-14 grid grid-cols-4 place-items-center relative">
+        {/* Sliding Active Highlight Pill (pure GPU translate3d, zero FLIP layout reads) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-2 right-2 grid grid-cols-4 items-center"
+        >
+          <div
+            className="flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{transform: `translate3d(${activeIndex * 100}%, 0, 0)`}}
+          >
+            <span
+              className="block h-11 w-16 rounded-xl"
+              style={{
+                backgroundColor: `${theme.accentGold}18`,
+                border: `1px solid ${theme.accentGold}40`,
+              }}
+            />
+          </div>
+        </div>
+
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           const IconComponent = item.icon;
@@ -141,24 +161,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             <button
               key={item.id}
               onClick={() => scrollTo(item.target, item.id as TabType)}
-              className="relative flex flex-col items-center justify-center gap-0.5 h-11 w-16 rounded-xl cursor-pointer active:opacity-75 transition-opacity"
+              className="relative z-10 flex flex-col items-center justify-center gap-0.5 h-11 w-16 rounded-xl cursor-pointer active:opacity-75 transition-opacity"
               style={{
                 color: isActive ? theme.accentGold : theme.textSecondary,
               }}
             >
-              {/* Sliding Active Highlight Pill */}
-              {isActive && (
-                <motion.span
-                  layoutId="activeBottomTabPill"
-                  transition={{type: 'spring', stiffness: 400, damping: 32}}
-                  className="absolute inset-0 rounded-xl pointer-events-none"
-                  style={{
-                    backgroundColor: `${theme.accentGold}18`,
-                    border: `1px solid ${theme.accentGold}40`,
-                  }}
-                />
-              )}
-
               <IconComponent
                 className={`w-4 h-4 transition-transform duration-200 ${
                   isActive ? 'scale-110 fill-current opacity-95' : 'opacity-70'

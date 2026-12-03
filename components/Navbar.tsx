@@ -35,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 w-full backdrop-blur-md transition-colors duration-300 border-b relative"
+      className="sticky top-0 z-40 w-full sm:backdrop-blur-md transition-colors duration-300 border-b relative"
       style={{
         backgroundColor: theme.navBg,
         borderColor: `${theme.accentGold}30`,
@@ -111,7 +111,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         style={{
           scaleX: scrollYProgress,
           backgroundColor: theme.accentGold,
-          boxShadow: `0 0 8px ${theme.accentGold}90`,
         }}
       />
     </header>

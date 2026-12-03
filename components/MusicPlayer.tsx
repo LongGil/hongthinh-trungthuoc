@@ -116,7 +116,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
 
         {/* Audio Equalizer Jumping Bars Indicator */}
         {isPlaying && (
-          <div className="absolute -bottom-2 -right-1 flex items-end gap-0.5 px-1 py-0.5 h-4.5 rounded-full bg-black/70 backdrop-blur-xs border border-white/20">
+          <div className="absolute -bottom-2 -right-1 flex items-end gap-0.5 px-1 py-0.5 h-4.5 rounded-full bg-black/80 border border-white/20">
             <span className="w-1 h-3.5 bg-[#D4AF37] rounded-full animate-eq-1 block" />
             <span className="w-1 h-3.5 bg-[#D4AF37] rounded-full animate-eq-2 block" />
             <span className="w-1 h-3.5 bg-[#D4AF37] rounded-full animate-eq-3 block" />
