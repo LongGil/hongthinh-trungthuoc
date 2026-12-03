@@ -1,12 +1,18 @@
 'use client';
 
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import Image from 'next/image';
 import {motion, AnimatePresence} from 'motion/react';
 import {Mail, Heart, Music, Edit3, Check} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
-import {Tilt3DCard, requestDeviceOrientationPermission} from '@/components/Tilt3DCard';
+import {
+  Tilt3DCard,
+  requestDeviceOrientationPermission,
+  needsIosGyroPermission,
+  subscribeGyroStatus,
+  getGyroSnapshot,
+} from '@/components/Tilt3DCard';
 
 interface CoverGateProps {
   config: WeddingConfig;
@@ -30,10 +36,18 @@ export const CoverGate: React.FC<CoverGateProps> = ({
   isOpen,
 }) => {
   const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false);
+  React.useSyncExternalStore(subscribeGyroStatus, getGyroSnapshot, () => 'false:false');
+  const [gyroCheckReady, setGyroCheckReady] = useState(false);
   const [isEditingGuest, setIsEditingGuest] = useState(false);
   const [tempName, setTempName] = useState(guestName);
   const [prevGuestName, setPrevGuestName] = useState(guestName);
   const [isCeremonyOpening, setIsCeremonyOpening] = useState(false);
+  const isOpeningLockRef = useRef(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setGyroCheckReady(true), 450);
+    return () => clearTimeout(timer);
+  }, []);
 
   if (prevGuestName !== guestName) {
     setPrevGuestName(guestName);
@@ -67,11 +81,19 @@ export const CoverGate: React.FC<CoverGateProps> = ({
     setIsEditingGuest(false);
   };
 
-  const handleCeremonialTrigger = () => {
-    if (isCeremonyOpening) return;
-    setIsCeremonyOpening(true);
-    void requestDeviceOrientationPermission();
+  const handleCeremonialTrigger = async () => {
+    if (isCeremonyOpening || isOpeningLockRef.current) return;
+    isOpeningLockRef.current = true;
     onStartOpen?.();
+
+    if (needsIosGyroPermission()) {
+      await Promise.race([
+        requestDeviceOrientationPermission(),
+        new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 3500)),
+      ]);
+    }
+
+    setIsCeremonyOpening(true);
 
     if (typeof window !== 'undefined' && 'vibrate' in navigator) {
       try {
@@ -84,6 +106,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
     setTimeout(() => {
       onOpen();
       setIsCeremonyOpening(false);
+      isOpeningLockRef.current = false;
     }, 900);
   };
 
@@ -178,12 +201,12 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             }}
           />
 
-          {/* Main Invitation Envelope Card with 3D Tilt & Gold Foil Glare */}
+          {/* Main Invitation Envelope Card with 3D Tilt */}
           <Tilt3DCard
+            alwaysActive={true}
+            idleFloat={true}
             disabled={isCeremonyOpening || isEditingGuest}
             maxTilt={6}
-            foilColor={theme.accentGold}
-            glareBorderRadius="1rem"
             className="w-full max-w-[440px] my-auto z-10"
           >
             <div className="relative w-full">
@@ -206,7 +229,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                   <polygon
                     points="2,0 438,0 220,86"
                     fill={theme.cardBg}
-                    fillOpacity="0.48"
+                    fillOpacity="0.12"
                   />
                   <polyline
                     points="4,2 220,86 436,2"
@@ -746,6 +769,22 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               <span>Chạm con dấu sáp để mở thiệp cùng khúc nhạc tình</span>
               <Music className="w-3 h-3 text-[#D4AF37]" />
             </p>
+
+            {/* iOS-only Sensor Unlock Pill when Safari has not granted motion yet */}
+            {mounted && gyroCheckReady && needsIosGyroPermission() && !isCeremonyOpening && (
+              <button
+                type="button"
+                onClick={() => void requestDeviceOrientationPermission()}
+                className="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-sans font-medium tracking-wider cursor-pointer transition-opacity opacity-80 hover:opacity-100"
+                style={{
+                  backgroundColor: `${theme.accentGold}18`,
+                  color: theme.accentGold,
+                  border: `1px solid ${theme.accentGold}40`,
+                }}
+              >
+                ✦ Chạm bật cảm biến nghiêng 3D
+              </button>
+            )}
               </motion.div>
             </div>
           </Tilt3DCard>

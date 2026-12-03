@@ -360,11 +360,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
             viewport={REVEAL_VIEWPORT}
             transition={REVEAL_TRANSITION}
           >
-            <Tilt3DCard
-              maxTilt={5}
-              foilColor={theme.accentGold}
-              glareBorderRadius="999px 999px 0.75rem 0.75rem"
-            >
+            <Tilt3DCard maxTilt={5}>
               <div
                 onClick={(e) => handlePhotoClick(0, photos[0].id, e)}
                 className="group relative cathedral-arch aspect-[3/4] w-full overflow-hidden shadow-xl border cursor-pointer select-none touch-manipulation"

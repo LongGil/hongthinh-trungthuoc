@@ -77,8 +77,6 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
       >
         <Tilt3DCard
           maxTilt={5}
-          foilColor={theme.accentGold}
-          glareBorderRadius="1rem"
           innerClassName="p-6 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
           style={{
             backgroundColor: theme.cardBg,

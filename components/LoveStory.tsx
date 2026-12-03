@@ -60,8 +60,6 @@ const DioramaShadowbox: React.FC<DioramaShadowboxProps> = React.memo(({milestone
       <Tilt3DCard
         preserve3d={true}
         maxTilt={6}
-        foilColor={theme.accentGold}
-        showGlare={false}
         className={`relative z-10 ${isEven ? 'rotate-[-0.5deg]' : 'rotate-[0.5deg]'}`}
       >
         {/* 3D Shadowbox Stage (DO NOT put overflow-hidden on this preserve-3d element) */}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -32,7 +32,11 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
   const [wishes, setWishes] = useState<GuestbookEntry[]>(config.initialGuestbook);
 
   // Form State
-  const [name, setName] = useState(guestName || '');
+  const defaultGuest = config.rsvpConfig.defaultGuestName;
+  const hasEditedNameRef = useRef(false);
+  const [name, setName] = useState(() =>
+    guestName && guestName !== defaultGuest ? guestName : ''
+  );
   const [side, setSide] = useState<'groom' | 'bride' | 'both'>('groom');
   const [attendance, setAttendance] = useState<'attending' | 'not_attending'>('attending');
   const [guestCount, setGuestCount] = useState<number>(0);
@@ -46,10 +50,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
   const activeSticker = getStickerById(selectedSticker);
 
   useEffect(() => {
-    if (guestName && !name) {
+    if (!hasEditedNameRef.current && guestName && guestName !== defaultGuest) {
       setName(guestName);
     }
-  }, [guestName, name]);
+  }, [guestName, defaultGuest]);
 
   // Load wishes: first from localStorage, then attempt to sync from online API / Google Sheet
   useEffect(() => {
@@ -377,7 +381,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                   type="text"
                   required
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    hasEditedNameRef.current = true;
+                    setName(e.target.value);
+                  }}
                   placeholder="Ví dụ: Anh Nam & Gia đình"
                   className="w-full px-3.5 py-2.5 rounded-xl text-xs font-serif border focus:outline-none focus:ring-1"
                   style={{

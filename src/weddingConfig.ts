@@ -130,7 +130,7 @@ export const WEDDING_DATE_CONFIG = {
   day: 1,           // Ngày dương lịch (ví dụ: 1)
   month: 1,         // Tháng dương lịch (ví dụ: 1)
   year: 2027,       // Năm dương lịch (ví dụ: 2027)
-  time: '09:00',    // Giờ bắt đầu làm lễ (ví dụ: '09:00')
+  time: '07:00',    // Giờ bắt đầu làm lễ (ví dụ: '09:00')
   lunarDate: 'Nhằm ngày 24 tháng 11 năm Bính Ngọ', // Ngày âm lịch
 };
 
@@ -225,7 +225,7 @@ export const weddingConfig: WeddingConfig = {
       id: 'tiec-cuoi',
       type: 'TIỆC CƯỚI',
       name: 'Tiệc Cưới',
-      time: '17:00',
+      time: '15:00',
       solarDate: _weddingSolarCompact,
       lunarDate: WEDDING_DATE_CONFIG.lunarDate,
       venue: 'Tư Gia Nhà Trai',
@@ -240,7 +240,7 @@ export const weddingConfig: WeddingConfig = {
   loveStory: [
     {
       id: 'first-meet',
-      time: 'THÁNG 04, 2020',
+      time: 'THÁNG 04, 2022',
       title: 'Lần đầu gặp gỡ ngày chuyển trọ',
       subtitle: 'The First Spark',
       description: 'Giữa những ngày sinh viên tất bật chuyển phòng trọ, một lần chạm mặt tình cờ cùng lời hỏi han và bàn tay nhiệt tình phụ bê đồ đạc đã mở ra cả một câu chuyện dài giữa hai người xa lạ.',
@@ -248,22 +248,22 @@ export const weddingConfig: WeddingConfig = {
       imageShape: 'rectangle',
       dioramaSticker: 'scooter-ride',
     },
-    {
-      id: 'confession',
-      time: 'THÁNG 12, 2022',
-      title: 'Lời tỏ tình dưới tán thông',
-      subtitle: 'The Confession',
-      description: 'Chuyến đi Đà Lạt đầu tiên trong sớm mai sương mờ. Lời tỏ tình mộc mạc được trao đi giữa muôn vàn tiếng thông reo bạt ngàn của cao nguyên.',
-      image: '/images/chibi/chibi-02-pine-forest.png',
-      imageShape: 'rectangle',
-      dioramaSticker: 'cheek-kiss',
-    },
+    // {
+    //   id: 'confession',
+    //   time: 'THÁNG 12, 2022',
+    //   title: 'Lời tỏ tình dưới tán thông',
+    //   subtitle: 'The Confession',
+    //   description: 'Chuyến đi Đà Lạt đầu tiên trong sớm mai sương mờ. Lời tỏ tình mộc mạc được trao đi giữa muôn vàn tiếng thông reo bạt ngàn của cao nguyên.',
+    //   image: '/images/chibi/chibi-02-pine-forest.png',
+    //   imageShape: 'rectangle',
+    //   dioramaSticker: 'cheek-kiss',
+    // },
     {
       id: 'proposal',
-      time: 'THÁNG 11, 2024',
+      time: 'THÁNG 11, 2025',
       title: "Khoảnh khắc 'Em đồng ý'",
       subtitle: 'The Proposal',
-      description: 'Bên bờ biển Phú Quốc lúc hoàng hôn buông nhuộm hồng chân mây, chiếc nhẫn được trao trong niềm xúc động vỡ oà của cả hai trái tim.',
+      description: 'Lúc hoàng hôn buông nhuộm hồng chân mây, chiếc nhẫn được trao trong niềm xúc động vỡ oà của cả hai trái tim.',
       image: '/images/chibi/chibi-03-beach-proposal.png',
       imageShape: 'arch',
       dioramaSticker: 'ring-show',
