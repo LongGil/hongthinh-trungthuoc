@@ -2,6 +2,7 @@
 
 import React, {useState, useEffect, useRef, useCallback, startTransition} from 'react';
 import dynamic from 'next/dynamic';
+import {Minimize2} from 'lucide-react';
 import weddingConfig, {WeddingTheme} from '@/src/weddingConfig';
 import {THEMES, ThemeColors} from '@/lib/themes';
 import {CoverGate} from '@/components/CoverGate';
@@ -30,6 +31,7 @@ export default function Page() {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const [isThemeModalOpen, setIsThemeModalOpen] = useState<boolean>(false);
+  const [isImmersiveMode, setIsImmersiveMode] = useState<boolean>(true);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -161,6 +163,7 @@ export default function Page() {
   const handleCloseShareModal = useCallback(() => setIsShareModalOpen(false), []);
   const handleOpenThemeModal = useCallback(() => setIsThemeModalOpen(true), []);
   const handleCloseThemeModal = useCallback(() => setIsThemeModalOpen(false), []);
+  const handleToggleImmersive = useCallback(() => setIsImmersiveMode((prev) => !prev), []);
 
   const activeTheme: ThemeColors = THEMES[currentTheme] || THEMES.romantic;
 
@@ -203,17 +206,6 @@ export default function Page() {
             backgroundColor: 'transparent',
           }}
         >
-          {/* Top Header Navbar */}
-          <Navbar
-            config={weddingConfig}
-            theme={activeTheme}
-            isPlaying={isPlaying}
-            onToggleMusic={handleToggleMusic}
-            onOpenCover={handleCloseCover}
-            onOpenShareModal={handleOpenShareModal}
-            onOpenThemeModal={handleOpenThemeModal}
-          />
-
           {/* 1. Hero Section */}
           <HeroSection
             config={weddingConfig}
@@ -255,6 +247,21 @@ export default function Page() {
         </main>
       )}
 
+      {/* Fixed Top Header Navbar (slides out in Full-Screen Immersive Mode) */}
+      {isOpenCover && (
+        <Navbar
+          config={weddingConfig}
+          theme={activeTheme}
+          isPlaying={isPlaying}
+          onToggleMusic={handleToggleMusic}
+          onOpenCover={handleCloseCover}
+          onOpenShareModal={handleOpenShareModal}
+          onOpenThemeModal={handleOpenThemeModal}
+          isImmersive={isImmersiveMode}
+          onToggleImmersive={handleToggleImmersive}
+        />
+      )}
+
       {/* Floating Vinyl Player (Bottom-Left) */}
       {isOpenCover && (
         <MusicPlayer
@@ -262,16 +269,38 @@ export default function Page() {
           theme={activeTheme}
           isPlaying={isPlaying}
           onToggle={handleToggleMusic}
+          isImmersive={isImmersiveMode}
         />
       )}
 
-      {/* Bottom Mobile Navigation Bar & Share Trigger */}
+      {/* Bottom Mobile Navigation Bar (slides out in Full-Screen Immersive Mode) */}
       {isOpenCover && (
         <BottomNav
           theme={activeTheme}
           onOpenCover={handleCloseCover}
           onOpenShareModal={handleOpenShareModal}
+          isImmersive={isImmersiveMode}
         />
+      )}
+
+      {/* Floating Corner Restore Button when Immersive Mode is active */}
+      {isOpenCover && isImmersiveMode && (
+        <button
+          type="button"
+          onClick={handleToggleImmersive}
+          title="Hiện thanh công cụ & điều hướng"
+          aria-label="Thoát chế độ toàn màn hình, hiện thanh điều hướng"
+          className="fixed bottom-4 right-3 sm:right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-lg border transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+          style={{
+            backgroundColor: activeTheme.navBg.replace('0.92', '0.95'),
+            borderColor: `${activeTheme.accentGold}75`,
+            color: activeTheme.accentGold,
+            marginBottom: 'env(safe-area-inset-bottom, 0px)',
+            boxShadow: '0 6px 20px -4px rgba(0,0,0,0.28)',
+          }}
+        >
+          <Minimize2 className="w-4 h-4" />
+        </button>
       )}
 
       {/* Quick Invite Link Generator Modal */}

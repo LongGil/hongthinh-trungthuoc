@@ -10,6 +10,7 @@ interface MusicPlayerProps {
   theme: ThemeColors;
   isPlaying: boolean;
   onToggle: () => void;
+  isImmersive?: boolean;
 }
 
 export const MusicPlayer: React.FC<MusicPlayerProps> = ({
@@ -17,9 +18,15 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
   theme,
   isPlaying,
   onToggle,
+  isImmersive = false,
 }) => {
   return (
-    <div className="fixed bottom-[4.25rem] left-2.5 sm:bottom-20 sm:left-4 z-40 select-none scale-90 sm:scale-100 origin-bottom-left">
+    <div
+      className={`fixed bottom-4 left-3 sm:left-4 z-40 select-none scale-90 sm:scale-100 origin-bottom-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isImmersive ? 'translate-y-0' : '-translate-y-14'
+      }`}
+      style={{marginBottom: 'env(safe-area-inset-bottom, 0px)'}}
+    >
       <motion.div
         whileHover={{scale: 1.06}}
         whileTap={{scale: 0.94}}

@@ -4,7 +4,7 @@ import React from 'react';
 import {motion, useScroll} from 'motion/react';
 import {ThemeColors} from '@/lib/themes';
 import {WeddingConfig} from '@/src/weddingConfig';
-import {Mail, Palette, Share2} from 'lucide-react';
+import {Mail, Palette, Share2, Maximize2} from 'lucide-react';
 
 interface NavbarProps {
   config: WeddingConfig;
@@ -14,16 +14,18 @@ interface NavbarProps {
   onOpenCover: () => void;
   onOpenShareModal: () => void;
   onOpenThemeModal: () => void;
+  isImmersive: boolean;
+  onToggleImmersive: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   config,
   theme,
-  isPlaying,
-  onToggleMusic,
   onOpenCover,
   onOpenShareModal,
   onOpenThemeModal,
+  isImmersive,
+  onToggleImmersive,
 }) => {
   const {scrollYProgress} = useScroll();
   const goldTextClass = theme.isGoldFoil
@@ -40,7 +42,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 w-full sm:backdrop-blur-md transition-colors duration-300 border-b relative"
+      aria-hidden={isImmersive}
+      className={`fixed top-0 left-0 right-0 z-40 sm:backdrop-blur-md border-b transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isImmersive ? '-translate-y-full pointer-events-none' : 'translate-y-0'
+      }`}
       style={{
         backgroundColor: theme.navBg.replace('0.92', '0.97'),
         borderColor: `${theme.accentGold}30`,
@@ -84,8 +89,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </span>
         </motion.div>
 
-        {/* Right Actions: Theme & Share */}
-        <div className="flex items-center gap-1">
+        {/* Right Actions: Theme, Share & Immersive Fullscreen */}
+        <div className="flex items-center gap-0.5 sm:gap-1">
           <motion.button
             whileHover={{scale: 1.08}}
             whileTap={{scale: 0.92}}
@@ -106,6 +111,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="Tạo link mời riêng cho khách"
           >
             <Share2 className="w-4 h-4" />
+          </motion.button>
+
+          <motion.button
+            whileHover={{scale: 1.08}}
+            whileTap={{scale: 0.92}}
+            onClick={onToggleImmersive}
+            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            style={{color: theme.accentGold}}
+            title="Chế độ ngắm thiệp toàn màn hình (Ẩn thanh điều hướng)"
+            aria-label="Bật chế độ ngắm thiệp toàn màn hình"
+          >
+            <Maximize2 className="w-4 h-4" />
           </motion.button>
         </div>
       </div>

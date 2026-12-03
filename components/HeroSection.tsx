@@ -165,7 +165,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
   return (
     <section ref={containerRef} className="relative w-full overflow-hidden select-none">
       {/* Container simulating a mobile-first editorial frame */}
-      <div className="relative min-h-[92vh] flex flex-col justify-between items-center text-center p-6 pb-12 sm:pb-8">
+      <div className="relative min-h-[100svh] flex flex-col justify-between items-center text-center p-6 pt-14 pb-12 sm:pb-10">
         {/* Full-bleed background hero photo with Ken Burns Cinematic Zoom (paused offscreen) */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div
@@ -199,7 +199,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
           initial={{opacity: 0, y: -14}}
           animate={isRevealed ? {opacity: 1, y: 0} : {opacity: 0, y: -14}}
           transition={{duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1]}}
-          className="relative z-10 pt-4"
+          className="relative z-10 pt-2"
         >
           <div className="inline-flex flex-col items-center px-6 py-2 rounded-full bg-black/60 sm:backdrop-blur-md border border-white/20 shadow-md">
             <span className="font-sans text-[10px] font-semibold tracking-[0.28em] text-white/90 uppercase">

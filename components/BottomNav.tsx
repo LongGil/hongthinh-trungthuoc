@@ -8,14 +8,14 @@ interface BottomNavProps {
   theme: ThemeColors;
   onOpenCover: () => void;
   onOpenShareModal?: () => void;
+  isImmersive?: boolean;
 }
 
 type TabType = 'invite' | 'story' | 'events' | 'rsvp';
 
 export const BottomNav: React.FC<BottomNavProps> = ({
   theme,
-  onOpenCover,
-  onOpenShareModal,
+  isImmersive = false,
 }) => {
   const [activeTab, setActiveTab] = useState<TabType>('invite');
   const isManualScrolling = useRef<boolean>(false);
@@ -127,7 +127,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-30 border-t sm:backdrop-blur-md select-none"
+      aria-hidden={isImmersive}
+      className={`fixed bottom-0 left-0 right-0 z-30 border-t sm:backdrop-blur-md select-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isImmersive ? 'translate-y-full pointer-events-none' : 'translate-y-0'
+      }`}
       style={{
         backgroundColor: theme.navBg.replace('0.92', '0.97'),
         borderColor: `${theme.accentGold}25`,
