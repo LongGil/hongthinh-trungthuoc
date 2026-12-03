@@ -9,6 +9,7 @@ import {WeddingConfig, GalleryPhoto} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
 import {getAutoGalleryPhotos} from '@/src/assets/galleryLoader';
 import {REVEAL_VIEWPORT, REVEAL_TRANSITION} from '@/lib/motion';
+import {Tilt3DCard} from '@/components/Tilt3DCard';
 
 interface PhotoGalleryProps {
   config: WeddingConfig;
@@ -351,36 +352,45 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
 
       {/* Asymmetric Editorial Gallery Grid */}
       <div className="space-y-4">
-        {/* Photo 1: Massive Cathedral Arch Top Photo */}
+        {/* Photo 1: Massive Cathedral Arch Top Photo with 3D Foil Tilt */}
         {photos[0] && (
           <motion.div
             initial={{opacity: 0, scale: 0.97, y: 16}}
             whileInView={{opacity: 1, scale: 1, y: 0}}
             viewport={REVEAL_VIEWPORT}
             transition={REVEAL_TRANSITION}
-            onClick={(e) => handlePhotoClick(0, photos[0].id, e)}
-            className="group relative cathedral-arch aspect-[3/4] w-full overflow-hidden shadow-xl border cursor-pointer select-none touch-manipulation"
-            style={{borderColor: `${theme.accentGold}40`}}
           >
-            <Image
-              src={photos[0].url}
-              alt={photos[0].title}
-              fill
-              sizes="(max-width: 500px) 100vw, 500px"
-              className="object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none"
-              style={{objectPosition: photos[0].objectPosition || 'center 20%'}}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
+            <Tilt3DCard
+              maxTilt={5}
+              foilColor={theme.accentGold}
+              glareBorderRadius="999px 999px 0.75rem 0.75rem"
+            >
+              <div
+                onClick={(e) => handlePhotoClick(0, photos[0].id, e)}
+                className="group relative cathedral-arch aspect-[3/4] w-full overflow-hidden shadow-xl border cursor-pointer select-none touch-manipulation"
+                style={{borderColor: `${theme.accentGold}40`}}
+              >
+                <Image
+                  src={photos[0].url}
+                  alt={photos[0].title}
+                  fill
+                  sizes="(max-width: 500px) 100vw, 500px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                  style={{objectPosition: photos[0].objectPosition || 'center 20%'}}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
 
-            {/* Like count badge & heart effects */}
-            {renderLikeBadge(photos[0].id, 'top-4 right-4')}
-            {renderHeartEffects(photos[0].id)}
+                {/* Like count badge & heart effects */}
+                {renderLikeBadge(photos[0].id, 'top-4 right-4')}
+                {renderHeartEffects(photos[0].id)}
 
-            <div className="absolute bottom-4 left-0 right-0 text-center px-4 pointer-events-none">
-              <span className="inline-block px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-[0.2em] text-white/95 uppercase bg-black/65 sm:bg-black/40 sm:backdrop-blur-md border border-white/20">
-                {photos[0]?.title || `${config.couple.groom.name} & ${config.couple.bride.name}`}
-              </span>
-            </div>
+                <div className="absolute bottom-4 left-0 right-0 text-center px-4 pointer-events-none">
+                  <span className="inline-block px-3 py-1 rounded-full text-[10px] font-sans font-semibold tracking-[0.2em] text-white/95 uppercase bg-black/65 sm:bg-black/40 sm:backdrop-blur-md border border-white/20">
+                    {photos[0]?.title || `${config.couple.groom.name} & ${config.couple.bride.name}`}
+                  </span>
+                </div>
+              </div>
+            </Tilt3DCard>
           </motion.div>
         )}
 

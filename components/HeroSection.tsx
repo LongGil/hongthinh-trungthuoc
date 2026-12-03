@@ -159,7 +159,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
   return (
     <section ref={containerRef} className="relative w-full overflow-hidden select-none">
       {/* Container simulating a mobile-first editorial frame */}
-      <div className="relative min-h-[92vh] flex flex-col justify-between items-center text-center p-6 pb-8">
+      <div className="relative min-h-[92vh] flex flex-col justify-between items-center text-center p-6 pb-12 sm:pb-8">
         {/* Full-bleed background hero photo with Ken Burns Cinematic Zoom (paused offscreen) */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div

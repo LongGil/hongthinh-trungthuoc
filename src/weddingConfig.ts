@@ -8,6 +8,7 @@ export interface Milestone {
   description: string;
   image: string;
   imageShape?: 'arch' | 'rounded' | 'rectangle';
+  dioramaSticker?: string;
 }
 
 export interface WeddingEvent {
@@ -35,6 +36,7 @@ export interface GuestbookEntry {
   attendance: 'attending' | 'not_attending';
   guestCount: number | string;
   createdAt: string;
+  sticker?: string;
 }
 
 export interface GalleryPhoto {
@@ -244,6 +246,7 @@ export const weddingConfig: WeddingConfig = {
       description: 'Giữa những ngày sinh viên tất bật chuyển phòng trọ, một lần chạm mặt tình cờ cùng lời hỏi han và bàn tay nhiệt tình phụ bê đồ đạc đã mở ra cả một câu chuyện dài giữa hai người xa lạ.',
       image: '/images/chibi/chibi-01-moving-dorm.png',
       imageShape: 'rectangle',
+      dioramaSticker: 'scooter-ride',
     },
     {
       id: 'confession',
@@ -253,6 +256,7 @@ export const weddingConfig: WeddingConfig = {
       description: 'Chuyến đi Đà Lạt đầu tiên trong sớm mai sương mờ. Lời tỏ tình mộc mạc được trao đi giữa muôn vàn tiếng thông reo bạt ngàn của cao nguyên.',
       image: '/images/chibi/chibi-02-pine-forest.png',
       imageShape: 'rectangle',
+      dioramaSticker: 'cheek-kiss',
     },
     {
       id: 'proposal',
@@ -262,6 +266,7 @@ export const weddingConfig: WeddingConfig = {
       description: 'Bên bờ biển Phú Quốc lúc hoàng hôn buông nhuộm hồng chân mây, chiếc nhẫn được trao trong niềm xúc động vỡ oà của cả hai trái tim.',
       image: '/images/chibi/chibi-03-beach-proposal.png',
       imageShape: 'arch',
+      dioramaSticker: 'ring-show',
     },
     {
       id: 'forever-home',
@@ -271,6 +276,7 @@ export const weddingConfig: WeddingConfig = {
       description: 'Khép lại những năm tháng hẹn hò ngọt ngào để cùng nhau viết tiếp một hành trình dài lâu, trọn vẹn và sắt son.',
       image: '/images/chibi/chibi-06-graduation-day.png',
       imageShape: 'rounded',
+      dioramaSticker: 'groom-carry',
     },
   ],
   gallery: [
@@ -333,6 +339,7 @@ export const weddingConfig: WeddingConfig = {
       attendance: 'attending',
       guestCount: 2,
       createdAt: 'Hôm nay',
+      sticker: 'heart-hands',
     },
     {
       id: 'gb-2',
@@ -343,6 +350,7 @@ export const weddingConfig: WeddingConfig = {
       attendance: 'attending',
       guestCount: 1,
       createdAt: 'Hôm qua',
+      sticker: 'aodai-cheers',
     },
     {
       id: 'gb-3',
@@ -353,6 +361,7 @@ export const weddingConfig: WeddingConfig = {
       attendance: 'attending',
       guestCount: 2,
       createdAt: '2 ngày trước',
+      sticker: 'aodai-celebrate',
     },
   ],
   rsvpConfig: {

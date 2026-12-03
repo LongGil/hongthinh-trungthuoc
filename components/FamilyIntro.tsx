@@ -7,6 +7,7 @@ import { Heart } from 'lucide-react';
 import { WeddingConfig } from '@/src/weddingConfig';
 import { ThemeColors } from '@/lib/themes';
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from '@/lib/motion';
+import { Tilt3DCard } from '@/components/Tilt3DCard';
 
 interface FamilyIntroProps {
   config: WeddingConfig;
@@ -67,18 +68,23 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
         </p>
       </motion.div>
 
-      {/* Two Families Grid with Hairline Gold Divider */}
+      {/* Two Families Grid with 3D Tilt & Foil Glare */}
       <motion.div
         initial={{ opacity: 0, scale: 0.98, y: 16 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         viewport={REVEAL_VIEWPORT}
         transition={REVEAL_TRANSITION}
-        className="p-6 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
-        style={{
-          backgroundColor: theme.cardBg,
-          border: `1px solid ${theme.cardBorder}`,
-        }}
       >
+        <Tilt3DCard
+          maxTilt={5}
+          foilColor={theme.accentGold}
+          glareBorderRadius="1rem"
+          innerClassName="p-6 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
+          style={{
+            backgroundColor: theme.cardBg,
+            border: `1px solid ${theme.cardBorder}`,
+          }}
+        >
         {/* Subtle Botanical Watermark */}
         {theme.botanicalMotif && (
           <div className="absolute -bottom-6 -right-6 w-24 h-32 pointer-events-none opacity-15 select-none z-0 rotate-[-15deg]">
@@ -153,6 +159,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
             </div>
           </div>
         </div>
+        </Tilt3DCard>
       </motion.div>
 
       {/* Asymmetric Couple Portraits */}

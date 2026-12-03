@@ -4,7 +4,7 @@ import weddingConfig from '@/src/weddingConfig';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, side, attendance, guestCount, message } = body;
+    const { name, side, attendance, guestCount, message, sticker } = body;
 
     if (!name || typeof name !== 'string' || !name.trim()) {
       return NextResponse.json(
@@ -41,6 +41,7 @@ export async function POST(req: NextRequest) {
       attendance: attendanceText,
       guestCount: parsedCount,
       message: message?.trim() || 'Chúc hai bạn trăm năm hạnh phúc, vẹn tròn viên mãn!',
+      sticker: typeof sticker === 'string' && sticker.trim() ? sticker.trim() : 'heart-hands',
       createdAt,
     };
 

@@ -19,7 +19,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
   onToggle,
 }) => {
   return (
-    <div className="fixed bottom-20 left-4 z-40 select-none">
+    <div className="fixed bottom-[4.25rem] left-2.5 sm:bottom-20 sm:left-4 z-40 select-none scale-90 sm:scale-100 origin-bottom-left">
       <motion.div
         whileHover={{scale: 1.06}}
         whileTap={{scale: 0.94}}

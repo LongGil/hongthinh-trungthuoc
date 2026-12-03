@@ -15,6 +15,7 @@ import {
 import { WeddingConfig, GuestbookEntry } from '@/src/weddingConfig';
 import { ThemeColors } from '@/lib/themes';
 import { REVEAL_VIEWPORT, REVEAL_TRANSITION } from '@/lib/motion';
+import { WEDDING_STICKERS, getStickerById } from '@/lib/stickers';
 
 interface RSVPAndGuestbookProps {
   config: WeddingConfig;
@@ -36,9 +37,13 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
   const [attendance, setAttendance] = useState<'attending' | 'not_attending'>('attending');
   const [guestCount, setGuestCount] = useState<number>(0);
   const [message, setMessage] = useState('');
+  const [selectedSticker, setSelectedSticker] = useState<string>('aodai-cheers');
+  const [bouncingWishId, setBouncingWishId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+
+  const activeSticker = getStickerById(selectedSticker);
 
   useEffect(() => {
     if (guestName && !name) {
@@ -66,9 +71,25 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
         if (res.ok) {
           const data = await res.json();
           if (data?.wishes && Array.isArray(data.wishes) && data.wishes.length > 0) {
-            setWishes(data.wishes);
+            let savedStickerMap: Record<string, string> = {};
             try {
-              localStorage.setItem('wedding_guestbook_wishes', JSON.stringify(data.wishes));
+              const rawMap = localStorage.getItem('wedding_guestbook_stickers');
+              if (rawMap) {
+                savedStickerMap = JSON.parse(rawMap) || {};
+              }
+            } catch {
+              // ignore
+            }
+            const enrichedWishes: GuestbookEntry[] = data.wishes.map((w: GuestbookEntry) => {
+              const key = `${(w.name || '').trim()}::${(w.message || '').trim()}`;
+              return {
+                ...w,
+                sticker: w.sticker || savedStickerMap[key],
+              };
+            });
+            setWishes(enrichedWishes);
+            try {
+              localStorage.setItem('wedding_guestbook_wishes', JSON.stringify(enrichedWishes));
             } catch {
               // ignore
             }
@@ -97,15 +118,17 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
 
     setIsSubmitting(true);
 
+    const finalMessage = message.trim() || 'Chúc hai bạn trăm năm hạnh phúc, vẹn tròn viên mãn!';
     const newEntry: GuestbookEntry = {
       id: `gb-${Date.now()}`,
       name: name.trim(),
       relation: side === 'groom' ? 'Khách Nhà Trai' : side === 'bride' ? 'Khách Nhà Gái' : 'Bạn của Hai Bên',
       side,
-      message: message.trim() || 'Chúc hai bạn trăm năm hạnh phúc, vẹn tròn viên mãn!',
+      message: finalMessage,
       attendance,
       guestCount: attendance === 'attending' ? (guestCount === 3 ? '3+' : guestCount) : 0,
       createdAt: 'Vừa xong',
+      sticker: selectedSticker,
     };
 
     // Gửi qua API nội bộ (đã tự động chuyển tiếp sang Google Sheet)
@@ -120,6 +143,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
           attendance,
           guestCount: attendance === 'attending' ? (guestCount === 3 ? '3+' : guestCount) : 0,
           message: message.trim(),
+          sticker: selectedSticker,
         }),
       });
       if (res.ok) {
@@ -158,6 +182,10 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
     setWishes(updated);
     try {
       localStorage.setItem('wedding_guestbook_wishes', JSON.stringify(updated));
+      const rawMap = localStorage.getItem('wedding_guestbook_stickers');
+      const stickerMap = rawMap ? JSON.parse(rawMap) : {};
+      stickerMap[`${name.trim()}::${finalMessage}`] = selectedSticker;
+      localStorage.setItem('wedding_guestbook_stickers', JSON.stringify(stickerMap));
     } catch {
       // ignore
     }
@@ -286,18 +314,28 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="p-4 rounded-xl space-y-2 border"
+            className="p-4 rounded-xl space-y-2 border relative overflow-hidden"
             style={{
               backgroundColor: `${theme.accentGold}15`,
               borderColor: `${theme.accentGold}50`,
             }}
           >
+            <div className="mx-auto w-16 h-16 drop-shadow-md">
+              <Image
+                src={activeSticker.src}
+                alt={activeSticker.label}
+                width={64}
+                height={64}
+                sizes="64px"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div className="flex items-center justify-center gap-2 text-sm font-semibold" style={{ color: theme.accentGold }}>
               <CheckCircle className="w-5 h-5 text-emerald-600 animate-bounce" />
               <span>Gửi lời chúc thành công!</span>
             </div>
             <p className="text-xs font-serif italic" style={{ color: theme.textPrimary }}>
-              Chân thành cảm ơn <span className="font-bold">{name}</span>. Lời chúc của bạn đã được ghi nhận vào hệ thống!
+              Chân thành cảm ơn <span className="font-bold">{name}</span>. Lời chúc và sticker của bạn đã được ghi nhận vào sổ lưu bút!
             </p>
             <button
               onClick={() => {
@@ -330,10 +368,12 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
               >
               {/* Name */}
               <div className="space-y-1">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
+                <label htmlFor="rsvp-guest-name" className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Họ và Tên khách mời *
                 </label>
                 <input
+                  id="rsvp-guest-name"
+                  name="guestName"
                   type="text"
                   required
                   value={name}
@@ -350,9 +390,9 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
 
               {/* Side Selection */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
+                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Quý khách là khách của:
-                </label>
+                </span>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { id: 'groom', label: 'Nhà Trai' },
@@ -362,8 +402,8 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => setSide(item.id as any)}
-                      className={`py-2 px-1 text-xs rounded-lg font-sans border transition-all text-center cursor-pointer ${side === item.id ? 'font-bold shadow-sm' : 'opacity-70'
+                      onClick={() => setSide(item.id as 'groom' | 'bride' | 'both')}
+                      className={`py-2 px-1 text-xs rounded-lg font-sans border transition-colors text-center cursor-pointer ${side === item.id ? 'font-bold shadow-sm' : 'opacity-70'
                         }`}
                       style={{
                         backgroundColor: side === item.id ? `${theme.accentGold}25` : theme.bg,
@@ -379,14 +419,14 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
 
               {/* Attendance confirmation */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
+                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Xác nhận tham dự:
-                </label>
+                </span>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setAttendance('attending')}
-                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${attendance === 'attending' ? 'font-bold shadow-sm' : 'opacity-70'
+                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${attendance === 'attending' ? 'font-bold shadow-sm' : 'opacity-70'
                       }`}
                     style={{
                       backgroundColor: attendance === 'attending' ? `${theme.accentGold}25` : theme.bg,
@@ -401,7 +441,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                   <button
                     type="button"
                     onClick={() => setAttendance('not_attending')}
-                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-all cursor-pointer ${attendance === 'not_attending' ? 'font-bold shadow-sm' : 'opacity-70'
+                    className={`py-2.5 px-2 text-xs rounded-xl font-sans border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${attendance === 'not_attending' ? 'font-bold shadow-sm' : 'opacity-70'
                       }`}
                     style={{
                       backgroundColor: attendance === 'not_attending' ? `${theme.accentGold}25` : theme.bg,
@@ -418,9 +458,9 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
               {/* Guest Count (if attending) */}
               {attendance === 'attending' && (
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
+                  <span className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                     Số người đi cùng:
-                  </label>
+                  </span>
                   <div className="flex gap-2">
                     {[0, 1, 2, 3].map((num) => (
                       <button
@@ -442,12 +482,63 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                 </div>
               )}
 
+              {/* 3D Chibi Sticker Picker */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
+                    Chọn Sticker Chibi đính kèm:
+                  </span>
+                  <span
+                    className="text-[10px] font-serif italic px-2 py-0.5 rounded-full"
+                    style={{
+                      backgroundColor: `${theme.accentGold}18`,
+                      color: theme.textPrimary,
+                    }}
+                  >
+                    {activeSticker.label}
+                  </span>
+                </div>
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                  {WEDDING_STICKERS.map((stickerItem) => {
+                    const isPicked = selectedSticker === stickerItem.id;
+                    return (
+                      <button
+                        key={stickerItem.id}
+                        type="button"
+                        onClick={() => setSelectedSticker(stickerItem.id)}
+                        title={stickerItem.label}
+                        aria-label={`Chọn sticker ${stickerItem.label}`}
+                        className={`relative p-1.5 rounded-xl border transition-transform cursor-pointer active:scale-95 ${
+                          isPicked ? 'scale-105 shadow-md' : 'opacity-75 hover:opacity-100'
+                        }`}
+                        style={{
+                          backgroundColor: isPicked ? `${theme.accentGold}24` : theme.bg,
+                          borderColor: isPicked ? theme.accentGold : `${theme.accentGold}30`,
+                          boxShadow: isPicked ? `0 6px 14px -4px ${theme.accentGold}55` : undefined,
+                        }}
+                      >
+                        <Image
+                          src={stickerItem.src}
+                          alt={stickerItem.label}
+                          width={48}
+                          height={48}
+                          sizes="52px"
+                          className="w-10 h-10 sm:w-11 sm:h-11 object-contain mx-auto pointer-events-none"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Message */}
               <div className="space-y-1">
-                <label className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
+                <label htmlFor="rsvp-message" className="text-[11px] font-sans font-semibold uppercase tracking-wider block" style={{ color: theme.accentGold }}>
                   Lời chúc gửi tới Cô Dâu & Chú Rể
                 </label>
                 <textarea
+                  id="rsvp-message"
+                  name="message"
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -517,24 +608,34 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
         {/* Marquee Container with Overflow Hidden */}
         <div className="relative w-full overflow-hidden py-1">
           <div className="animate-marquee flex gap-3">
-            {[...wishes, ...wishes].map((item, idx) => (
-              <div
-                key={`${item.id}-${idx}`}
-                className="py-2 px-3.5 rounded-xl border flex items-center gap-2 shrink-0 shadow-2xs"
-                style={{
-                  backgroundColor: theme.cardBg,
-                  borderColor: `${theme.accentGold}30`,
-                }}
-              >
-                <span className="text-xs">💌</span>
-                <span className="font-serif text-xs font-semibold" style={{ color: theme.textPrimary }}>
-                  {item.name}:
-                </span>
-                <span className="font-serif italic text-xs truncate max-w-[200px]" style={{ color: theme.textSecondary }}>
-                  “{item.message}”
-                </span>
-              </div>
-            ))}
+            {[...wishes, ...wishes].map((item, idx) => {
+              const wishSticker = getStickerById(item.sticker, idx);
+              return (
+                <div
+                  key={`${item.id}-${idx}`}
+                  className="py-2 px-3.5 rounded-xl border flex items-center gap-2 shrink-0 shadow-2xs"
+                  style={{
+                    backgroundColor: theme.cardBg,
+                    borderColor: `${theme.accentGold}30`,
+                  }}
+                >
+                  <Image
+                    src={wishSticker.src}
+                    alt={wishSticker.label}
+                    width={24}
+                    height={24}
+                    sizes="24px"
+                    className="w-6 h-6 object-contain shrink-0"
+                  />
+                  <span className="font-serif text-xs font-semibold" style={{ color: theme.textPrimary }}>
+                    {item.name}:
+                  </span>
+                  <span className="font-serif italic text-xs truncate max-w-[200px]" style={{ color: theme.textSecondary }}>
+                    “{item.message}”
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -554,9 +655,11 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
         </div>
 
         <div className="space-y-3">
-          {wishes.map((entry) => {
+          {wishes.map((entry, idx) => {
             const names = entry.name.trim().split(' ');
             const initials = names.length > 1 ? `${names[0][0]}${names[names.length - 1][0]}` : names[0]?.slice(0, 2) || '❤️';
+            const entrySticker = getStickerById(entry.sticker, idx);
+            const isBouncing = bouncingWishId === entry.id;
 
             return (
               <motion.div
@@ -565,44 +668,81 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={REVEAL_VIEWPORT}
                 transition={REVEAL_TRANSITION}
-                className="p-4 rounded-2xl border transition-shadow shadow-sm space-y-2 hover:shadow-md"
+                className="p-4 rounded-2xl border transition-shadow shadow-sm hover:shadow-md flex items-center gap-3 relative"
                 style={{
                   backgroundColor: theme.cardBg,
                   borderColor: `${theme.accentGold}25`,
                 }}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    {/* Initials Avatar */}
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center font-serif text-xs font-bold uppercase shadow-inner"
-                      style={{
-                        backgroundColor: `${theme.accentGold}25`,
-                        color: theme.accentGold,
-                        border: `1px solid ${theme.accentGold}50`,
-                      }}
-                    >
-                      {initials}
-                    </div>
+                <div className="flex-1 min-w-0 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {/* Initials Avatar */}
+                      <div
+                        className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center font-serif text-xs font-bold uppercase shadow-inner"
+                        style={{
+                          backgroundColor: `${theme.accentGold}25`,
+                          color: theme.accentGold,
+                          border: `1px solid ${theme.accentGold}50`,
+                        }}
+                      >
+                        {initials}
+                      </div>
 
-                    <div>
-                      <h4 className="font-serif text-sm font-semibold" style={{ color: theme.textPrimary }}>
-                        {entry.name}
-                      </h4>
-                      <p className="text-[10px] font-sans opacity-60" style={{ color: theme.textSecondary }}>
-                        {entry.relation}
-                      </p>
+                      <div className="min-w-0">
+                        <h4 className="font-serif text-sm font-semibold truncate" style={{ color: theme.textPrimary }}>
+                          {entry.name}
+                        </h4>
+                        <p className="text-[10px] font-sans opacity-60" style={{ color: theme.textSecondary }}>
+                          {entry.relation} · {entry.createdAt}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <span className="text-[10px] font-sans opacity-65" style={{ color: theme.textSecondary }}>
-                    {entry.createdAt}
-                  </span>
+                  <p className="font-serif text-xs leading-relaxed italic pl-10" style={{ color: theme.textSecondary }}>
+                    “{entry.message}”
+                  </p>
                 </div>
 
-                <p className="font-serif text-xs leading-relaxed italic pl-10" style={{ color: theme.textSecondary }}>
-                  “{entry.message}”
-                </p>
+                {/* 3D Embossed Pop-Out Chibi Sticker Stamp */}
+                <div className="shrink-0" style={{ perspective: '600px' }}>
+                  <motion.button
+                    type="button"
+                    onClick={() => {
+                      setBouncingWishId(entry.id);
+                      setTimeout(() => {
+                        setBouncingWishId((curr) => (curr === entry.id ? null : curr));
+                      }, 520);
+                    }}
+                    animate={
+                      isBouncing
+                        ? { rotateY: [0, 28, -22, 0], scale: [1, 1.18, 1] }
+                        : { rotateY: 0, scale: 1 }
+                    }
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    title={`Sticker: ${entrySticker.label}`}
+                    aria-label={`Chạm để lắc sticker ${entrySticker.label}`}
+                    className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center cursor-pointer select-none ${
+                      idx % 2 === 0 ? 'rotate-[5deg]' : 'rotate-[-5deg]'
+                    }`}
+                    style={{
+                      backgroundColor: `${theme.accentGold}12`,
+                      border: `1px solid ${theme.accentGold}35`,
+                      boxShadow: '0 8px 14px -6px rgba(0,0,0,0.2)',
+                    }}
+                  >
+                    <Image
+                      src={entrySticker.src}
+                      alt={entrySticker.label}
+                      width={56}
+                      height={56}
+                      sizes="64px"
+                      className="w-12 h-12 sm:w-14 sm:h-14 object-contain pointer-events-none"
+                      style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.22))' }}
+                    />
+                  </motion.button>
+                </div>
               </motion.div>
             );
           })}

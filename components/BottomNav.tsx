@@ -26,6 +26,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     const sectionIds: {id: string; tab: TabType}[] = [
       {id: 'love-story', tab: 'story'},
       {id: 'events', tab: 'events'},
+      {id: 'gallery', tab: 'events'},
       {id: 'rsvp', tab: 'rsvp'},
     ];
 
@@ -128,7 +129,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     <nav
       className="fixed bottom-0 left-0 right-0 z-30 border-t sm:backdrop-blur-md select-none"
       style={{
-        backgroundColor: theme.navBg,
+        backgroundColor: theme.navBg.replace('0.92', '0.97'),
         borderColor: `${theme.accentGold}25`,
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       }}

@@ -6,6 +6,7 @@ import {motion, AnimatePresence} from 'motion/react';
 import {Mail, Heart, Music, Edit3, Check} from 'lucide-react';
 import {WeddingConfig} from '@/src/weddingConfig';
 import {ThemeColors} from '@/lib/themes';
+import {Tilt3DCard, requestDeviceOrientationPermission} from '@/components/Tilt3DCard';
 
 interface CoverGateProps {
   config: WeddingConfig;
@@ -69,6 +70,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
   const handleCeremonialTrigger = () => {
     if (isCeremonyOpening) return;
     setIsCeremonyOpening(true);
+    void requestDeviceOrientationPermission();
     onStartOpen?.();
 
     if (typeof window !== 'undefined' && 'vibrate' in navigator) {
@@ -82,7 +84,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
     setTimeout(() => {
       onOpen();
       setIsCeremonyOpening(false);
-    }, 650);
+    }, 900);
   };
 
   return (
@@ -176,29 +178,93 @@ export const CoverGate: React.FC<CoverGateProps> = ({
             }}
           />
 
-          {/* Main Invitation Envelope Card */}
-          <motion.div
-            initial={{opacity: 0, scale: 0.95, y: 24}}
-            animate={
-              isCeremonyOpening
-                ? {
-                    y: -24,
-                    scale: 1.015,
-                    transition: {duration: 0.6, ease: [0.22, 1, 0.36, 1]},
-                  }
-                : {opacity: 1, scale: 1, y: 0}
-            }
-            transition={{duration: 0.7, ease: 'easeOut'}}
-            className={`relative w-full max-w-[440px] rounded-2xl p-6 sm:p-8 text-center shadow-2xl my-auto z-10 paper-texture overflow-hidden ${
-              theme.isDark ? 'paper-texture-dark' : ''
-            }`}
-            style={{
-              backgroundColor: theme.cardBg,
-              backgroundImage: theme.watercolorBg,
-              border: `1.5px solid ${theme.accentGold}`,
-              boxShadow: `0 22px 55px -10px rgba(0,0,0,0.18), 0 0 0 1px ${theme.accentGold}40, inset 0 0 0 4px ${theme.cardBg}, inset 0 0 0 5px ${theme.accentGold}30`,
-            }}
+          {/* Main Invitation Envelope Card with 3D Tilt & Gold Foil Glare */}
+          <Tilt3DCard
+            disabled={isCeremonyOpening || isEditingGuest}
+            maxTilt={6}
+            foilColor={theme.accentGold}
+            glareBorderRadius="1rem"
+            className="w-full max-w-[440px] my-auto z-10"
           >
+            <div className="relative w-full">
+              {/* 3D Origami Triangular Top V-Flap (unfolds 175° upward on open) */}
+              <motion.div
+                initial={false}
+                animate={
+                  isCeremonyOpening
+                    ? {rotateX: 175, y: -6, opacity: 0.22}
+                    : {rotateX: 0, y: 0, opacity: 0.92}
+                }
+                transition={{duration: 0.56, delay: isCeremonyOpening ? 0.14 : 0, ease: [0.22, 1, 0.36, 1]}}
+                className="absolute -top-px left-0 right-0 h-20 sm:h-24 pointer-events-none z-20"
+                style={{
+                  transformOrigin: 'top center',
+                  perspective: 1100,
+                }}
+              >
+                <svg viewBox="0 0 440 96" preserveAspectRatio="none" className="w-full h-full drop-shadow-xs">
+                  <polygon
+                    points="2,0 438,0 220,86"
+                    fill={theme.cardBg}
+                    fillOpacity="0.48"
+                  />
+                  <polyline
+                    points="4,2 220,86 436,2"
+                    fill="none"
+                    stroke={theme.accentGold}
+                    strokeWidth="1.3"
+                    strokeOpacity="0.55"
+                  />
+                  <polyline
+                    points="18,2 220,76 422,2"
+                    fill="none"
+                    stroke={theme.accentGold}
+                    strokeWidth="0.7"
+                    strokeOpacity="0.3"
+                    strokeDasharray="3 3"
+                  />
+                </svg>
+              </motion.div>
+
+              <motion.div
+                initial={{opacity: 0, scale: 0.95, y: 24}}
+                animate={
+                  isCeremonyOpening
+                    ? {
+                        y: -36,
+                        scale: 1.02,
+                        transition: {duration: 0.62, delay: 0.28, ease: [0.22, 1, 0.36, 1]},
+                      }
+                    : {opacity: 1, scale: 1, y: 0}
+                }
+                transition={{duration: 0.65, ease: 'easeOut'}}
+                className={`relative w-full rounded-2xl p-6 sm:p-8 text-center shadow-2xl z-10 paper-texture overflow-hidden ${
+                  theme.isDark ? 'paper-texture-dark' : ''
+                }`}
+                style={{
+                  backgroundColor: theme.cardBg,
+                  backgroundImage: theme.watercolorBg,
+                  border: `1.5px solid ${theme.accentGold}`,
+                  boxShadow: `0 22px 55px -10px rgba(0,0,0,0.18), 0 0 0 1px ${theme.accentGold}40, inset 0 0 0 4px ${theme.cardBg}, inset 0 0 0 5px ${theme.accentGold}30`,
+                }}
+              >
+                {/* Origami Lower Envelope Pocket Crease Lines */}
+                <motion.div
+                  initial={false}
+                  animate={
+                    isCeremonyOpening
+                      ? {y: 14, opacity: 0.1}
+                      : {y: 0, opacity: 0.32}
+                  }
+                  transition={{duration: 0.55, ease: [0.22, 1, 0.36, 1]}}
+                  className="absolute inset-x-0 bottom-0 h-32 pointer-events-none z-0"
+                >
+                  <svg viewBox="0 0 440 128" preserveAspectRatio="none" className="w-full h-full">
+                    <line x1="0" y1="128" x2="175" y2="28" stroke={theme.accentGold} strokeWidth="0.9" />
+                    <line x1="440" y1="128" x2="265" y2="28" stroke={theme.accentGold} strokeWidth="0.9" />
+                    <line x1="0" y1="128" x2="440" y2="128" stroke={theme.accentGold} strokeWidth="1" />
+                  </svg>
+                </motion.div>
             {/* Top-Right Corner Botanical Motif Accent */}
             {theme.botanicalMotif && (
               <div className="absolute top-2 right-2 w-20 h-28 pointer-events-none opacity-80 select-none z-0 rotate-12 overflow-hidden">
@@ -394,7 +460,7 @@ export const CoverGate: React.FC<CoverGateProps> = ({
 
                 {/* Ambient pulse effect behind wax seal */}
                 <div
-                  className={`absolute inset-0 rounded-full blur-md transition-all ${
+                  className={`absolute inset-0 rounded-full blur-md transition-opacity ${
                     isCeremonyOpening ? 'scale-150 opacity-100' : 'animate-pulse opacity-60'
                   }`}
                   style={{backgroundColor: isCeremonyOpening ? theme.accentGold : `${theme.waxPrimary}80`}}
@@ -447,55 +513,127 @@ export const CoverGate: React.FC<CoverGateProps> = ({
                   </div>
                 )}
 
-                {/* Wax Seal Body with Flash Feedback */}
-                <motion.div
-                  animate={
-                    isCeremonyOpening
-                      ? {
-                          scale: [1, 1.15, 0.95],
-                          rotate: [0, -5, 5, 0],
-                        }
-                      : {}
-                  }
-                  transition={{duration: 0.5}}
-                  className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center transition-transform duration-300"
-                  style={{
-                    backgroundColor: theme.waxPrimary,
-                    background: `radial-gradient(circle at 35% 30%, ${theme.waxSecondary} 0%, ${theme.waxPrimary} 70%, #200407 100%)`,
-                    boxShadow: `0 14px 28px -4px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.35), inset 0 -3px 8px rgba(0,0,0,0.6)`,
-                    border: `1.5px solid ${theme.accentGold}60`,
-                  }}
-                >
-                  {/* Outer indented rim */}
-                  <div
-                    className="w-[84%] h-[84%] rounded-full flex flex-col items-center justify-center text-center p-2"
-                    style={{
-                      border: `1.5px dashed ${theme.accentGold}80`,
-                      boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(255,255,255,0.2)',
-                    }}
-                  >
-                    <span
-                      className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] drop-shadow-sm select-none"
+                {/* Wax Seal Body: Intact -> Splits into Left & Right Halves on Click */}
+                <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                  {!isCeremonyOpening ? (
+                    <div
+                      className="relative w-full h-full rounded-full flex items-center justify-center transition-transform duration-300"
                       style={{
-                        textShadow: '0 1px 2px rgba(0,0,0,0.7), 0 -1px 0 rgba(255,255,255,0.2)',
+                        backgroundColor: theme.waxPrimary,
+                        background: `radial-gradient(circle at 35% 30%, ${theme.waxSecondary} 0%, ${theme.waxPrimary} 70%, #200407 100%)`,
+                        boxShadow: `0 14px 28px -4px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.35), inset 0 -3px 8px rgba(0,0,0,0.6)`,
+                        border: `1.5px solid ${theme.accentGold}60`,
                       }}
                     >
-                      {config.couple.waxSeal?.textTop ||
-                        config.couple.monogramFull?.split(' ')[0] ||
-                        'T&H'}
-                    </span>
-                    <span
-                      className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none"
-                      style={{
-                        textShadow: '0 1px 2px rgba(0,0,0,0.7)',
-                      }}
-                    >
-                      {config.couple.waxSeal?.textBottom ||
-                        config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
-                        'FOREVER'}
-                    </span>
-                  </div>
-                </motion.div>
+                      <div
+                        className="w-[84%] h-[84%] rounded-full flex flex-col items-center justify-center text-center p-2"
+                        style={{
+                          border: `1.5px dashed ${theme.accentGold}80`,
+                          boxShadow: 'inset 0 2px 6px rgba(0,0,0,0.5), 0 1px 2px rgba(255,255,255,0.2)',
+                        }}
+                      >
+                        <span
+                          className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] drop-shadow-sm select-none"
+                          style={{
+                            textShadow: '0 1px 2px rgba(0,0,0,0.7), 0 -1px 0 rgba(255,255,255,0.2)',
+                          }}
+                        >
+                          {config.couple.waxSeal?.textTop ||
+                            config.couple.monogramFull?.split(' ')[0] ||
+                            'T&H'}
+                        </span>
+                        <span
+                          className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none"
+                          style={{
+                            textShadow: '0 1px 2px rgba(0,0,0,0.7)',
+                          }}
+                        >
+                          {config.couple.waxSeal?.textBottom ||
+                            config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
+                            'FOREVER'}
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {/* Golden Crack Flash Line */}
+                      <motion.div
+                        initial={{scaleY: 0, opacity: 1}}
+                        animate={{scaleY: 1.25, opacity: [1, 1, 0]}}
+                        transition={{duration: 0.42, ease: 'easeOut'}}
+                        className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] rounded-full z-30 pointer-events-none"
+                        style={{
+                          backgroundColor: '#FFF5D6',
+                          boxShadow: `0 0 12px ${theme.accentGold}`,
+                        }}
+                      />
+
+                      {/* Left Split Half */}
+                      <motion.div
+                        initial={{x: 0, y: 0, rotate: 0, opacity: 1}}
+                        animate={{x: -42, y: 8, rotate: -22, opacity: 0}}
+                        transition={{duration: 0.48, ease: [0.22, 1, 0.36, 1]}}
+                        className="absolute inset-0 rounded-full flex items-center justify-center pointer-events-none"
+                        style={{
+                          clipPath: 'polygon(0% 0%, 53% 0%, 46% 26%, 55% 52%, 45% 76%, 52% 100%, 0% 100%)',
+                          backgroundColor: theme.waxPrimary,
+                          background: `radial-gradient(circle at 35% 30%, ${theme.waxSecondary} 0%, ${theme.waxPrimary} 70%, #200407 100%)`,
+                          border: `1.5px solid ${theme.accentGold}60`,
+                        }}
+                      >
+                        <div
+                          className="w-[84%] h-[84%] rounded-full flex flex-col items-center justify-center text-center p-2"
+                          style={{
+                            border: `1.5px dashed ${theme.accentGold}80`,
+                          }}
+                        >
+                          <span className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] select-none">
+                            {config.couple.waxSeal?.textTop ||
+                              config.couple.monogramFull?.split(' ')[0] ||
+                              'T&H'}
+                          </span>
+                          <span className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none">
+                            {config.couple.waxSeal?.textBottom ||
+                              config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
+                              'FOREVER'}
+                          </span>
+                        </div>
+                      </motion.div>
+
+                      {/* Right Split Half */}
+                      <motion.div
+                        initial={{x: 0, y: 0, rotate: 0, opacity: 1}}
+                        animate={{x: 42, y: 8, rotate: 22, opacity: 0}}
+                        transition={{duration: 0.48, ease: [0.22, 1, 0.36, 1]}}
+                        className="absolute inset-0 rounded-full flex items-center justify-center pointer-events-none"
+                        style={{
+                          clipPath: 'polygon(53% 0%, 100% 0%, 100% 100%, 52% 100%, 45% 76%, 55% 52%, 46% 26%)',
+                          backgroundColor: theme.waxPrimary,
+                          background: `radial-gradient(circle at 35% 30%, ${theme.waxSecondary} 0%, ${theme.waxPrimary} 70%, #200407 100%)`,
+                          border: `1.5px solid ${theme.accentGold}60`,
+                        }}
+                      >
+                        <div
+                          className="w-[84%] h-[84%] rounded-full flex flex-col items-center justify-center text-center p-2"
+                          style={{
+                            border: `1.5px dashed ${theme.accentGold}80`,
+                          }}
+                        >
+                          <span className="font-serif text-base sm:text-lg font-bold tracking-widest text-[#E5C07B] select-none">
+                            {config.couple.waxSeal?.textTop ||
+                              config.couple.monogramFull?.split(' ')[0] ||
+                              'T&H'}
+                          </span>
+                          <span className="font-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] uppercase text-[#E5C07B] opacity-90 mt-0.5 select-none">
+                            {config.couple.waxSeal?.textBottom ||
+                              config.couple.monogramFull?.split(' ').slice(1).join(' ') ||
+                              'FOREVER'}
+                          </span>
+                        </div>
+                      </motion.div>
+                    </>
+                  )}
+                </div>
               </button>
             </div>
 
@@ -608,7 +746,9 @@ export const CoverGate: React.FC<CoverGateProps> = ({
               <span>Chạm con dấu sáp để mở thiệp cùng khúc nhạc tình</span>
               <Music className="w-3 h-3 text-[#D4AF37]" />
             </p>
-          </motion.div>
+              </motion.div>
+            </div>
+          </Tilt3DCard>
         </motion.div>
       )}
     </AnimatePresence>
