@@ -44,6 +44,7 @@ export interface GalleryPhoto {
   aspect: 'portrait' | 'landscape' | 'square' | 'arch';
   caption?: string;
   quote?: string;
+  objectPosition?: string;
 }
 
 export interface WeddingConfig {
@@ -64,6 +65,7 @@ export interface WeddingConfig {
       };
       quote: string;
       avatar: string;
+      avatarPosition?: string;
     };
     bride: {
       name: string;
@@ -76,6 +78,7 @@ export interface WeddingConfig {
       };
       quote: string;
       avatar: string;
+      avatarPosition?: string;
     };
     monogram: string;
     monogramFull: string;
@@ -93,7 +96,9 @@ export interface WeddingConfig {
     preface?: string; // Lời ngỏ mở đầu trong phần Giới thiệu hai bên gia đình
     invitationSubtext?: string; // Câu văn kính mời trên thiệp bì thư
     heroImage: string;
+    heroImagePosition?: string;
     thanksImage: string;
+    thanksImagePosition?: string;
   };
   audio: {
     title: string;
@@ -121,10 +126,10 @@ export interface WeddingConfig {
  */
 export const WEDDING_DATE_CONFIG = {
   day: 1,           // Ngày dương lịch (ví dụ: 1)
-  month: 12,        // Tháng dương lịch (ví dụ: 12)
-  year: 2026,       // Năm dương lịch (ví dụ: 2026)
-  time: '18:00',    // Giờ bắt đầu tiệc (ví dụ: '18:00')
-  lunarDate: 'Nhằm ngày 23 tháng 10 năm Bính Ngọ', // Ngày âm lịch
+  month: 1,         // Tháng dương lịch (ví dụ: 1)
+  year: 2027,       // Năm dương lịch (ví dụ: 2027)
+  time: '09:00',    // Giờ bắt đầu làm lễ (ví dụ: '09:00')
+  lunarDate: 'Nhằm ngày 24 tháng 11 năm Bính Ngọ', // Ngày âm lịch
 };
 
 const _d = String(WEDDING_DATE_CONFIG.day).padStart(2, '0');
@@ -139,7 +144,7 @@ const _weddingSolarCompact = `${_d}.${_m}.${_y}`;     // VD: '01.12.2026'
 const _coverDateFormatted = `${_d} ♦ ${_m} ♦ ${_y}`;   // VD: '01 ♦ 12 ♦ 2026'
 
 export const weddingConfig: WeddingConfig = {
-  theme: 'minimal', // Botanical Sage · Tối Giản Hiện Đại (Xanh Sage & Trắng Ngà)
+  theme: 'traditional', // Botanical Sage · Tối Giản Hiện Đại (Xanh Sage & Trắng Ngà)
   meta: {
     title: '💍 Thiệp Cưới · Trung Thuộc & Hồng Thịnh',
     description: 'Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của Trung Thuộc & Hồng Thịnh.',
@@ -149,13 +154,14 @@ export const weddingConfig: WeddingConfig = {
       name: 'Trung Thuộc',
       fullName: 'Nguyễn Trung Thuộc',
       roleTitle: 'GROOM · CHÚ RỂ',
-      familyOrder: 'Trưởng nam',
+      familyOrder: 'Út nam',
       parents: {
-        father: 'Nguyễn Văn A',
-        mother: 'Lê Thị B',
+        father: 'Nguyễn Trung Bỉnh',
+        mother: 'Quách Thị Út',
       },
       quote: 'Chúng ta tìm thấy nhau không phải để lấp đầy những khoảng trống mà là cùng nhau sẻ chia mọi khoảnh khắc diệu kỳ.',
-      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80',
+      avatar: '/images/wedding/groom.webp',
+      avatarPosition: '50% 25%',
     },
     bride: {
       name: 'Hồng Thịnh',
@@ -163,11 +169,12 @@ export const weddingConfig: WeddingConfig = {
       roleTitle: 'BRIDE · CÔ DÂU',
       familyOrder: 'Trưởng nữ',
       parents: {
-        father: 'Hoàng Văn C',
-        mother: 'Phạm Thị D',
+        father: 'Hoàng Nam',
+        mother: 'Nguyễn Hồng Kết',
       },
       quote: 'Có anh bên cạnh, mỗi hành trình đều trở nên ấm áp và bình yên hơn bao giờ hết.',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+      avatar: '/images/wedding/bride.webp',
+      avatarPosition: '50% 22%',
     },
     monogram: 'T & T',
     monogramFull: 'T&T FOREVER',
@@ -186,8 +193,10 @@ export const weddingConfig: WeddingConfig = {
     ceremonyType: 'LỄ THÀNH HÔN',
     preface: 'Trân trọng kính mời quý khách tới tham dự ngày vui của hai gia đình chúng tôi. Tình yêu bắt đầu từ một ánh nhìn đầu tiên, lớn lên qua từng ngày sẻ chia, đơm hoa và kết trái trong lời thề nguyền bền chặt.',
     invitationSubtext: 'Tới dự hôn lễ và chung vui cùng đôi uyên ương trong ngày hạnh phúc viên mãn',
-    heroImage: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
-    thanksImage: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80',
+    heroImage: '/images/wedding/wedding-05.webp',
+    heroImagePosition: '50% 25%',
+    thanksImage: '/images/wedding/wedding-12.webp',
+    thanksImagePosition: '50% 20%',
   },
   audio: {
     title: 'Until I Found You (Acoustic Piano)',
@@ -195,26 +204,26 @@ export const weddingConfig: WeddingConfig = {
     src: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3',
   },
   events: [
-    // {
-    //   id: 'vu-quy',
-    //   type: 'NHÀ GÁI',
-    //   name: 'Lễ Vu Quy',
-    //   time: '09:00',
-    //   solarDate: '24.10.2025',
-    //   lunarDate: 'Nhằm ngày 04/09 năm Ất Tỵ',
-    //   venue: 'Tư Gia Nhà Gái',
-    //   address: 'Số 12 Phường Đầm Trĩ, Tây Hồ, Hà Nội',
-    //   mapEmbedUrl: 'https://maps.google.com/maps?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i&t=&z=15&ie=UTF8&iwloc=&output=embed',
-    //   googleMapsUrl: 'https://maps.google.com/?q=T%C3%A2y+H%E1%BB%93,+H%C3%A0+N%E1%BB%99i',
-    //   calendarTitle: 'Lễ Vu Quy - Trung Thuộc & Hồng Thịnh',
-    //   dressCode: 'Trang phục lịch sự: Trắng, Kem, Pastel',
-    //   iconType: 'vu-quy',
-    // },
+    {
+      id: 'thanh-hon',
+      type: 'NHÀ TRAI',
+      name: 'Lễ Thành Hôn',
+      time: _t,
+      solarDate: _weddingSolarCompact,
+      lunarDate: WEDDING_DATE_CONFIG.lunarDate,
+      venue: 'Tư Gia Nhà Trai',
+      address: 'Xã Tân Hưng, Tỉnh Cà Mau',
+      mapEmbedUrl: 'https://maps.google.com/maps?q=8.96994,105.089221&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      googleMapsUrl: "https://www.google.com/maps/place/8%C2%B058'11.8%22N+105%C2%B005'21.2%22E/@8.96994,105.089221,17z/data=!3m1!4b1!4m4!3m3!8m2!3d8.96994!4d105.089221?entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
+      calendarTitle: 'Lễ Thành Hôn - Trung Thuộc & Hồng Thịnh',
+      dressCode: 'Áo Dài / Trang phục lịch sự',
+      iconType: 'thanh-hon',
+    },
     {
       id: 'tiec-cuoi',
       type: 'TIỆC CƯỚI',
       name: 'Tiệc Cưới',
-      time: _t,
+      time: '17:00',
       solarDate: _weddingSolarCompact,
       lunarDate: WEDDING_DATE_CONFIG.lunarDate,
       venue: 'Tư Gia Nhà Trai',
@@ -230,10 +239,10 @@ export const weddingConfig: WeddingConfig = {
     {
       id: 'first-meet',
       time: 'THÁNG 04, 2020',
-      title: 'Lần đầu gặp gỡ ngẫu nhiên',
+      title: 'Lần đầu gặp gỡ ngày chuyển trọ',
       subtitle: 'The First Spark',
-      description: 'Tại quán cà phê nhỏ ven hồ Tây trong một chiều mưa Hà Nội, một cuốn sách vô tình đánh rơi đã mở ra cả một câu chuyện trò không dứt giữa hai người xa lạ.',
-      image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
+      description: 'Giữa những ngày sinh viên tất bật chuyển phòng trọ, một lần chạm mặt tình cờ cùng lời hỏi han và bàn tay nhiệt tình phụ bê đồ đạc đã mở ra cả một câu chuyện dài giữa hai người xa lạ.',
+      image: '/images/chibi/chibi-01-moving-dorm.png',
       imageShape: 'rectangle',
     },
     {
@@ -242,7 +251,7 @@ export const weddingConfig: WeddingConfig = {
       title: 'Lời tỏ tình dưới tán thông',
       subtitle: 'The Confession',
       description: 'Chuyến đi Đà Lạt đầu tiên trong sớm mai sương mờ. Lời tỏ tình mộc mạc được trao đi giữa muôn vàn tiếng thông reo bạt ngàn của cao nguyên.',
-      image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
+      image: '/images/chibi/chibi-02-pine-forest.png',
       imageShape: 'rectangle',
     },
     {
@@ -251,61 +260,67 @@ export const weddingConfig: WeddingConfig = {
       title: "Khoảnh khắc 'Em đồng ý'",
       subtitle: 'The Proposal',
       description: 'Bên bờ biển Phú Quốc lúc hoàng hôn buông nhuộm hồng chân mây, chiếc nhẫn được trao trong niềm xúc động vỡ oà của cả hai trái tim.',
-      image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80',
+      image: '/images/chibi/chibi-03-beach-proposal.png',
       imageShape: 'arch',
     },
     {
       id: 'forever-home',
-      time: 'THÁNG 10, 2025',
+      time: 'THÁNG 01, 2027',
       title: 'Về Chung Một Mái Nhà',
       subtitle: 'Forever Begins',
       description: 'Khép lại những năm tháng hẹn hò ngọt ngào để cùng nhau viết tiếp một hành trình dài lâu, trọn vẹn và sắt son.',
-      image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+      image: '/images/chibi/chibi-06-graduation-day.png',
       imageShape: 'rounded',
     },
   ],
   gallery: [
     {
       id: 'gal-1',
-      url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85',
-      title: 'Hanoi Heritage · Autumn 2025',
+      url: '/images/wedding/wedding-01.webp',
+      title: 'Trung Thuộc & Hồng Thịnh · 2026',
       aspect: 'arch',
-      caption: 'Khoảnh khắc trao lời hẹn ước dưới mái vòm cổ kính Hà Nội.',
+      caption: 'Khoảnh khắc trao lời hẹn ước bên nhau trọn đời.',
+      objectPosition: '50% 22%',
     },
     {
       id: 'gal-2',
-      url: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80',
+      url: '/images/wedding/wedding-09.webp',
       title: 'Chiếc Nhẫn Hẹn Ước',
       aspect: 'square',
-      caption: 'Kỷ vật minh chứng cho lời hứa trọn đời bên nhau.',
+      caption: 'Kỷ vật minh chứng cho lời hứa trăm năm bên nhau.',
+      objectPosition: '50% 18%',
     },
     {
       id: 'gal-3',
-      url: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=80',
+      url: '/images/wedding/wedding-10.webp',
       title: 'Hoa Cưới Tinh Khôi',
       aspect: 'square',
       quote: 'Từng chi tiết nhỏ gắn kết một tình yêu vẹn tròn.',
+      objectPosition: '50% 18%',
     },
     {
       id: 'gal-4',
-      url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80',
+      url: '/images/wedding/wedding-03.webp',
       title: 'Nụ Cười Hạnh Phúc',
       aspect: 'portrait',
       caption: 'Nụ cười rạng ngời trong ngày trọng đại nhất đời mình.',
+      objectPosition: '50% 22%',
     },
     {
       id: 'gal-5',
-      url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
-      title: 'Bước Cùng Nhau',
+      url: '/images/wedding/wedding-08.webp',
+      title: 'Khoảnh Khắc Ngọt Ngào',
       aspect: 'portrait',
       caption: 'Nắm tay nhau đi qua ngàn giông bão, hướng về bình yên.',
+      objectPosition: '50% 22%',
     },
     {
       id: 'gal-6',
-      url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80',
-      title: 'Hoàng Hôn Tình Yêu',
+      url: '/images/wedding/wedding-07.webp',
+      title: 'Chung Nhịp Yêu Thương',
       aspect: 'landscape',
-      caption: 'Nguyện cùng người ngắm vạn ánh tà dương.',
+      caption: 'Nguyện cùng người viết tiếp hành trình hạnh phúc viên mãn.',
+      objectPosition: '50% 26%',
     },
   ],
   initialGuestbook: [
@@ -341,7 +356,7 @@ export const weddingConfig: WeddingConfig = {
     },
   ],
   rsvpConfig: {
-    deadline: '2027-11-20',
+    deadline: '2026-12-25',
     googleSheetScriptUrl: 'https://script.google.com/macros/s/AKfycbwFFUfgAhiS9aLj2qTza3Dbs2EKrEvolH-vyO8bnd1PeVfjtN-oLwYSJ5rc25ItG-7b/exec',
     defaultGuestName: 'Quý khách và Gia đình',
   },

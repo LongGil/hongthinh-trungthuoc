@@ -1,6 +1,7 @@
 'use client';
 
 import React, {useState, useEffect, useMemo, useRef, useCallback} from 'react';
+import {createPortal} from 'react-dom';
 import Image from 'next/image';
 import {motion, AnimatePresence} from 'motion/react';
 import {X, ChevronLeft, ChevronRight, Heart} from 'lucide-react';
@@ -366,6 +367,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
               fill
               sizes="(max-width: 500px) 100vw, 500px"
               className="object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+              style={{objectPosition: photos[0].objectPosition || 'center 20%'}}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none" />
 
@@ -400,6 +402,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                 fill
                 sizes="(max-width: 500px) 50vw, 250px"
                 className="object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                style={{objectPosition: photos[1].objectPosition || 'center 20%'}}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors pointer-events-none" />
 
@@ -428,6 +431,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                 fill
                 sizes="(max-width: 500px) 50vw, 250px"
                 className="object-cover opacity-85 group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                style={{objectPosition: photos[2].objectPosition || 'center 20%'}}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
               <div className="relative z-10 text-white space-y-1 pointer-events-none">
@@ -460,9 +464,11 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                 alt={photos[3].title}
                 fill
                 sizes="(max-width: 500px) 50vw, 250px"
-                className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                className="object-cover saturate-[1.05] brightness-[1.02] group-hover:saturate-[1.15] group-hover:brightness-105 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                style={{objectPosition: photos[3].objectPosition || 'center 20%'}}
               />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#C5A059]/20 via-transparent to-white/15 opacity-70 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div className="absolute inset-0 animate-shimmer opacity-20 pointer-events-none" />
 
               {renderLikeBadge(photos[3].id, 'bottom-2 right-2')}
               {renderHeartEffects(photos[3].id)}
@@ -486,6 +492,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                 fill
                 sizes="(max-width: 500px) 50vw, 250px"
                 className="object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                style={{objectPosition: photos[4].objectPosition || 'center 20%'}}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors pointer-events-none" />
 
@@ -512,6 +519,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
               fill
               sizes="(max-width: 500px) 100vw, 500px"
               className="object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+              style={{objectPosition: photos[5].objectPosition || 'center 25%'}}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-3 left-4 right-4 text-white pointer-events-none">
@@ -545,6 +553,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                     fill
                     sizes="(max-width: 500px) 50vw, 250px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                    style={{objectPosition: photo.objectPosition || 'center 20%'}}
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors pointer-events-none" />
 
@@ -558,112 +567,116 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
       </div>
 
       {/* Lightbox Modal with Mobile Swipe Touch Support & Double Tap to Like */}
-      <AnimatePresence>
-        {selectedIdx !== null && currentPhoto && (
-          <motion.div
-            initial={{opacity: 0}}
-            animate={{opacity: 1}}
-            exit={{opacity: 0}}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 select-none"
-          >
-            {/* Top Bar with Counter, Heart Button & Close */}
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white/90 z-20">
-              <div className="flex items-center gap-3">
-                <span className="font-sans text-xs tracking-widest uppercase">
-                  {selectedIdx + 1} / {photos.length}
-                </span>
-
-                {/* Heart Button in Lightbox */}
-                <motion.button
-                  whileHover={{scale: 1.05}}
-                  whileTap={{scale: 0.92}}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    triggerLike(currentPhoto.id);
-                  }}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs border border-white/20 transition-all cursor-pointer"
-                  title="Thả tim trao yêu thương"
-                >
-                  <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500" />
-                  <span>{getPhotoLikes(currentPhoto.id)}</span>
-                </motion.button>
-              </div>
-
-              <motion.button
-                whileHover={{scale: 1.1}}
-                whileTap={{scale: 0.9}}
-                onClick={() => setSelectedIdx(null)}
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
-                title="Đóng (ESC)"
-              >
-                <X className="w-5 h-5 text-white" />
-              </motion.button>
-            </div>
-
-            {/* Left Nav */}
-            <motion.button
-              whileHover={{scale: 1.1}}
-              whileTap={{scale: 0.9}}
-              onClick={handlePrev}
-              className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white z-20 backdrop-blur-sm transition-all cursor-pointer"
-              title="Ảnh trước"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </motion.button>
-
-            {/* Main Lightbox Image with Double Tap & Double Click support */}
-            <div
-              className="relative w-full max-w-2xl max-h-[78vh] h-[78vh] flex items-center justify-center cursor-pointer select-none touch-manipulation overflow-hidden"
-              onDoubleClick={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                triggerLike(currentPhoto.id, e.clientX - rect.left, e.clientY - rect.top);
-              }}
-            >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedIdx !== null && currentPhoto && (
               <motion.div
-                key={selectedIdx}
-                initial={{opacity: 0, scale: 0.95}}
-                animate={{opacity: 1, scale: 1}}
-                exit={{opacity: 0, scale: 0.95}}
-                transition={{duration: 0.3}}
-                className="relative w-full h-full"
+                initial={{opacity: 0}}
+                animate={{opacity: 1}}
+                exit={{opacity: 0}}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 select-none"
               >
-                <Image
-                  src={currentPhoto.url}
-                  alt={currentPhoto.title}
-                  fill
-                  priority
-                  className="object-contain pointer-events-none"
-                  sizes="(max-width: 768px) 100vw, 800px"
-                />
+                {/* Top Bar with Counter, Heart Button & Close */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white/90 z-20">
+                  <div className="flex items-center gap-3">
+                    <span className="font-sans text-xs tracking-widest uppercase">
+                      {selectedIdx + 1} / {photos.length}
+                    </span>
+
+                    {/* Heart Button in Lightbox */}
+                    <motion.button
+                      whileHover={{scale: 1.05}}
+                      whileTap={{scale: 0.92}}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        triggerLike(currentPhoto.id);
+                      }}
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs border border-white/20 transition-all cursor-pointer"
+                      title="Thả tim trao yêu thương"
+                    >
+                      <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500" />
+                      <span>{getPhotoLikes(currentPhoto.id)}</span>
+                    </motion.button>
+                  </div>
+
+                  <motion.button
+                    whileHover={{scale: 1.1}}
+                    whileTap={{scale: 0.9}}
+                    onClick={() => setSelectedIdx(null)}
+                    className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
+                    title="Đóng (ESC)"
+                  >
+                    <X className="w-5 h-5 text-white" />
+                  </motion.button>
+                </div>
+
+                {/* Left Nav */}
+                <motion.button
+                  whileHover={{scale: 1.1}}
+                  whileTap={{scale: 0.9}}
+                  onClick={handlePrev}
+                  className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white z-20 backdrop-blur-sm transition-all cursor-pointer"
+                  title="Ảnh trước"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </motion.button>
+
+                {/* Main Lightbox Image with Double Tap & Double Click support */}
+                <div
+                  className="relative w-full max-w-2xl max-h-[78vh] h-[78vh] flex items-center justify-center cursor-pointer select-none touch-manipulation overflow-hidden"
+                  onDoubleClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    triggerLike(currentPhoto.id, e.clientX - rect.left, e.clientY - rect.top);
+                  }}
+                >
+                  <motion.div
+                    key={selectedIdx}
+                    initial={{opacity: 0, scale: 0.95}}
+                    animate={{opacity: 1, scale: 1}}
+                    exit={{opacity: 0, scale: 0.95}}
+                    transition={{duration: 0.3}}
+                    className="relative w-full h-full"
+                  >
+                    <Image
+                      src={currentPhoto.url}
+                      alt={currentPhoto.title}
+                      fill
+                      priority
+                      className="object-contain pointer-events-none"
+                      sizes="(max-width: 768px) 100vw, 800px"
+                    />
+                  </motion.div>
+
+                  {/* Heart Effects in Lightbox */}
+                  {renderHeartEffects(currentPhoto.id)}
+                </div>
+
+                {/* Right Nav */}
+                <motion.button
+                  whileHover={{scale: 1.1}}
+                  whileTap={{scale: 0.9}}
+                  onClick={handleNext}
+                  className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white z-20 backdrop-blur-sm transition-all cursor-pointer"
+                  title="Ảnh tiếp theo"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </motion.button>
+
+                {/* Bottom Caption */}
+                <div className="absolute bottom-6 left-6 right-6 text-center text-white/90 z-20 space-y-1 pointer-events-none">
+                  <h4 className="font-serif text-base sm:text-lg font-normal">{currentPhoto.title}</h4>
+                  {currentPhoto.caption && (
+                    <p className="font-sans text-xs text-white/75 font-light">{currentPhoto.caption}</p>
+                  )}
+                </div>
               </motion.div>
-
-              {/* Heart Effects in Lightbox */}
-              {renderHeartEffects(currentPhoto.id)}
-            </div>
-
-            {/* Right Nav */}
-            <motion.button
-              whileHover={{scale: 1.1}}
-              whileTap={{scale: 0.9}}
-              onClick={handleNext}
-              className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white z-20 backdrop-blur-sm transition-all cursor-pointer"
-              title="Ảnh tiếp theo"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </motion.button>
-
-            {/* Bottom Caption */}
-            <div className="absolute bottom-6 left-6 right-6 text-center text-white/90 z-20 space-y-1 pointer-events-none">
-              <h4 className="font-serif text-base sm:text-lg font-normal">{currentPhoto.title}</h4>
-              {currentPhoto.caption && (
-                <p className="font-sans text-xs text-white/75 font-light">{currentPhoto.caption}</p>
-              )}
-            </div>
-          </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 });

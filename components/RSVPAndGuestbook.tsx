@@ -643,6 +643,7 @@ export const RSVPAndGuestbook: React.FC<RSVPAndGuestbookProps> = React.memo(({
               fill
               sizes="100px"
               className="object-cover"
+              style={{ objectPosition: config.couple.thanksImagePosition || 'center 20%' }}
             />
           </div>
         </div>
