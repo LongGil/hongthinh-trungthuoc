@@ -127,11 +127,11 @@ export interface WeddingConfig {
  * sẽ TỰ ĐỘNG ĐỒNG BỘ 100%, không bao giờ phải sửa nhiều nơi!
  */
 export const WEDDING_DATE_CONFIG = {
-  day: 1,           // Ngày dương lịch (ví dụ: 1)
-  month: 1,         // Tháng dương lịch (ví dụ: 1)
-  year: 2027,       // Năm dương lịch (ví dụ: 2027)
-  time: '07:00',    // Giờ bắt đầu làm lễ (ví dụ: '09:00')
-  lunarDate: 'Nhằm ngày 24 tháng 11 năm Bính Ngọ', // Ngày âm lịch
+  day: 31,          // Ngày dương lịch (ví dụ: 1)
+  month: 12,        // Tháng dương lịch (ví dụ: 1)
+  year: 2026,       // Năm dương lịch (ví dụ: 2027)
+  time: '17:00',    // Giờ bắt đầu làm lễ (ví dụ: '09:00')
+  lunarDate: 'Nhằm ngày 23 tháng 11 năm Bính Ngọ', // Ngày âm lịch
 };
 
 const _d = String(WEDDING_DATE_CONFIG.day).padStart(2, '0');
@@ -148,8 +148,8 @@ const _coverDateFormatted = `${_d} ♦ ${_m} ♦ ${_y}`;   // VD: '01 ♦ 12 ♦
 export const weddingConfig: WeddingConfig = {
   theme: 'traditional', // Botanical Sage · Tối Giản Hiện Đại (Xanh Sage & Trắng Ngà)
   meta: {
-    title: '💍 Thiệp Cưới · Trung Thuộc & Hồng Thịnh',
-    description: 'Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của Trung Thuộc & Hồng Thịnh.',
+    title: '💍 Thiệp Cưới · Hồng Thịnh & Trung Thuộc',
+    description: 'Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của Hồng Thịnh & Trung Thuộc.',
   },
   couple: {
     groom: {
@@ -192,7 +192,7 @@ export const weddingConfig: WeddingConfig = {
     weddingDateLunar: WEDDING_DATE_CONFIG.lunarDate,
     weddingDateTimestamp: _weddingTimestamp,
     locationShort: 'Cà Mau · Việt Nam',
-    ceremonyType: 'LỄ THÀNH HÔN',
+    ceremonyType: 'LỄ VU QUY',
     preface: 'Trân trọng kính mời quý khách tới tham dự ngày vui của hai gia đình chúng tôi. Tình yêu bắt đầu từ một ánh nhìn đầu tiên, lớn lên qua từng ngày sẻ chia, đơm hoa và kết trái trong lời thề nguyền bền chặt.',
     invitationSubtext: 'Tới dự hôn lễ và chung vui cùng đôi uyên ương trong ngày hạnh phúc viên mãn',
     heroImage: '/images/wedding/wedding-05.webp',
@@ -207,33 +207,18 @@ export const weddingConfig: WeddingConfig = {
   },
   events: [
     {
-      id: 'thanh-hon',
-      type: 'NHÀ TRAI',
-      name: 'Lễ Thành Hôn',
+      id: 'vu-quy',
+      type: 'NHÀ GÁI',
+      name: 'Tiệc Cưới Nhà Gái',
       time: _t,
       solarDate: _weddingSolarCompact,
       lunarDate: WEDDING_DATE_CONFIG.lunarDate,
-      venue: 'Tư Gia Nhà Trai',
-      address: 'Xã Tân Hưng, Tỉnh Cà Mau',
-      mapEmbedUrl: 'https://maps.google.com/maps?q=8.96994,105.089221&t=&z=16&ie=UTF8&iwloc=&output=embed',
-      googleMapsUrl: "https://www.google.com/maps/place/8%C2%B058'11.8%22N+105%C2%B005'21.2%22E/@8.96994,105.089221,17z/data=!3m1!4b1!4m4!3m3!8m2!3d8.96994!4d105.089221?entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
-      calendarTitle: 'Lễ Thành Hôn - Trung Thuộc & Hồng Thịnh',
+      venue: 'Tư Gia Nhà Gái',
+      address: 'Ấp Khai Hoang, xã Quách Phẩm, Tỉnh Cà Mau',
+      mapEmbedUrl: 'https://maps.google.com/maps?q=8.8926635,105.1179252&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      googleMapsUrl: 'https://maps.app.goo.gl/kUVWFA2WMR9DpEfX6?g_st=az',
+      calendarTitle: 'Tiệc Cưới Nhà Gái - Hồng Thịnh & Trung Thuộc',
       dressCode: 'Áo Dài / Trang phục lịch sự',
-      iconType: 'thanh-hon',
-    },
-    {
-      id: 'tiec-cuoi',
-      type: 'TIỆC CƯỚI',
-      name: 'Tiệc Cưới',
-      time: '15:00',
-      solarDate: _weddingSolarCompact,
-      lunarDate: WEDDING_DATE_CONFIG.lunarDate,
-      venue: 'Tư Gia Nhà Trai',
-      address: 'Xã Tân Hưng, Tỉnh Cà Mau',
-      mapEmbedUrl: 'https://maps.google.com/maps?q=8.96994,105.089221&t=&z=16&ie=UTF8&iwloc=&output=embed',
-      googleMapsUrl: "https://www.google.com/maps/place/8%C2%B058'11.8%22N+105%C2%B005'21.2%22E/@8.96994,105.089221,17z/data=!3m1!4b1!4m4!3m3!8m2!3d8.96994!4d105.089221?entry=ttu&g_ep=EgoyMDI2MTEwMS4wIKXMDSoASAFQAw%3D%3D",
-      calendarTitle: 'Tiệc Cưới - Trung Thuộc & Hồng Thịnh',
-      dressCode: 'Formal / Áo Dài / Trang phục lịch sự',
       iconType: 'tiec-cuoi',
     },
   ],
