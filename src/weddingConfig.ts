@@ -49,6 +49,16 @@ export interface GalleryPhoto {
   objectPosition?: string;
 }
 
+export interface WeddingGiftConfig {
+  title: string;
+  subtitle: string;
+  note?: string;
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  qrImage: string;
+}
+
 export interface WeddingConfig {
   theme: WeddingTheme;
   meta: {
@@ -120,6 +130,7 @@ export interface WeddingConfig {
     defaultGuestName: string;
     googleSheetScriptUrl?: string;
   };
+  giftBox?: WeddingGiftConfig;
 }
 
 /**
@@ -393,6 +404,15 @@ export const weddingConfig: WeddingConfig = {
     deadline: '2026-12-25',
     googleSheetScriptUrl: 'https://script.google.com/macros/s/AKfycbwFFUfgAhiS9aLj2qTza3Dbs2EKrEvolH-vyO8bnd1PeVfjtN-oLwYSJ5rc25ItG-7b/exec',
     defaultGuestName: 'Quý khách và Gia đình',
+  },
+  giftBox: {
+    title: 'Hộp Quà Mừng',
+    subtitle: 'Gửi trao yêu thương đến đôi uyên ương',
+    note: 'Sự hiện diện của quý khách là món quà quý giá nhất. Nếu có tấm lòng gửi gắm từ xa, gia đình xin trân trọng cảm ơn!',
+    bankName: 'Vietcombank',
+    accountName: 'HOANG HONG THINH',
+    accountNumber: '1020422954',
+    qrImage: '/images/wedding/gift-qr.jpg',
   },
 };
 

@@ -2,7 +2,7 @@
 
 import React, {useState, useEffect, useRef, useCallback, startTransition} from 'react';
 import dynamic from 'next/dynamic';
-import {Minimize2} from 'lucide-react';
+import {Gift, Minimize2} from 'lucide-react';
 import weddingConfig, {WeddingTheme} from '@/src/weddingConfig';
 import {THEMES, ThemeColors} from '@/lib/themes';
 import {CoverGate} from '@/components/CoverGate';
@@ -19,6 +19,7 @@ const MusicPlayer = dynamic(() => import('@/components/MusicPlayer'));
 const BottomNav = dynamic(() => import('@/components/BottomNav'));
 const QuickInviteModal = dynamic(() => import('@/components/QuickInviteModal'), {ssr: false});
 const ThemeSwitcher = dynamic(() => import('@/components/ThemeSwitcher'), {ssr: false});
+const GiftBoxModal = dynamic(() => import('@/components/GiftBoxModal'), {ssr: false});
 
 const emptySubscribe = () => () => {};
 
@@ -31,6 +32,7 @@ export default function Page() {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const [isThemeModalOpen, setIsThemeModalOpen] = useState<boolean>(false);
+  const [isGiftModalOpen, setIsGiftModalOpen] = useState<boolean>(false);
   const [isImmersiveMode, setIsImmersiveMode] = useState<boolean>(true);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -163,6 +165,8 @@ export default function Page() {
   const handleCloseShareModal = useCallback(() => setIsShareModalOpen(false), []);
   const handleOpenThemeModal = useCallback(() => setIsThemeModalOpen(true), []);
   const handleCloseThemeModal = useCallback(() => setIsThemeModalOpen(false), []);
+  const handleOpenGiftModal = useCallback(() => setIsGiftModalOpen(true), []);
+  const handleCloseGiftModal = useCallback(() => setIsGiftModalOpen(false), []);
   const handleToggleImmersive = useCallback(() => setIsImmersiveMode((prev) => !prev), []);
 
   const activeTheme: ThemeColors = THEMES[currentTheme] || THEMES.romantic;
@@ -257,6 +261,7 @@ export default function Page() {
           onOpenCover={handleCloseCover}
           onOpenShareModal={handleOpenShareModal}
           onOpenThemeModal={handleOpenThemeModal}
+          onOpenGiftModal={handleOpenGiftModal}
           isImmersive={isImmersiveMode}
           onToggleImmersive={handleToggleImmersive}
         />
@@ -283,24 +288,46 @@ export default function Page() {
         />
       )}
 
-      {/* Floating Corner Restore Button when Immersive Mode is active */}
+      {/* Floating Corner Actions when Immersive Mode is active */}
       {isOpenCover && isImmersiveMode && (
-        <button
-          type="button"
-          onClick={handleToggleImmersive}
-          title="Hiện thanh công cụ & điều hướng"
-          aria-label="Thoát chế độ toàn màn hình, hiện thanh điều hướng"
-          className="fixed bottom-4 right-3 sm:right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-lg border transition-transform hover:scale-105 active:scale-95 cursor-pointer"
-          style={{
-            backgroundColor: activeTheme.navBg.replace('0.92', '0.95'),
-            borderColor: `${activeTheme.accentGold}75`,
-            color: activeTheme.accentGold,
-            marginBottom: 'env(safe-area-inset-bottom, 0px)',
-            boxShadow: '0 6px 20px -4px rgba(0,0,0,0.28)',
-          }}
+        <div
+          className="fixed bottom-4 right-3 sm:right-4 z-40 flex items-center gap-2"
+          style={{marginBottom: 'env(safe-area-inset-bottom, 0px)'}}
         >
-          <Minimize2 className="w-4 h-4" />
-        </button>
+          {weddingConfig.giftBox && (
+            <button
+              type="button"
+              onClick={handleOpenGiftModal}
+              title="Hộp quà mừng cưới"
+              aria-label="Mở hộp quà mừng cưới"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-lg border transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+              style={{
+                backgroundColor: activeTheme.navBg.replace('0.92', '0.95'),
+                borderColor: `${activeTheme.accentGold}75`,
+                color: activeTheme.accentGold,
+                boxShadow: '0 6px 20px -4px rgba(0,0,0,0.28)',
+              }}
+            >
+              <Gift className="w-4 h-4" />
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={handleToggleImmersive}
+            title="Hiện thanh công cụ & điều hướng"
+            aria-label="Thoát chế độ toàn màn hình, hiện thanh điều hướng"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-lg border transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+            style={{
+              backgroundColor: activeTheme.navBg.replace('0.92', '0.95'),
+              borderColor: `${activeTheme.accentGold}75`,
+              color: activeTheme.accentGold,
+              boxShadow: '0 6px 20px -4px rgba(0,0,0,0.28)',
+            }}
+          >
+            <Minimize2 className="w-4 h-4" />
+          </button>
+        </div>
       )}
 
       {/* Quick Invite Link Generator Modal */}
@@ -319,6 +346,14 @@ export default function Page() {
         currentTheme={currentTheme}
         onSelectTheme={setCurrentTheme}
         activeThemeColors={activeTheme}
+      />
+
+      {/* Wedding Gift Box Modal */}
+      <GiftBoxModal
+        isOpen={isGiftModalOpen}
+        onClose={handleCloseGiftModal}
+        config={weddingConfig}
+        theme={activeTheme}
       />
     </div>
   );

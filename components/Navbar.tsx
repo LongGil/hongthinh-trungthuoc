@@ -4,7 +4,7 @@ import React from 'react';
 import {motion, useScroll} from 'motion/react';
 import {ThemeColors} from '@/lib/themes';
 import {WeddingConfig} from '@/src/weddingConfig';
-import {Mail, Palette, Share2, Maximize2} from 'lucide-react';
+import {Mail, Palette, Share2, Gift, Maximize2} from 'lucide-react';
 
 interface NavbarProps {
   config: WeddingConfig;
@@ -14,6 +14,7 @@ interface NavbarProps {
   onOpenCover: () => void;
   onOpenShareModal: () => void;
   onOpenThemeModal: () => void;
+  onOpenGiftModal?: () => void;
   isImmersive: boolean;
   onToggleImmersive: () => void;
 }
@@ -24,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenCover,
   onOpenShareModal,
   onOpenThemeModal,
+  onOpenGiftModal,
   isImmersive,
   onToggleImmersive,
 }) => {
@@ -112,6 +114,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Share2 className="w-4 h-4" />
           </motion.button>
+
+          {config.giftBox && onOpenGiftModal && (
+            <motion.button
+              whileHover={{scale: 1.08}}
+              whileTap={{scale: 0.92}}
+              onClick={onOpenGiftModal}
+              className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              style={{color: theme.accentGold}}
+              title="Hộp quà mừng cưới"
+              aria-label="Mở hộp quà mừng cưới"
+            >
+              <Gift className="w-4 h-4" />
+            </motion.button>
+          )}
 
           <motion.button
             whileHover={{scale: 1.08}}
