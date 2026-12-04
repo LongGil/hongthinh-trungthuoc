@@ -83,7 +83,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
       >
         <Tilt3DCard
           maxTilt={5}
-          innerClassName="px-3 py-5 sm:p-6 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
+          innerClassName="px-2.5 py-6 sm:px-5 sm:py-7 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
           style={{
             backgroundColor: theme.cardBg,
             border: `1px solid ${theme.cardBorder}`,
@@ -102,7 +102,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-2.5 items-start text-center relative z-10">
+        <div className="grid grid-cols-2 gap-x-3 sm:gap-x-5 gap-y-3 items-start text-center relative z-10">
           {/* Vertical gold divider with scroll draw */}
           <motion.div
             initial={{ scaleY: 0 }}
@@ -116,7 +116,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           {/* Row 1: Badges */}
           <div className="min-w-0">
             <span
-              className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full"
+              className="inline-block text-[12px] sm:text-[13px] font-sans font-bold tracking-[0.18em] uppercase px-3 py-1 rounded-full"
               style={{
                 backgroundColor: `${theme.accentGold}18`,
                 color: theme.accentGold,
@@ -127,7 +127,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           </div>
           <div className="min-w-0">
             <span
-              className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full"
+              className="inline-block text-[12px] sm:text-[13px] font-sans font-bold tracking-[0.18em] uppercase px-3 py-1 rounded-full"
               style={{
                 backgroundColor: `${theme.accentGold}18`,
                 color: theme.accentGold,
@@ -139,14 +139,14 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
           {/* Row 2: Parents */}
           <div
-            className="min-w-0 text-[length:clamp(10px,2.8vw,12px)] font-serif space-y-0.5 leading-snug"
+            className="min-w-0 text-[length:clamp(12px,3.35vw,15px)] font-serif space-y-1 leading-snug tracking-[-0.015em] sm:tracking-normal"
             style={{ color: theme.textSecondary }}
           >
             <p className="whitespace-nowrap">Ông: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.groom.parents.father}</span></p>
             <p className="whitespace-nowrap">Bà: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.groom.parents.mother}</span></p>
           </div>
           <div
-            className="min-w-0 text-[length:clamp(10px,2.8vw,12px)] font-serif space-y-0.5 leading-snug"
+            className="min-w-0 text-[length:clamp(12px,3.35vw,15px)] font-serif space-y-1 leading-snug tracking-[-0.015em] sm:tracking-normal"
             style={{ color: theme.textSecondary }}
           >
             <p className="whitespace-nowrap">Ông: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.bride.parents.father}</span></p>
@@ -155,18 +155,18 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
           {/* Row 3: Groom & Bride */}
           <div className="min-w-0 pt-1">
-            <span className="block text-[10px] uppercase font-sans tracking-widest opacity-75" style={{ color: theme.accentGold }}>
+            <span className="block text-[11px] sm:text-xs uppercase font-sans font-semibold tracking-[0.16em] opacity-85" style={{ color: theme.accentGold }}>
               {config.couple.groom.familyOrder}
             </span>
-            <p className="font-serif text-[length:clamp(11.5px,3.2vw,14px)] font-bold whitespace-nowrap" style={{ color: theme.textPrimary }}>
+            <p className="font-serif text-[length:clamp(14px,3.95vw,18px)] font-bold whitespace-nowrap tracking-[-0.01em] sm:tracking-normal mt-0.5" style={{ color: theme.textPrimary }}>
               {config.couple.groom.fullName}
             </p>
           </div>
           <div className="min-w-0 pt-1">
-            <span className="block text-[10px] uppercase font-sans tracking-widest opacity-75" style={{ color: theme.accentGold }}>
+            <span className="block text-[11px] sm:text-xs uppercase font-sans font-semibold tracking-[0.16em] opacity-85" style={{ color: theme.accentGold }}>
               {config.couple.bride.familyOrder}
             </span>
-            <p className="font-serif text-[length:clamp(11.5px,3.2vw,14px)] font-bold whitespace-nowrap" style={{ color: theme.textPrimary }}>
+            <p className="font-serif text-[length:clamp(14px,3.95vw,18px)] font-bold whitespace-nowrap tracking-[-0.01em] sm:tracking-normal mt-0.5" style={{ color: theme.textPrimary }}>
               {config.couple.bride.fullName}
             </p>
           </div>

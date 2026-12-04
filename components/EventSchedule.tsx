@@ -74,7 +74,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
         </h2>
 
         <p
-          className="font-sans text-xs sm:text-sm opacity-85 px-4"
+          className="font-sans text-sm sm:text-base opacity-85 px-4"
           style={{color: theme.textSecondary}}
         >
           Trân trọng đón tiếp quý khách tại các sự kiện trọng đại
@@ -123,7 +123,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span
-                      className="inline-block text-[10px] font-sans font-bold tracking-[0.2em] uppercase px-2 py-0.5 rounded-full"
+                      className="inline-block text-xs font-sans font-bold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full"
                       style={{
                         backgroundColor: `${theme.accentGold}18`,
                         color: theme.accentGold,
@@ -133,7 +133,7 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                     </span>
                   </div>
                   <h3
-                    className="font-serif text-2xl font-normal"
+                    className="font-serif text-[26px] sm:text-[28px] font-normal leading-snug"
                     style={{color: theme.textPrimary}}
                   >
                     {event.name}
@@ -160,29 +160,33 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
               </div>
 
               {/* Time & Venue Meta */}
-              <div className="mt-5 space-y-2.5 relative z-10">
-                <div className="flex items-center gap-2.5 text-xs font-serif" style={{color: theme.textPrimary}}>
-                  <Clock className="w-4 h-4 shrink-0" style={{color: theme.accentGold}} />
-                  <span className="font-bold text-sm tracking-wide">
-                    {event.time} · {event.solarDate}
-                  </span>
-                  <span className="text-[11px] opacity-75 font-sans">({event.lunarDate})</span>
+              <div className="mt-5 space-y-3 relative z-10">
+                <div className="flex items-start gap-3" style={{color: theme.textPrimary}}>
+                  <Clock className="w-5 h-5 shrink-0 mt-0.5" style={{color: theme.accentGold}} />
+                  <div className="space-y-0.5">
+                    <p className="font-serif font-bold text-base sm:text-lg tracking-wide whitespace-nowrap">
+                      {event.time} · {event.solarDate}
+                    </p>
+                    <p className="text-sm opacity-80 font-sans">
+                      ({event.lunarDate})
+                    </p>
+                  </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 text-xs font-sans" style={{color: theme.textSecondary}}>
-                  <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{color: theme.accentGold}} />
+                <div className="flex items-start gap-3 font-sans" style={{color: theme.textSecondary}}>
+                  <MapPin className="w-5 h-5 shrink-0 mt-0.5" style={{color: theme.accentGold}} />
                   <div className="space-y-0.5">
-                    <p className="font-serif font-semibold text-xs" style={{color: theme.textPrimary}}>
+                    <p className="font-serif font-semibold text-base" style={{color: theme.textPrimary}}>
                       {event.venue}
                     </p>
-                    <p className="text-[11px] opacity-85 leading-relaxed">
+                    <p className="text-sm opacity-85 leading-relaxed">
                       {event.address}
                     </p>
                   </div>
                 </div>
 
                 {event.dressCode && (
-                  <div className="pt-1 text-[11px] font-sans italic opacity-75" style={{color: theme.textSecondary}}>
+                  <div className="pt-1 text-xs sm:text-sm font-sans italic opacity-75" style={{color: theme.textSecondary}}>
                     Dresscode: {event.dressCode}
                   </div>
                 )}
@@ -196,14 +200,14 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                   href={event.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                  className="py-3 px-3 rounded-xl text-[13px] sm:text-sm font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                   style={{
                     backgroundColor: isParty ? theme.buttonBg : `${theme.accentGold}20`,
                     color: isParty ? theme.buttonText : theme.textPrimary,
                     border: `1px solid ${theme.accentGold}60`,
                   }}
                 >
-                  <Navigation className="w-3.5 h-3.5" />
+                  <Navigation className="w-4 h-4" />
                   <span>Chỉ Đường</span>
                 </motion.a>
 
@@ -211,14 +215,14 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                   whileHover={{scale: 1.03}}
                   whileTap={{scale: 0.96}}
                   onClick={() => setActiveMapEvent(event)}
-                  className="py-2.5 px-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="py-3 px-3 rounded-xl text-[13px] sm:text-sm font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   style={{
                     backgroundColor: 'transparent',
                     color: theme.textPrimary,
                     border: `1px solid ${theme.accentGold}40`,
                   }}
                 >
-                  <Map className="w-3.5 h-3.5" style={{color: theme.accentGold}} />
+                  <Map className="w-4 h-4" style={{color: theme.accentGold}} />
                   <span>Xem Bản Đồ</span>
                 </motion.button>
               </div>
@@ -231,10 +235,10 @@ export const EventSchedule: React.FC<EventScheduleProps> = React.memo(({config, 
                   href={createGoogleCalendarLink(event)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-sans hover:underline opacity-85 transition-opacity"
+                  className="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-sans hover:underline opacity-85 transition-opacity"
                   style={{color: theme.accentGold}}
                 >
-                  <Calendar className="w-3 h-3" />
+                  <Calendar className="w-3.5 h-3.5" />
                   <span>Thêm vào Google Calendar</span>
                 </motion.a>
               </div>

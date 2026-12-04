@@ -179,7 +179,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               fill
               priority
               sizes="(max-width: 768px) 100vw, 600px"
-              className="object-cover object-center"
+              className="object-cover"
               style={{objectPosition: config.couple.heroImagePosition || 'center 25%'}}
             />
           </div>
