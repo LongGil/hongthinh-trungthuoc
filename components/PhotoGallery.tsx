@@ -31,6 +31,10 @@ const INITIAL_LIKES: Record<string, number> = {
   'gal-4': 42,
   'gal-5': 27,
   'gal-6': 36,
+  'gal-7': 29,
+  'gal-8': 34,
+  'gal-11': 31,
+  'gal-12': 45,
 };
 
 export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, theme}) => {
@@ -556,7 +560,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = React.memo(({config, th
                   viewport={REVEAL_VIEWPORT}
                   transition={REVEAL_TRANSITION}
                   onClick={(e) => handlePhotoClick(idx, photo.id, e)}
-                  className="group relative aspect-square rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation"
+                  className={`group relative ${photo.aspect === 'portrait' ? 'aspect-[3/4]' : 'aspect-square'} rounded-2xl overflow-hidden shadow-md border cursor-pointer select-none touch-manipulation`}
                   style={{borderColor: `${theme.accentGold}35`}}
                 >
                   <Image
