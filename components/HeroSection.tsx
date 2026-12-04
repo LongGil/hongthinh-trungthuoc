@@ -229,7 +229,9 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               className="font-sans text-xs tracking-[0.3em] uppercase text-[#E5C07B] font-medium flex items-center justify-center gap-2"
             >
               <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
-              <span className={heroFoilClass}>{config.couple.ceremonyType || 'LỄ THÀNH HÔN'}</span>
+              <span className={`inline-block leading-normal py-1.5 -my-1.5 ${heroFoilClass}`}>
+                {config.couple.ceremonyType || 'LỄ THÀNH HÔN'}
+              </span>
               <Heart className="w-3.5 h-3.5 text-[#E5C07B] fill-current" />
             </motion.p>
 
