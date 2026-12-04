@@ -83,7 +83,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
       >
         <Tilt3DCard
           maxTilt={5}
-          innerClassName="p-6 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
+          innerClassName="px-3 py-5 sm:p-6 rounded-2xl relative transition-shadow shadow-sm hover:shadow-md overflow-hidden"
           style={{
             backgroundColor: theme.cardBg,
             border: `1px solid ${theme.cardBorder}`,
@@ -102,7 +102,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-4 relative z-10">
+        <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-2.5 items-start text-center relative z-10">
           {/* Vertical gold divider with scroll draw */}
           <motion.div
             initial={{ scaleY: 0 }}
@@ -113,8 +113,8 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
             style={{ backgroundColor: theme.accentGold }}
           />
 
-          {/* Nhà Trai */}
-          <div className="text-center pr-2 space-y-1.5">
+          {/* Row 1: Badges */}
+          <div className="min-w-0">
             <span
               className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full"
               style={{
@@ -124,22 +124,8 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
             >
               NHÀ TRAI
             </span>
-            <div className="text-xs font-serif pt-1 space-y-0.5" style={{ color: theme.textSecondary }}>
-              <p>Ông: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.groom.parents.father}</span></p>
-              <p>Bà: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.groom.parents.mother}</span></p>
-            </div>
-            <div className="pt-2">
-              <span className="text-[10px] uppercase font-sans tracking-widest opacity-75" style={{ color: theme.accentGold }}>
-                {config.couple.groom.familyOrder}
-              </span>
-              <p className="font-serif text-sm font-bold" style={{ color: theme.textPrimary }}>
-                {config.couple.groom.fullName}
-              </p>
-            </div>
           </div>
-
-          {/* Nhà Gái */}
-          <div className="text-center pl-2 space-y-1.5">
+          <div className="min-w-0">
             <span
               className="inline-block text-[10px] font-sans font-semibold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full"
               style={{
@@ -149,18 +135,40 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
             >
               NHÀ GÁI
             </span>
-            <div className="text-xs font-serif pt-1 space-y-0.5" style={{ color: theme.textSecondary }}>
-              <p>Ông: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.bride.parents.father}</span></p>
-              <p>Bà: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.bride.parents.mother}</span></p>
-            </div>
-            <div className="pt-2">
-              <span className="text-[10px] uppercase font-sans tracking-widest opacity-75" style={{ color: theme.accentGold }}>
-                {config.couple.bride.familyOrder}
-              </span>
-              <p className="font-serif text-sm font-bold" style={{ color: theme.textPrimary }}>
-                {config.couple.bride.fullName}
-              </p>
-            </div>
+          </div>
+
+          {/* Row 2: Parents */}
+          <div
+            className="min-w-0 text-[length:clamp(10px,2.8vw,12px)] font-serif space-y-0.5 leading-snug"
+            style={{ color: theme.textSecondary }}
+          >
+            <p className="whitespace-nowrap">Ông: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.groom.parents.father}</span></p>
+            <p className="whitespace-nowrap">Bà: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.groom.parents.mother}</span></p>
+          </div>
+          <div
+            className="min-w-0 text-[length:clamp(10px,2.8vw,12px)] font-serif space-y-0.5 leading-snug"
+            style={{ color: theme.textSecondary }}
+          >
+            <p className="whitespace-nowrap">Ông: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.bride.parents.father}</span></p>
+            <p className="whitespace-nowrap">Bà: <span className="font-semibold" style={{ color: theme.textPrimary }}>{config.couple.bride.parents.mother}</span></p>
+          </div>
+
+          {/* Row 3: Groom & Bride */}
+          <div className="min-w-0 pt-1">
+            <span className="block text-[10px] uppercase font-sans tracking-widest opacity-75" style={{ color: theme.accentGold }}>
+              {config.couple.groom.familyOrder}
+            </span>
+            <p className="font-serif text-[length:clamp(11.5px,3.2vw,14px)] font-bold whitespace-nowrap" style={{ color: theme.textPrimary }}>
+              {config.couple.groom.fullName}
+            </p>
+          </div>
+          <div className="min-w-0 pt-1">
+            <span className="block text-[10px] uppercase font-sans tracking-widest opacity-75" style={{ color: theme.accentGold }}>
+              {config.couple.bride.familyOrder}
+            </span>
+            <p className="font-serif text-[length:clamp(11.5px,3.2vw,14px)] font-bold whitespace-nowrap" style={{ color: theme.textPrimary }}>
+              {config.couple.bride.fullName}
+            </p>
           </div>
         </div>
         </Tilt3DCard>
@@ -185,9 +193,13 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
                 src={config.couple.groom.avatar}
                 alt={config.couple.groom.name}
                 fill
-                sizes="(max-width: 500px) 45vw, 200px"
+                sizes="(max-width: 500px) 80vw, 400px"
                 className="object-cover"
-                style={{ objectPosition: config.couple.groom.avatarPosition || 'center 20%' }}
+                style={{
+                  objectPosition: config.couple.groom.avatarPosition || 'center 20%',
+                  transform: config.couple.groom.avatarScale ? `scale(${config.couple.groom.avatarScale})` : undefined,
+                  transformOrigin: config.couple.groom.avatarOrigin || 'center 25%',
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
@@ -271,9 +283,13 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
                 src={config.couple.bride.avatar}
                 alt={config.couple.bride.name}
                 fill
-                sizes="(max-width: 500px) 45vw, 200px"
+                sizes="(max-width: 500px) 80vw, 400px"
                 className="object-cover"
-                style={{ objectPosition: config.couple.bride.avatarPosition || 'center 20%' }}
+                style={{
+                  objectPosition: config.couple.bride.avatarPosition || 'center 20%',
+                  transform: config.couple.bride.avatarScale ? `scale(${config.couple.bride.avatarScale})` : undefined,
+                  transformOrigin: config.couple.bride.avatarOrigin || 'center 25%',
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>

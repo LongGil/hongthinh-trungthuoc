@@ -68,6 +68,8 @@ export interface WeddingConfig {
       quote: string;
       avatar: string;
       avatarPosition?: string;
+      avatarScale?: number;
+      avatarOrigin?: string;
     };
     bride: {
       name: string;
@@ -81,6 +83,8 @@ export interface WeddingConfig {
       quote: string;
       avatar: string;
       avatarPosition?: string;
+      avatarScale?: number;
+      avatarOrigin?: string;
     };
     monogram: string;
     monogramFull: string;
@@ -164,6 +168,8 @@ export const weddingConfig: WeddingConfig = {
       quote: 'Chúng ta tìm thấy nhau không phải để lấp đầy những khoảng trống mà là cùng nhau sẻ chia mọi khoảnh khắc diệu kỳ.',
       avatar: '/images/wedding/groom.webp',
       avatarPosition: '50% 25%',
+      avatarScale: 2.0,
+      avatarOrigin: '50% 26%',
     },
     bride: {
       name: 'Hồng Thịnh',
@@ -177,6 +183,8 @@ export const weddingConfig: WeddingConfig = {
       quote: 'Có anh bên cạnh, mỗi hành trình đều trở nên ấm áp và bình yên hơn bao giờ hết.',
       avatar: '/images/wedding/bride.webp',
       avatarPosition: '50% 22%',
+      avatarScale: 1.55,
+      avatarOrigin: '42% 27%',
     },
     monogram: 'T & T',
     monogramFull: 'T&T FOREVER',
@@ -201,9 +209,9 @@ export const weddingConfig: WeddingConfig = {
     thanksImagePosition: '50% 20%',
   },
   audio: {
-    title: 'Until I Found You (Acoustic Piano)',
-    artist: 'Wedding Melodies',
-    src: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3',
+    title: "Nothing's Gonna Change My Love For You",
+    artist: 'George Benson',
+    src: '/audio/nothings-gonna-change-my-love-for-you.mp3',
   },
   events: [
     {
@@ -218,14 +226,14 @@ export const weddingConfig: WeddingConfig = {
       mapEmbedUrl: 'https://maps.google.com/maps?q=8.8926635,105.1179252&t=&z=16&ie=UTF8&iwloc=&output=embed',
       googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=8.8926635,105.1179252',
       calendarTitle: 'Tiệc Cưới Nhà Gái - Hồng Thịnh & Trung Thuộc',
-      dressCode: 'Áo Dài / Trang phục lịch sự',
+      // dressCode: 'Áo Dài / Trang phục lịch sự',
       iconType: 'tiec-cuoi',
     },
   ],
   loveStory: [
     {
       id: 'first-meet',
-      time: 'THÁNG 04, 2022',
+      time: 'THÁNG 03, 2023',
       title: 'Lần đầu gặp gỡ ngày chuyển trọ',
       subtitle: 'The First Spark',
       description: 'Giữa những ngày sinh viên tất bật chuyển phòng trọ, một lần chạm mặt tình cờ cùng lời hỏi han và bàn tay nhiệt tình phụ bê đồ đạc đã mở ra cả một câu chuyện dài giữa hai người xa lạ.',
@@ -245,7 +253,7 @@ export const weddingConfig: WeddingConfig = {
     // },
     {
       id: 'proposal',
-      time: 'THÁNG 11, 2025',
+      time: 'THÁNG 6, 2026',
       title: "Khoảnh khắc 'Em đồng ý'",
       subtitle: 'The Proposal',
       description: 'Lúc hoàng hôn buông nhuộm hồng chân mây, chiếc nhẫn được trao trong niềm xúc động vỡ oà của cả hai trái tim.',
