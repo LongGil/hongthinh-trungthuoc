@@ -292,7 +292,7 @@ export const LoveStory: React.FC<LoveStoryProps> = React.memo(({config, theme}) 
 
             {/* Description */}
             <p
-              className="font-sans text-xs sm:text-sm leading-relaxed opacity-85"
+              className="font-sans text-sm sm:text-[15px] leading-relaxed opacity-85"
               style={{color: theme.textSecondary}}
             >
               {milestone.description}

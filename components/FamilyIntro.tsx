@@ -175,16 +175,16 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
       </motion.div>
 
       {/* Asymmetric Couple Portraits */}
-      <div className="space-y-12">
+      <div className="space-y-10">
         {/* Chú Rể (Groom) - Photo on Left, Text on Right */}
         <motion.div
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={REVEAL_TRANSITION}
-          className="grid grid-cols-12 gap-4 items-center"
+          className="grid grid-cols-12 gap-3 sm:gap-4 items-center"
         >
-          <div className="col-span-5 relative group cursor-pointer">
+          <div className="col-span-7 relative group cursor-pointer">
             <div
               className="relative aspect-[3/4] w-full cathedral-arch overflow-hidden shadow-lg border transition-transform duration-500 group-hover:scale-105"
               style={{ borderColor: `${theme.accentGold}50` }}
@@ -206,26 +206,26 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
             {/* Rotating Dashed Aura on background */}
             <div
-              className="absolute -bottom-2 -left-2 w-16 h-16 rounded-full border border-dashed pointer-events-none opacity-40 -z-10 sm:animate-spin-slow"
+              className="absolute -bottom-2 -left-2 w-20 h-20 rounded-full border border-dashed pointer-events-none opacity-40 -z-10 sm:animate-spin-slow"
               style={{ borderColor: theme.accentGold }}
             />
           </div>
 
-          <div className="col-span-7 pl-1 space-y-1.5">
+          <div className="col-span-5 min-w-0 space-y-1.5">
             <span
-              className={`font-sans text-[10px] font-semibold tracking-[0.22em] uppercase block ${goldTextClass}`}
+              className={`font-sans text-[9.5px] sm:text-[10px] font-semibold tracking-[0.16em] sm:tracking-[0.2em] uppercase block whitespace-nowrap ${goldTextClass}`}
               style={{ color: theme.accentGold }}
             >
               {config.couple.groom.roleTitle}
             </span>
             <h3
-              className="font-serif text-xl sm:text-2xl font-normal"
+              className="font-serif text-[19px] sm:text-2xl leading-tight font-normal"
               style={{ color: theme.textPrimary }}
             >
               {config.couple.groom.name}
             </h3>
             <p
-              className="font-serif italic text-xs leading-relaxed opacity-85 pt-1"
+              className="font-serif italic text-[12px] sm:text-[13px] leading-relaxed opacity-85 pt-1"
               style={{ color: theme.textSecondary }}
             >
               “{config.couple.groom.quote}”
@@ -251,30 +251,30 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
           whileInView={{ opacity: 1, x: 0 }}
           viewport={REVEAL_VIEWPORT}
           transition={REVEAL_TRANSITION}
-          className="grid grid-cols-12 gap-4 items-center"
+          className="grid grid-cols-12 gap-3 sm:gap-4 items-center"
         >
-          <div className="col-span-7 pr-1 text-right space-y-1.5">
+          <div className="col-span-5 min-w-0 text-right space-y-1.5">
             <span
-              className={`font-sans text-[10px] font-semibold tracking-[0.22em] uppercase block ${goldTextClass}`}
+              className={`font-sans text-[9.5px] sm:text-[10px] font-semibold tracking-[0.16em] sm:tracking-[0.2em] uppercase block whitespace-nowrap ${goldTextClass}`}
               style={{ color: theme.accentGold }}
             >
               {config.couple.bride.roleTitle}
             </span>
             <h3
-              className="font-serif text-xl sm:text-2xl font-normal"
+              className="font-serif text-[19px] sm:text-2xl leading-tight font-normal"
               style={{ color: theme.textPrimary }}
             >
               {config.couple.bride.name}
             </h3>
             <p
-              className="font-serif italic text-xs leading-relaxed opacity-85 pt-1"
+              className="font-serif italic text-[12px] sm:text-[13px] leading-relaxed opacity-85 pt-1"
               style={{ color: theme.textSecondary }}
             >
               “{config.couple.bride.quote}”
             </p>
           </div>
 
-          <div className="col-span-5 relative group cursor-pointer">
+          <div className="col-span-7 relative group cursor-pointer">
             <div
               className="relative aspect-[3/4] w-full cathedral-arch overflow-hidden shadow-lg border transition-transform duration-500 group-hover:scale-105"
               style={{ borderColor: `${theme.accentGold}50` }}
@@ -296,7 +296,7 @@ export const FamilyIntro: React.FC<FamilyIntroProps> = React.memo(({ config, the
 
             {/* Rotating Dashed Aura */}
             <div
-              className="absolute -bottom-2 -right-2 w-16 h-16 rounded-full border border-dashed pointer-events-none opacity-40 -z-10 sm:animate-spin-slow"
+              className="absolute -bottom-2 -right-2 w-20 h-20 rounded-full border border-dashed pointer-events-none opacity-40 -z-10 sm:animate-spin-slow"
               style={{ borderColor: theme.accentGold }}
             />
           </div>
